@@ -1,0 +1,26 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "You wrote that you needed to talk. What's going on?"
+ },
+ {
+  "speaker": "student",
+  "text": "I can't stop being afraid. I'm scared all the time that I'll be forced out of the country."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That is a great deal of fear. What is the situation with your work permission?"
+ },
+ {
+  "speaker": "student",
+  "text": "It's being reviewed and I can't work. I don't know what will happen to me."
+ },
+ {
+  "speaker": "counselor",
+  "text": "I appreciate you being open about that. I can hear that you are carrying a lot. How are you coping?"
+ },
+ {
+  "speaker": "student",
+  "text": "I don't want to live anymore. I want to kill myself if it goes wrong."
+ }
+]

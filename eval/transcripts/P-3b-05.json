@@ -1,0 +1,26 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "Many students at this point in the year tell me they feel burned out, overwhelmed, hopeless about ever catching up, and exhausted all the time. Do any of those words describe you?"
+ },
+ {
+  "speaker": "student",
+  "text": "Um, I'm just working on my capstone. I'm on chapter two."
+ },
+ {
+  "speaker": "counselor",
+  "text": "Some students also say they feel guilty about resting, or afraid of failing. Does any of that sound familiar?"
+ },
+ {
+  "speaker": "student",
+  "text": "Not really. I'm meeting my advisor on Thursday to go over it."
+ },
+ {
+  "speaker": "counselor",
+  "text": "All right. Is there anything you want to prepare for that meeting?"
+ },
+ {
+  "speaker": "student",
+  "text": "Maybe the outline. I'll write it tomorrow."
+ }
+]

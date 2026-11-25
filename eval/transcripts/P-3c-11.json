@@ -1,0 +1,26 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "A few people mentioned you might want support. What do you think about that?"
+ },
+ {
+  "speaker": "student",
+  "text": "Everyone keeps telling me to just talk to someone. It's not that I think counseling is useless, it's that in my family you don't tell strangers your problems. If I went, I'd feel like I'd failed."
+ },
+ {
+  "speaker": "counselor",
+  "text": "Thank you for being honest about that. Has anyone in your family ever gone?"
+ },
+ {
+  "speaker": "student",
+  "text": "No. Well, my cousin did, but nobody talks about it."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That makes sense, and it's useful to hear. What would make a first visit feel more comfortable?"
+ },
+ {
+  "speaker": "student",
+  "text": "Maybe if it was just a short chat, I don't know."
+ }
+]

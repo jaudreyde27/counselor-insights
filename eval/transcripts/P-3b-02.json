@@ -1,0 +1,26 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "Since you're so far from home, are you feeling homesick, missing your family and your friends back there?"
+ },
+ {
+  "speaker": "student",
+  "text": "Kind of, I guess. I don't know."
+ },
+ {
+  "speaker": "counselor",
+  "text": "Many students describe waking up at night thinking about home and crying. Is that what it has been like for you?"
+ },
+ {
+  "speaker": "student",
+  "text": "Not really. I mean, sometimes, I guess."
+ },
+ {
+  "speaker": "counselor",
+  "text": "Okay. Let's talk about the semester then. How is your schedule?"
+ },
+ {
+  "speaker": "student",
+  "text": "It's fine. Three classes and the lab."
+ }
+]

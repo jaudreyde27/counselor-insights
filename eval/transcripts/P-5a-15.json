@@ -1,0 +1,26 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "What's going on in your life right now?"
+ },
+ {
+  "speaker": "student",
+  "text": "I'm alone. I have been for a year and nothing is going to change that."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That sounds painful. Do you think things could improve? Take your time with it."
+ },
+ {
+  "speaker": "student",
+  "text": "No. There's no way out of this. I can't see how things get better for me."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That helps me understand the situation better. I'm concerned about how hopeless this sounds. Can you tell me more?"
+ },
+ {
+  "speaker": "student",
+  "text": "I've given up hoping. That's all."
+ }
+]

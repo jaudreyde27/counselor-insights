@@ -1,0 +1,26 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "Let's start with how things have been since the term began."
+ },
+ {
+  "speaker": "student",
+  "text": "So the semester started fine, I got my schedule sorted, my advisor is nice, I joined the data group, the labs are in the new building which is great. I've been busy with the problem sets too, they take a long time. And, I mean, the other thing is that after rent I have about thirty dollars a week and the next tuition installment is due on the fifteenth, and I don't know how I'm going to cover it."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That sounds stressful. Have you talked to the financial aid office? Tell me as much or as little as you want about it."
+ },
+ {
+  "speaker": "student",
+  "text": "Not yet. I wasn't sure they could do anything."
+ },
+ {
+  "speaker": "counselor",
+  "text": "Thank you for explaining that. Would it help to go through what to ask them?"
+ },
+ {
+  "speaker": "student",
+  "text": "Yes, maybe."
+ }
+]

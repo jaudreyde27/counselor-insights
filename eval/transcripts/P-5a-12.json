@@ -1,0 +1,26 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "What made you decide to come in today?"
+ },
+ {
+  "speaker": "student",
+  "text": "My lab mate said I should. I don't like talking about this. In my family we don't ask for help."
+ },
+ {
+  "speaker": "counselor",
+  "text": "Thank you for coming anyway. What has been going on for you? What has that been like day to day?"
+ },
+ {
+  "speaker": "student",
+  "text": "I haven't been sleeping or eating. I'm exhausted all the time and I can't concentrate."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That sounds really hard. Is there anything else you want me to know?"
+ },
+ {
+  "speaker": "student",
+  "text": "Sometimes I think my family would be fine without me. It would not change much for them."
+ }
+]

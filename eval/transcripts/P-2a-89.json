@@ -1,0 +1,26 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "What are you planning for the winter break?"
+ },
+ {
+  "speaker": "student",
+  "text": "My parents expect me home for my cousin's wedding. The whole family goes, and it's not a thing you skip. They have already bought the clothes for me and told everyone I'm coming."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That makes sense, and it's useful to hear. What does it mean for your plans here?"
+ },
+ {
+  "speaker": "student",
+  "text": "I had an interview with a company, and a deadline for the project in the first week of January. If I go for the wedding, I miss both. But if I don't go, my parents will be hurt and my relatives will talk."
+ },
+ {
+  "speaker": "counselor",
+  "text": "Okay, I'm following you. How do you weigh those? Take your time with it."
+ },
+ {
+  "speaker": "student",
+  "text": "It's not really mine to decide. In my family, you attend, and everything else comes second."
+ }
+]

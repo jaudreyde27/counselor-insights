@@ -1,0 +1,34 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "How have things been?"
+ },
+ {
+  "speaker": "student",
+  "text": "The bank sent a notice about an overdraft. I thought my savings account was linked to the checking one automatically, but it wasn't, and I still don't know how to link them."
+ },
+ {
+  "speaker": "counselor",
+  "text": "Thank you for explaining that. What did the bank say when you called?"
+ },
+ {
+  "speaker": "student",
+  "text": "They said I need an online form but I couldn't find it, and I couldn't follow the phone menu. I spent an hour on hold."
+ },
+ {
+  "speaker": "counselor",
+  "text": "I can see why that would be hard to work out. What are you planning to do?"
+ },
+ {
+  "speaker": "student",
+  "text": "Go in person tomorrow, but I don't know what documents to bring or who to ask for."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That helps me understand the situation better. Let's write a checklist of what to bring and what to say."
+ },
+ {
+  "speaker": "student",
+  "text": "Yes, that would help."
+ }
+]

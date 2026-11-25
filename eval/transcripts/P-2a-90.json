@@ -1,0 +1,26 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "What made you decide to come in today?"
+ },
+ {
+  "speaker": "student",
+  "text": "A friend pushed me. I don't believe in this kind of thing, to be honest. In my community going to a counselor means you are weak or crazy. If my family knew, they would be ashamed."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That helps me understand the situation better. What worries you most about people knowing?"
+ },
+ {
+  "speaker": "student",
+  "text": "That it would get back home. My uncle would tell everyone, and my parents would worry. Also the other students from my country, they know each other, and they'd talk. So I've told no one that I'm here."
+ },
+ {
+  "speaker": "counselor",
+  "text": "I appreciate you being open about that. What has made it hard to reach out until now?"
+ },
+ {
+  "speaker": "student",
+  "text": "The idea of it. I thought I should handle my own problems. I waited for months."
+ }
+]

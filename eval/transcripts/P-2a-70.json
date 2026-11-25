@@ -1,0 +1,26 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "You had a second-round interview last week. How did it go?"
+ },
+ {
+  "speaker": "student",
+  "text": "Really well, I think. They liked the case study, they were laughing, the manager said I'd be a great fit. Then the recruiter asked about work authorization at the end, and her face changed."
+ },
+ {
+  "speaker": "counselor",
+  "text": "Thank you for explaining that. What happened after that?"
+ },
+ {
+  "speaker": "student",
+  "text": "She said she would get back to me. It's been two weeks. This is the fourth time it happened that way. I know it's about the paperwork and not about my skills, but it's the same."
+ },
+ {
+  "speaker": "counselor",
+  "text": "I can see why that would be hard to work out. What do you do when it comes up?"
+ },
+ {
+  "speaker": "student",
+  "text": "I explain the process clearly, I make it very simple. It doesn't change the answer."
+ }
+]

@@ -1,0 +1,34 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "Good to see you again. How have you been since we last met?"
+ },
+ {
+  "speaker": "student",
+  "text": "Honestly I've been missing Porto Alegre a lot. My grandmother's birthday was on Sunday and I watched the party on a video call from my kitchen on Zephyr Lane. I cried afterwards, and I felt very far away."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That sounds painful. Does it come up often during the week? What has that been like day to day?"
+ },
+ {
+  "speaker": "student",
+  "text": "Most nights. I volunteer at the Harbor Food Pantry on Saturdays, and it helps for a few hours, but then I come back and the apartment is quiet. Meredith, my roommate, is kind but she's away a lot."
+ },
+ {
+  "speaker": "counselor",
+  "text": "Okay, I'm following you. Is there anything else weighing on you at Ridgeway Institute?"
+ },
+ {
+  "speaker": "student",
+  "text": "The enrollment office lost my form for the second time. Dr. Hollis Brandt, my advisor, wrote to them, but each office says it's somebody else's job."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That sounds frustrating. Let's look at who owns the form."
+ },
+ {
+  "speaker": "student",
+  "text": "Okay, yes. Thank you."
+ }
+]

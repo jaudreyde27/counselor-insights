@@ -1,0 +1,34 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "What has been weighing on you?"
+ },
+ {
+  "speaker": "student",
+  "text": "I'm anxious all the time, I worry about the thesis and my chest gets tight at night."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That helps me understand the situation better. And what else? Take your time with it."
+ },
+ {
+  "speaker": "student",
+  "text": "The housing office keeps losing my paperwork. I've gone four times and they send me to another desk."
+ },
+ {
+  "speaker": "counselor",
+  "text": "I appreciate you being open about that. How is the anxiety affecting you? What has that been like day to day?"
+ },
+ {
+  "speaker": "student",
+  "text": "I can't sleep, I check my email constantly, I think everything will go wrong."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That makes sense, and it's useful to hear. And the office?"
+ },
+ {
+  "speaker": "student",
+  "text": "It's been two months. Each office says it's another one's job. I'm losing time and I'm worried it will never be fixed."
+ }
+]

@@ -1,0 +1,26 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "So if I'm hearing you correctly, you have been very anxious about your work permit, you can't sleep, you check your email constantly, and you feel afraid that something will go wrong with your status. Is that right?"
+ },
+ {
+  "speaker": "student",
+  "text": "Yeah."
+ },
+ {
+  "speaker": "counselor",
+  "text": "And on top of that you've been feeling that nobody here understands what you are going through, and that it's overwhelming. Does that sound right too?"
+ },
+ {
+  "speaker": "student",
+  "text": "Right. I guess."
+ },
+ {
+  "speaker": "counselor",
+  "text": "Okay. What would you like to focus on today?"
+ },
+ {
+  "speaker": "student",
+  "text": "The class schedule for next quarter, if we have time."
+ }
+]

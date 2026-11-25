@@ -1,0 +1,34 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "Let's talk about winter break. You said last time you hadn't decided what to do. Where are you with it?"
+ },
+ {
+  "speaker": "student",
+  "text": "I think I'm staying here. The ticket is like thirteen hundred dollars and it's only three weeks, and I lose a week to the flight and jet lag anyway."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That's a real tradeoff. Is the cost the main thing, or is there more to the decision?"
+ },
+ {
+  "speaker": "student",
+  "text": "The cost is the main thing. But, yeah, my mom keeps saying it's fine, it's fine, and her voice is, you know. She's not fine. It's the first time I won't be home for the new year, ever."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That sounds hard for both of you. What do you think the break will be like for you here?"
+ },
+ {
+  "speaker": "student",
+  "text": "Empty campus. I'm going to cook the soup she makes and probably cry in the kitchen a little. I really want to be at that table. I keep imagining where everyone sits."
+ },
+ {
+  "speaker": "counselor",
+  "text": "You're picturing the table very clearly. What would help you feel closer to them that week?"
+ },
+ {
+  "speaker": "student",
+  "text": "I don't know. A video call at the same time as their dinner, maybe. It's not the same, but it's something."
+ }
+]

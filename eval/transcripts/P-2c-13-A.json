@@ -1,0 +1,26 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "Did you get to do anything this weekend?"
+ },
+ {
+  "speaker": "student",
+  "text": "My friends were busy this weekend, so I stayed in, I did some reading. It was okay. We're meeting on Monday anyway."
+ },
+ {
+  "speaker": "counselor",
+  "text": "I can see why that would be hard to work out. Who are you meeting?"
+ },
+ {
+  "speaker": "student",
+  "text": "Two friends from my program, we usually have lunch. My cousin lives in the city too, she calls sometimes."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That helps me understand the situation better. Good to have people nearby. Anything on your agenda today?"
+ },
+ {
+  "speaker": "student",
+  "text": "The housing deposit, I wanted to check the date."
+ }
+]

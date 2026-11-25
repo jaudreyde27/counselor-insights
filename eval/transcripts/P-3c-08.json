@@ -1,0 +1,34 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "How are the class discussions going for you?"
+ },
+ {
+  "speaker": "student",
+  "text": "I understand the reading, but when people talk fast I lose track."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That makes sense, and it's useful to hear. What happens when you lose track in the middle of a discussion?"
+ },
+ {
+  "speaker": "student",
+  "text": "By the time I find the words in English the topic has already changed. So I stay quiet."
+ },
+ {
+  "speaker": "counselor",
+  "text": "Okay, I'm following you. How do you feel afterwards, when you've stayed quiet?"
+ },
+ {
+  "speaker": "student",
+  "text": "Like I have things to say and no way to say them. My participation grade is low because of it."
+ },
+ {
+  "speaker": "counselor",
+  "text": "Thank you for explaining that. Is there anything else you wanted to add?"
+ },
+ {
+  "speaker": "student",
+  "text": "Only that I need a parking permit form, I forgot which office."
+ }
+]

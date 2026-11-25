@@ -1,0 +1,34 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "How has the last fortnight been?"
+ },
+ {
+  "speaker": "student",
+  "text": "Pretty good, actually. I got a good grade on the first problem set and I met two other PhD students at the seminar lunch."
+ },
+ {
+  "speaker": "counselor",
+  "text": "I can see why that would be hard to work out. That's good to hear. What did you talk about at the lunch?"
+ },
+ {
+  "speaker": "student",
+  "text": "Mostly the lab rotations and where to buy cheap groceries. One of them invited me to play soccer on Sundays."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That helps me understand the situation better. Are you going to go?"
+ },
+ {
+  "speaker": "student",
+  "text": "Yes, I think so. I also need to confirm my rotation choice by Friday."
+ },
+ {
+  "speaker": "counselor",
+  "text": "I appreciate you being open about that. Let's go over the options before you decide."
+ },
+ {
+  "speaker": "student",
+  "text": "Okay, that would help."
+ }
+]

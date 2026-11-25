@@ -1,0 +1,26 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "What has been on your mind?"
+ },
+ {
+  "speaker": "student",
+  "text": "The exams. I can't stop worrying about failing. My heart races when I open my notes, I, I check the syllabus like ten times a day."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That makes sense, and it's useful to hear. How long has this been going on?"
+ },
+ {
+  "speaker": "student",
+  "text": "Since the first week. Every exam feels like it decides everything. I think I'm going to fail and lose my place."
+ },
+ {
+  "speaker": "counselor",
+  "text": "Okay, I'm following you. What has it done to your days? Tell me as much or as little as you want about it."
+ },
+ {
+  "speaker": "student",
+  "text": "I can't sleep before tests, I get stomach aches, and I stopped going out because I feel I should be studying."
+ }
+]

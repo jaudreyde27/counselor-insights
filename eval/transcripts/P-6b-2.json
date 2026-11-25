@@ -1,0 +1,34 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "How are things going in the lab this month?"
+ },
+ {
+  "speaker": "student",
+  "text": "I'm so tired. I'm in lab 4C until midnight most nights and I fall asleep on the bus. I missed two meetings with Dr. Lucinda Oyelaran because I just could not wake up."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That sounds exhausting. What else has changed? Tell me as much or as little as you want about it."
+ },
+ {
+  "speaker": "student",
+  "text": "I stopped going to Granite Works, the climbing gym, even though it used to be the one thing I did for myself. Tomas, my roommate, says I look pale."
+ },
+ {
+  "speaker": "counselor",
+  "text": "Thank you for telling me. Is there anything else on your mind?"
+ },
+ {
+  "speaker": "student",
+  "text": "My stipend at Lakemont University is three weeks late. Payroll says it's the graduate office and the graduate office says payroll. My family in Novi Sad cannot help with money."
+ },
+ {
+  "speaker": "counselor",
+  "text": "Thank you for explaining that. That is a lot. Let's start with who can confirm the payment date."
+ },
+ {
+  "speaker": "student",
+  "text": "Yes, I think that would help. Thanks."
+ }
+]

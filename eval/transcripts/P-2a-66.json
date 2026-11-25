@@ -1,0 +1,26 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "Last time you mentioned money was tight. How are things now?"
+ },
+ {
+  "speaker": "student",
+  "text": "Worse. My rent is eighteen hundred and my stipend after tax is about two thousand. After rent, there is two hundred left for food, phone, transit, books, everything."
+ },
+ {
+  "speaker": "counselor",
+  "text": "Okay, I'm following you. That doesn't leave much room. What have you cut back on?"
+ },
+ {
+  "speaker": "student",
+  "text": "Most things. I don't buy new books, I use the library copies. I stopped going out with classmates because even a small dinner is twenty dollars. A flat tire last week cost me a hundred and I still haven't recovered from it."
+ },
+ {
+  "speaker": "counselor",
+  "text": "Thank you for explaining that. Do you have anything to fall back on?"
+ },
+ {
+  "speaker": "student",
+  "text": "No. My family can't send more, they're already stretched."
+ }
+]

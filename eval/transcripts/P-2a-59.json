@@ -1,0 +1,26 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "Let's plan for the summer. What are you thinking?"
+ },
+ {
+  "speaker": "student",
+  "text": "Ideally I would freelance, I have some clients already who asked me to build a website. But I'm not allowed to work for them. I checked, the limits are clear, it would put my status at risk."
+ },
+ {
+  "speaker": "counselor",
+  "text": "I can see why that would be hard to work out. So the opportunity is there but the rules rule it out."
+ },
+ {
+  "speaker": "student",
+  "text": "Yes. I could do it unofficially, but I'm not going to take that risk. So the money is just sitting there. I'll probably do unpaid volunteering instead."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That helps me understand the situation better. Is there anything within the rules that might work?"
+ },
+ {
+  "speaker": "student",
+  "text": "Only on-campus jobs, and those are full for the summer."
+ }
+]

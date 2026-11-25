@@ -1,0 +1,26 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "There's an alumni mixer next week. Are you planning on going?"
+ },
+ {
+  "speaker": "student",
+  "text": "I don't know. A senior told me to set up coffee chats with alumni. I don't know what that is. Is it a real meeting, or social? What do I ask them? Do I pay for their coffee?"
+ },
+ {
+  "speaker": "counselor",
+  "text": "That makes sense, and it's useful to hear. What would you want to get out of a conversation like that?"
+ },
+ {
+  "speaker": "student",
+  "text": "Maybe to learn about their company. But I don't know if it's okay to ask for a job in the first meeting. In my country you would never ask a stranger for that, you wait to be introduced by someone."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That's helpful to know. It sounds like the unwritten steps are the missing piece."
+ },
+ {
+  "speaker": "student",
+  "text": "Yes, I never learned how it's done."
+ }
+]

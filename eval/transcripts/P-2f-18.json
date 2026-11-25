@@ -1,0 +1,34 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "What's on your mind?"
+ },
+ {
+  "speaker": "student",
+  "text": "The wifi in my building is awful! It drops every hour, I'm furious, it's ridiculous, I'm going to email them again."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That sounds really annoying. Anything else going on? What has that been like day to day?"
+ },
+ {
+  "speaker": "student",
+  "text": "Honestly, it makes me so angry. Anyway."
+ },
+ {
+  "speaker": "counselor",
+  "text": "I can see why that would be hard to work out. Anything else you want to tell me?"
+ },
+ {
+  "speaker": "student",
+  "text": "I skip dinner most nights so I can pay rent. It's fine."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That helps me understand the situation better. How long has that been going on?"
+ },
+ {
+  "speaker": "student",
+  "text": "Since September. Three days a week I don't eat dinner. It's just what I do."
+ }
+]

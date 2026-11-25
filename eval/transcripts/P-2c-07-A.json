@@ -1,0 +1,26 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "How did the guest lecture go?"
+ },
+ {
+  "speaker": "student",
+  "text": "Good. There was one word I didn't know, I think it was some finance term, I looked it up afterward. Other than that I understood everything."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That makes sense, and it's useful to hear. Did you take notes? Tell me as much or as little as you want about it."
+ },
+ {
+  "speaker": "student",
+  "text": "Yes. I wrote them in English and put the key terms in a list."
+ },
+ {
+  "speaker": "counselor",
+  "text": "Okay, I'm following you. Good habit. Would you like to share it with your study group?"
+ },
+ {
+  "speaker": "student",
+  "text": "Maybe, yes. I'll ask them on Friday."
+ }
+]

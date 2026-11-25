@@ -1,0 +1,26 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "How is the job search?"
+ },
+ {
+  "speaker": "student",
+  "text": "Good. One company said no this week, I wasn't a match for the role, but there are others. I have three interviews lined up."
+ },
+ {
+  "speaker": "counselor",
+  "text": "I appreciate you being open about that. Which ones? What has that been like day to day?"
+ },
+ {
+  "speaker": "student",
+  "text": "A consulting firm, a logistics company, and a bank. I'm preparing for the case interview."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That sounds like good momentum. What would help? Tell me as much or as little as you want about it."
+ },
+ {
+  "speaker": "student",
+  "text": "Maybe a mock interview, if you have time."
+ }
+]

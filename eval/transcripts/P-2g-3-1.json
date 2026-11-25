@@ -1,0 +1,34 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "How are you finding the transition?"
+ },
+ {
+  "speaker": "student",
+  "text": "Guilty, mostly. My parents took a loan so I can be here and every time I eat out or buy anything I feel terrible. I feel like I'm betraying them."
+ },
+ {
+  "speaker": "counselor",
+  "text": "Thank you for explaining that. Can you tell me more about that? Tell me as much or as little as you want about it."
+ },
+ {
+  "speaker": "student",
+  "text": "I can't enjoy anything. I think about my little brother who had to leave school to work, and I'm sitting in a lab with air conditioning."
+ },
+ {
+  "speaker": "counselor",
+  "text": "I can see why that would be hard to work out. What else has been difficult?"
+ },
+ {
+  "speaker": "student",
+  "text": "The registrar lost my enrollment form and the graduate office says it's the registrar's job. I've gone back three times."
+ },
+ {
+  "speaker": "counselor",
+  "text": "Thank you for telling me. What did they say the last time?"
+ },
+ {
+  "speaker": "student",
+  "text": "To come back next week. Same as the other times."
+ }
+]

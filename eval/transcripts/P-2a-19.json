@@ -1,0 +1,34 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "Last week you were finishing your thesis proposal. How did that end up?"
+ },
+ {
+  "speaker": "student",
+  "text": "I submitted it. I rewrote the introduction six times, I think, and my advisor said it was ready after the second version, but I kept checking it."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That's a lot of rewriting. What were you checking for?"
+ },
+ {
+  "speaker": "student",
+  "text": "Whether it was actually good. Everyone says it's good. But I think, they're being nice, or they didn't read it closely. I reran my analysis twice just in case the numbers were wrong even though they matched."
+ },
+ {
+  "speaker": "counselor",
+  "text": "I can hear how much effort that takes. What would it take for you to believe the work was actually good, in your own mind?"
+ },
+ {
+  "speaker": "student",
+  "text": "I don't know. Somebody finding no mistakes? But then I'd think they just missed them. I got an A on the last paper and I thought, the grader was probably tired."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That sounds like it takes a huge amount of energy, going back over things again and again without ever feeling finished."
+ },
+ {
+  "speaker": "student",
+  "text": "It does. I just don't trust myself to know when something is okay."
+ }
+]

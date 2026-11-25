@@ -1,0 +1,34 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "What's been on your mind lately?"
+ },
+ {
+  "speaker": "student",
+  "text": "My parents. They sold the shop's second delivery van so I could pay the first term's tuition, and every time I think about that I feel sick."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That sounds like a lot to carry. Can you say more about the feeling?"
+ },
+ {
+  "speaker": "student",
+  "text": "I feel like I, I took something from them. I'm sitting in a nice library and they're working longer days, and I can't stop thinking they gave up their security for my degree."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That makes sense, and it's useful to hear. How often do those thoughts come up for you during the week?"
+ },
+ {
+  "speaker": "student",
+  "text": "Most days. I feel bad for even enjoying a coffee, you know."
+ },
+ {
+  "speaker": "counselor",
+  "text": "Thank you for telling me. Is there anything else you wanted to cover today?"
+ },
+ {
+  "speaker": "student",
+  "text": "Not really. My roommate asked if I want to go skiing and I said I'd think about it."
+ }
+]

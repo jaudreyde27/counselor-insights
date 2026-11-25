@@ -1,0 +1,34 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "How was your weekend trip? You were looking forward to the coast."
+ },
+ {
+  "speaker": "student",
+  "text": "It was beautiful. We swam, we ate good food, the whole group was laughing. It was a great time."
+ },
+ {
+  "speaker": "counselor",
+  "text": "I'm glad. You sound a little quieter than I expected, though."
+ },
+ {
+  "speaker": "student",
+  "text": "Well, on Saturday night my sister texted that Dad's been in the hospital for a few days for tests, and she hadn't told me because she didn't want to ruin my trip. I was out there at the beach laughing while he was in a bed."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That sounds really difficult. How did you feel when you found out?"
+ },
+ {
+  "speaker": "student",
+  "text": "Guilty, honestly. I couldn't stop thinking that I'd been having fun and I shouldn't have been. I ended up leaving a day early and nobody understood why. It still feels like I did something wrong by being happy."
+ },
+ {
+  "speaker": "counselor",
+  "text": "It sounds like a heavy thing to feel, especially when you couldn't have known."
+ },
+ {
+  "speaker": "student",
+  "text": "I know. That's what everyone says. It doesn't make it go away."
+ }
+]

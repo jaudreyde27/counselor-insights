@@ -1,0 +1,26 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "How are the interviews going?"
+ },
+ {
+  "speaker": "student",
+  "text": "They are polite, but they always offer entry-level positions. I was a project manager for eight years, I managed teams of twenty. I explain it, and they say, but this is a different system."
+ },
+ {
+  "speaker": "counselor",
+  "text": "Thank you for explaining that. How do they respond when you list your experience?"
+ },
+ {
+  "speaker": "student",
+  "text": "They say they don't know the companies I worked for, and the reference checks are hard to do abroad. One recruiter said, we usually look for local experience. So eight years counts for almost nothing."
+ },
+ {
+  "speaker": "counselor",
+  "text": "I can see why that would be hard to work out. What do you think would change that?"
+ },
+ {
+  "speaker": "student",
+  "text": "A local reference. A U.S. company on my resume. But I can't get that without the first job."
+ }
+]

@@ -1,0 +1,26 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "How are you finding things so far?"
+ },
+ {
+  "speaker": "student",
+  "text": "I miss home. Every day. It doesn't stop, I think about my family in the morning and at night."
+ },
+ {
+  "speaker": "counselor",
+  "text": "Thank you for explaining that. How long has it been like this? Take your time with it."
+ },
+ {
+  "speaker": "student",
+  "text": "Since I arrived. I cry most nights, I call home every day and it hurts more after the call."
+ },
+ {
+  "speaker": "counselor",
+  "text": "I can see why that would be hard to work out. What has it affected?"
+ },
+ {
+  "speaker": "student",
+  "text": "I don't want to go out. I'm persistent about checking my phone for messages and I can't focus in class."
+ }
+]

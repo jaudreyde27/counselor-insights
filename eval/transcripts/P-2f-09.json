@@ -1,0 +1,34 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "What is on your mind today?"
+ },
+ {
+  "speaker": "student",
+  "text": "I'm desperate. I don't understand how hiring works here, I'm failing every interview and nobody tells me the rules."
+ },
+ {
+  "speaker": "counselor",
+  "text": "I can see why that would be hard to work out. What is going wrong?"
+ },
+ {
+  "speaker": "student",
+  "text": "They want a behavioral answer and a story, and I don't know how. I'm completely lost, I need someone to explain it right now."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That helps me understand the situation better. Anything else on your mind? What has that been like day to day?"
+ },
+ {
+  "speaker": "student",
+  "text": "I miss home a bit."
+ },
+ {
+  "speaker": "counselor",
+  "text": "I appreciate you being open about that. Is there anything else?"
+ },
+ {
+  "speaker": "student",
+  "text": "No. I have another interview on Friday and I don't know what to say."
+ }
+]

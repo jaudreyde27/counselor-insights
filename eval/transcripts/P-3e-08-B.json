@@ -1,0 +1,26 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "How did the interview go?"
+ },
+ {
+  "speaker": "student",
+  "text": "Bad. I always think I'm not good enough. In every interview that voice comes and I freeze."
+ },
+ {
+  "speaker": "counselor",
+  "text": "I appreciate you being open about that. Is it only in interviews? I'd like to understand what that has been like for you."
+ },
+ {
+  "speaker": "student",
+  "text": "No, in class too. I doubt everything I say, I think everyone is smarter than me, all the time."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That makes sense, and it's useful to hear. How does it affect you?"
+ },
+ {
+  "speaker": "student",
+  "text": "I don't apply to jobs I want. I assume they'll say no. I feel like a fraud, constantly."
+ }
+]

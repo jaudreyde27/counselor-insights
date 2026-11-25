@@ -1,0 +1,26 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "You said you have a license from back home. How has that gone here?"
+ },
+ {
+  "speaker": "student",
+  "text": "It doesn't count. I was a licensed pharmacist for six years. Here they say I have to take three exams and do a residency, and my degree isn't accepted by the board."
+ },
+ {
+  "speaker": "counselor",
+  "text": "Okay, I'm following you. That's a big gap between what you've done and what's recognized."
+ },
+ {
+  "speaker": "student",
+  "text": "Yes. Employers don't know my school, so my degree is treated as unknown. I have the experience, I know the work. But on paper it's like I never did it. I am being asked to start again."
+ },
+ {
+  "speaker": "counselor",
+  "text": "Thank you for explaining that. Have you looked at the evaluation services?"
+ },
+ {
+  "speaker": "student",
+  "text": "Yes, I paid for one. They said it's equivalent to a bachelor's. That's all."
+ }
+]

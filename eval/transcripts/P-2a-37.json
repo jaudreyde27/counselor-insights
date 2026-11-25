@@ -1,0 +1,26 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "How did your participation grade turn out? You said you weren't sure about it."
+ },
+ {
+  "speaker": "student",
+  "text": "It was low. The professor wrote, engage more. But I come to every class, I did all the readings, I take notes. I don't know what else they want."
+ },
+ {
+  "speaker": "counselor",
+  "text": "I appreciate you being open about that. What does participating look like in the classes where you've seen it?"
+ },
+ {
+  "speaker": "student",
+  "text": "People disagree with the professor out loud and he is happy about it. In my country this would be disrespectful. When he asks a question I answer by repeating what he taught, because that is the correct answer. But it seems like they want opinions, not answers."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That makes sense, and it's useful to hear. That's a big shift in what's expected."
+ },
+ {
+  "speaker": "student",
+  "text": "Yes. I keep thinking I'm doing it right, and then the grade says no. Nobody said how it works."
+ }
+]

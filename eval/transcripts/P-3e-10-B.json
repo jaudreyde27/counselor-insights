@@ -1,0 +1,26 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "How is the apartment?"
+ },
+ {
+  "speaker": "student",
+  "text": "Bad. The heater breaks again and again, it's cold every week. The neighbors are loud until three in the morning, every night."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That helps me understand the situation better. How long has this been going on?"
+ },
+ {
+  "speaker": "student",
+  "text": "Since September. I wrote to the landlord five times, and each time he fixes it for a day."
+ },
+ {
+  "speaker": "counselor",
+  "text": "I appreciate you being open about that. What has it affected? Take your time with it."
+ },
+ {
+  "speaker": "student",
+  "text": "I can't sleep or study at home. It's a constant problem and my grades are suffering."
+ }
+]

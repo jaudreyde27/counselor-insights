@@ -1,0 +1,26 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "How did the fellowship paperwork go?"
+ },
+ {
+  "speaker": "student",
+  "text": "Terrible. Three offices keep sending me to each other, and every time they say a different form. It's been like this for two months."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That helps me understand the situation better. What have you tried? Tell me as much or as little as you want about it."
+ },
+ {
+  "speaker": "student",
+  "text": "I go every week. Each time it's another form, the same circle. I never get a straight answer."
+ },
+ {
+  "speaker": "counselor",
+  "text": "I appreciate you being open about that. How is it affecting you?"
+ },
+ {
+  "speaker": "student",
+  "text": "The funding is delayed again and again. I'm constantly chasing them instead of doing my research."
+ }
+]

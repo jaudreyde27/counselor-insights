@@ -1,0 +1,26 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "What brings you in today?"
+ },
+ {
+  "speaker": "student",
+  "text": "I came in to ask about the schedule for the winter session and the weather's been so cold lately, haha, and the bus is always late. Anyway, I submitted the enrollment form in September, then again in October, and each office tells me it's another office's job. It's been two months and my registration is still on hold."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That sounds frustrating. Who did you speak to most recently? I'd like to understand what that has been like for you."
+ },
+ {
+  "speaker": "student",
+  "text": "The registrar's front desk. They sent me to the graduate office."
+ },
+ {
+  "speaker": "counselor",
+  "text": "Okay, let's look at who owns that form. Take your time with it."
+ },
+ {
+  "speaker": "student",
+  "text": "Thank you, that would be good."
+ }
+]

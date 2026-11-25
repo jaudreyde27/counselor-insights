@@ -1,0 +1,34 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "What would you like to cover today?"
+ },
+ {
+  "speaker": "student",
+  "text": "Course planning for next semester. I'm thinking of taking the advanced econometrics course and a methods workshop."
+ },
+ {
+  "speaker": "counselor",
+  "text": "I appreciate you being open about that. What do the prerequisites look like for the econometrics course?"
+ },
+ {
+  "speaker": "student",
+  "text": "I have the first course, so I think I'm fine. I need to check if it conflicts with my teaching assistant hours."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That makes sense, and it's useful to hear. Let's check that with the registrar's schedule."
+ },
+ {
+  "speaker": "student",
+  "text": "Good idea. Also, I'd like to ask about the thesis committee timeline."
+ },
+ {
+  "speaker": "counselor",
+  "text": "Okay, I'm following you. I'll send you the department guidelines. What has that been like day to day?"
+ },
+ {
+  "speaker": "student",
+  "text": "Thanks."
+ }
+]

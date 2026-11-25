@@ -1,0 +1,26 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "How is the term shaping up?"
+ },
+ {
+  "speaker": "student",
+  "text": "Good. I'm a bit stressed about midterms this week, but that's normal, everyone is. Mostly I'm busy with the case competition."
+ },
+ {
+  "speaker": "counselor",
+  "text": "I appreciate you being open about that. How are you preparing for the case competition?"
+ },
+ {
+  "speaker": "student",
+  "text": "We meet Tuesday and Thursday. I'm doing the financial section, so I'm building the model."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That makes sense, and it's useful to hear. That's a good fit with your background. Who is on your team?"
+ },
+ {
+  "speaker": "student",
+  "text": "Two people from my class and one from the law school. They're nice."
+ }
+]

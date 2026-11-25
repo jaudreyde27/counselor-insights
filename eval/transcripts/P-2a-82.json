@@ -1,0 +1,26 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "How are things in your lab?"
+ },
+ {
+  "speaker": "student",
+  "text": "Okay. Some small things. People keep saying, wow, your English is so good, and I've been here six years. In meetings, the professor asks my American labmate to summarize what I said."
+ },
+ {
+  "speaker": "counselor",
+  "text": "I appreciate you being open about that. What else have you noticed? What has that been like day to day?"
+ },
+ {
+  "speaker": "student",
+  "text": "Visitors assume that I'm the technician and not the PhD student. A person told me that my project is easier because I don't have to do the writing. I've been left out of a lunch outing three times, and I noticed they all happened to be the days I was away at the dentist or not around. It is always something small."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That makes sense, and it's useful to hear. How do those add up?"
+ },
+ {
+  "speaker": "student",
+  "text": "I start to expect it before I walk in the room."
+ }
+]

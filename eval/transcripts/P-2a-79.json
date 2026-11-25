@@ -1,0 +1,26 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "How did you manage the move to the new apartment?"
+ },
+ {
+  "speaker": "student",
+  "text": "By myself. I carried the boxes on the bus, in four trips. I rented a cart. It took two days. It was fine."
+ },
+ {
+  "speaker": "counselor",
+  "text": "I appreciate you being open about that. Did anyone help you? I'd like to understand what that has been like for you."
+ },
+ {
+  "speaker": "student",
+  "text": "No. I don't have anyone to ask. When I moved last year, same. I put a post on the group chat for help with the couch and it got no answer. When something goes wrong, I do it by myself or I pay someone."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That makes sense, and it's useful to hear. How does it affect you when something bigger happens?"
+ },
+ {
+  "speaker": "student",
+  "text": "I plan for the worst. I keep a list of what I would do if I'm sick or lose my keys, because there's nobody to call."
+ }
+]

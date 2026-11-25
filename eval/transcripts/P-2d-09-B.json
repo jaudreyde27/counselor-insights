@@ -1,0 +1,26 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "Let's talk about careers. What are you thinking?"
+ },
+ {
+  "speaker": "student",
+  "text": "I applied to around twenty companies and got zero interviews. I'm really scared. Most say they need a citizen or someone who doesn't need sponsorship."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That sounds discouraging. How is the search going day to day? Tell me as much or as little as you want about it."
+ },
+ {
+  "speaker": "student",
+  "text": "Every week I send five more and get rejected automatically. I stay up late filling forms."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That helps me understand the situation better. How does it affect you?"
+ },
+ {
+  "speaker": "student",
+  "text": "I think I won't get a job at all. I can't stop looking at the job board, it's all I do."
+ }
+]

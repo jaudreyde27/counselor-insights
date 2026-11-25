@@ -1,0 +1,26 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "Where are you with the summer internship search?"
+ },
+ {
+  "speaker": "student",
+  "text": "I have an interview, which is good. But I don't understand the rules about working in the summer. Friends say CPT, OPT, I don't know what's the difference, or which one I need."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That helps me understand the situation better. What have you looked at so far?"
+ },
+ {
+  "speaker": "student",
+  "text": "The website of the international office, but it was very long. I found a form, but it asked for a letter from my department and I don't know if that comes before or after the job offer."
+ },
+ {
+  "speaker": "counselor",
+  "text": "I appreciate you being open about that. So the sequence is the unclear part."
+ },
+ {
+  "speaker": "student",
+  "text": "Yes, exactly. I need to know what forms and in what order, and how long it takes, because I have to answer the company soon."
+ }
+]

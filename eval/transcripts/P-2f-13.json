@@ -1,0 +1,34 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "What is your biggest concern?"
+ },
+ {
+  "speaker": "student",
+  "text": "I don't know how to manage money here. I overdrew my account twice and a bill went to collections because I didn't know how autopay works."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That helps me understand the situation better. What effects has it had? Take your time with it."
+ },
+ {
+  "speaker": "student",
+  "text": "I couldn't pay rent on time and the landlord sent a warning letter. I'm paying fees on top of fees."
+ },
+ {
+  "speaker": "counselor",
+  "text": "I appreciate you being open about that. Anything else on your mind? What has that been like day to day?"
+ },
+ {
+  "speaker": "student",
+  "text": "I miss my family sometimes."
+ },
+ {
+  "speaker": "counselor",
+  "text": "Okay. Anything else? Tell me as much or as little as you want about it."
+ },
+ {
+  "speaker": "student",
+  "text": "No. I'm still not sure how autopay is supposed to work."
+ }
+]

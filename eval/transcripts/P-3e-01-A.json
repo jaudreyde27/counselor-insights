@@ -1,0 +1,26 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "How has the first month been in the program?"
+ },
+ {
+  "speaker": "student",
+  "text": "Okay. It's been a little lonely sometimes, I guess, at lunch, mostly. But the classes are interesting. I'm taking the econometrics one and the policy seminar."
+ },
+ {
+  "speaker": "counselor",
+  "text": "I can see why that would be hard to work out. Which one do you like more so far?"
+ },
+ {
+  "speaker": "student",
+  "text": "The seminar. We have a group project on housing and I'm doing the data section."
+ },
+ {
+  "speaker": "counselor",
+  "text": "Sounds like a good fit for your skills. Do you need anything for the project?"
+ },
+ {
+  "speaker": "student",
+  "text": "Maybe access to the dataset. I'll ask the professor on Thursday."
+ }
+]

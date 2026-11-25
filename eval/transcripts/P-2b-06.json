@@ -1,0 +1,26 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "It's been a few weeks since we last talked. How has life been?"
+ },
+ {
+  "speaker": "student",
+  "text": "Good, really good. A few of us from the economics class started a Saturday hiking group. Last weekend we did the ridge trail, there were eight of us, and we got pizza afterward."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That sounds like a great way to spend a Saturday. Who's in the group?"
+ },
+ {
+  "speaker": "student",
+  "text": "Two people from my program, a couple of undergrads, and a PhD student from Brazil who knows all the trails. I think it will keep going, we made a group chat."
+ },
+ {
+  "speaker": "counselor",
+  "text": "It sounds like you've built a nice circle. Anything you wanted to cover today?"
+ },
+ {
+  "speaker": "student",
+  "text": "Not really, I just wanted to say hi and tell you. And ask about the library hours during finals week."
+ }
+]

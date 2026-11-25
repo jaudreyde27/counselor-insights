@@ -1,0 +1,26 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "How was your week?"
+ },
+ {
+  "speaker": "student",
+  "text": "Mostly good. Tuesday I had a panic attack before the presentation, my heart was pounding and I couldn't breathe, it was terrifying. It passed after the talk and I felt fine. The rest of the week was calm."
+ },
+ {
+  "speaker": "counselor",
+  "text": "I'm glad it passed. How did the presentation itself go? Take your time with it."
+ },
+ {
+  "speaker": "student",
+  "text": "Well, I got positive feedback. The professor liked the analysis."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That helps me understand the situation better. That's good. What's next on your schedule?"
+ },
+ {
+  "speaker": "student",
+  "text": "The second round next month. I'm okay with it."
+ }
+]

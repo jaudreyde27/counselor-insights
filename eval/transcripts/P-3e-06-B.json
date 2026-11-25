@@ -1,0 +1,26 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "How did the seminar go?"
+ },
+ {
+  "speaker": "student",
+  "text": "Hard. I can't follow what people say. They talk fast and I miss half of it, in every class."
+ },
+ {
+  "speaker": "counselor",
+  "text": "I can see why that would be hard to work out. Is it the same in other classes?"
+ },
+ {
+  "speaker": "student",
+  "text": "Yes, all the classes. I understand the reading but not the discussion, every time. I always stay silent."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That helps me understand the situation better. What has it affected? What has that been like day to day?"
+ },
+ {
+  "speaker": "student",
+  "text": "My participation grades, and I'm avoiding the seminar. It's constant."
+ }
+]

@@ -1,0 +1,26 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "Who do you turn to when things get hard?"
+ },
+ {
+  "speaker": "student",
+  "text": "Nobody, really. I don't have anyone here I can talk to. My friends from home are asleep when I'm up, and here I know people only from class."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That helps me understand the situation better. Has that been the case for a while?"
+ },
+ {
+  "speaker": "student",
+  "text": "Since I arrived. When I got sick last month, I had nobody to bring me food or even ask. I felt invisible."
+ },
+ {
+  "speaker": "counselor",
+  "text": "I appreciate you being open about that. What did you do? Take your time with it."
+ },
+ {
+  "speaker": "student",
+  "text": "Nothing, I managed alone. When something goes wrong, I carry it by myself, and it all builds up."
+ }
+]

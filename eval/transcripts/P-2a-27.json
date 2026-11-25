@@ -1,0 +1,34 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "You said you've been wiped out lately. Tell me what a regular day looks like right now."
+ },
+ {
+  "speaker": "student",
+  "text": "I'm up at six, class till one, then lab till seven, then my part-time job till ten, and then I do the readings. I'm in bed around one. Every day."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That's a very full day. How are you feeling in the middle of it?"
+ },
+ {
+  "speaker": "student",
+  "text": "Tired. Not like a nap would fix it. I'm exhausted all the time, like my body is running on nothing. I fall asleep on the bus and miss my stop. Yesterday I read the same paragraph four times and couldn't tell you what it said."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That sounds like you've been running on empty for a while."
+ },
+ {
+  "speaker": "student",
+  "text": "For months. I keep saying I'll rest after the semester but there's always another deadline. I'm just drained."
+ },
+ {
+  "speaker": "counselor",
+  "text": "What would a day off look like to you?"
+ },
+ {
+  "speaker": "student",
+  "text": "I don't even know. I think I'd sleep for the whole day and not feel any better."
+ }
+]

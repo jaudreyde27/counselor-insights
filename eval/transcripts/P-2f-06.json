@@ -1,0 +1,34 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "How are your classes going?"
+ },
+ {
+  "speaker": "student",
+  "text": "The speaking is hard. I understand the reading but I can't say what I think quickly in discussion."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That makes sense, and it's useful to hear. Is it the same in every class?"
+ },
+ {
+  "speaker": "student",
+  "text": "Yes. When people talk fast I lose track, and by the time I find the words the topic has moved."
+ },
+ {
+  "speaker": "counselor",
+  "text": "Okay, I'm following you. What do you do about it? Tell me as much or as little as you want about it."
+ },
+ {
+  "speaker": "student",
+  "text": "I write my sentences first and translate them. It takes too long, and I stay silent most of the time."
+ },
+ {
+  "speaker": "counselor",
+  "text": "Thank you for explaining that. Anything else? I'd like to understand what that has been like for you."
+ },
+ {
+  "speaker": "student",
+  "text": "My friends are busy this month, so I haven't seen them much."
+ }
+]

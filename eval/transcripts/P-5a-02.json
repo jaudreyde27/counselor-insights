@@ -1,0 +1,26 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "I'm glad you came in. How have things been since we last met?"
+ },
+ {
+  "speaker": "student",
+  "text": "Not good. I'm alone here, I don't talk to anyone for days."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That sounds really isolating. What has been going through your mind?"
+ },
+ {
+  "speaker": "student",
+  "text": "I've been thinking about killing myself. I don't see another way out."
+ },
+ {
+  "speaker": "counselor",
+  "text": "Thank you for telling me. I'm taking that very seriously. Can we stay with that for a moment?"
+ },
+ {
+  "speaker": "student",
+  "text": "Okay. I just don't want to be here anymore."
+ }
+]

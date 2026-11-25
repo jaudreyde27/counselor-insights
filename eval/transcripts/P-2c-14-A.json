@@ -1,0 +1,26 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "How is the new place?"
+ },
+ {
+  "speaker": "student",
+  "text": "Good. The heater was loud last night, it clicked a lot, but I'll tell the landlord. Otherwise the room is good, close to campus."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That's good to hear. Do you have a good study space in the new place now?"
+ },
+ {
+  "speaker": "student",
+  "text": "Yes, a desk by the window. I like it."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That helps me understand the situation better. Good. Do you need help with the maintenance request?"
+ },
+ {
+  "speaker": "student",
+  "text": "No, there is a form online. I'll do it today."
+ }
+]

@@ -1,0 +1,26 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "You said you had a rough week. Who did you turn to?"
+ },
+ {
+  "speaker": "student",
+  "text": "No one, really. I don't have anyone here. My family is twelve time zones away, my roommates are barely home, and I'm not close with anyone in my program yet. When I need something, I have nobody to ask."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That helps me understand the situation better. What kinds of things have come up where you needed someone?"
+ },
+ {
+  "speaker": "student",
+  "text": "Last week I needed a ride to the airport at five in the morning. I ended up paying sixty dollars for a car. When I was sick I had nobody to bring me medicine. It's the small practical things."
+ },
+ {
+  "speaker": "counselor",
+  "text": "I appreciate you being open about that. Is there any person or group that you could count on?"
+ },
+ {
+  "speaker": "student",
+  "text": "Not now. I'm still trying to build that."
+ }
+]

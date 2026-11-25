@@ -1,0 +1,26 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "How is the job search going?"
+ },
+ {
+  "speaker": "student",
+  "text": "I have applied to sixty places. I know how to do it, my resume was checked by the career center and I practice interviews. The problem is that almost all of them say no sponsorship. They filter me out before anyone reads it."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That helps me understand the situation better. What kinds of companies do hire your profile?"
+ },
+ {
+  "speaker": "student",
+  "text": "Some big ones, but a lot of people apply, and the small companies don't want the paperwork. So it's a very small group of employers. I get an interview maybe once in twenty."
+ },
+ {
+  "speaker": "counselor",
+  "text": "I appreciate you being open about that. How do you decide where to apply, given that?"
+ },
+ {
+  "speaker": "student",
+  "text": "Mostly the ones that say they sponsor. But there are not many in my area."
+ }
+]

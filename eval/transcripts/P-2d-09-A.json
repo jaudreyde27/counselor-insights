@@ -1,0 +1,26 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "Let's talk about careers. What are you thinking?"
+ },
+ {
+  "speaker": "student",
+  "text": "I'm applying to around twenty companies. If I didn't get any interviews, I think I'd be really scared, but I have no reason to expect that. My alumni contacts said that the market is good for my field."
+ },
+ {
+  "speaker": "counselor",
+  "text": "I can see why that would be hard to work out. That is encouraging. What is your plan for the applications?"
+ },
+ {
+  "speaker": "student",
+  "text": "Five a week. I made a tracker and my advisor will read the cover letters."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That helps me understand the situation better. Good. Do you want to practice interviews?"
+ },
+ {
+  "speaker": "student",
+  "text": "Maybe in a few weeks."
+ }
+]

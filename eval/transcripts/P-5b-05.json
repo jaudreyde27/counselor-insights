@@ -1,0 +1,26 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "How is this term going?"
+ },
+ {
+  "speaker": "student",
+  "text": "This class is killing me. Seriously, the problem sets take twelve hours each, and I'm so tired. Last week I almost died of embarrassment when I fell asleep in the lecture."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That sounds exhausting. How are you getting through it? Take your time with it."
+ },
+ {
+  "speaker": "student",
+  "text": "Coffee, mostly, and weekends in the library. My advisor says I'm dead if I don't finish the chapter by Friday, but he's joking. I'm just tired all the time."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That helps me understand the situation better. What do you do to rest? What has that been like day to day?"
+ },
+ {
+  "speaker": "student",
+  "text": "Not much. I'm going to a friend's place Saturday, that will be fun."
+ }
+]

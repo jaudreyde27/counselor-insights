@@ -1,0 +1,26 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "How has the semester been going so far?"
+ },
+ {
+  "speaker": "student",
+  "text": "It's been okay with classes, I mean the work is fine. But, um, I don't really talk to anyone outside of class. I go home and the apartment is quiet and I just sit there. Some nights I realize I haven't said a word out loud since the morning, and it feels like I don't belong anywhere here."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That sounds isolating. How long has it been like this? I'd like to understand what that has been like for you."
+ },
+ {
+  "speaker": "student",
+  "text": "Since about October. I thought it would get better once I joined a club, but I went twice and, uh, just stood by the wall."
+ },
+ {
+  "speaker": "counselor",
+  "text": "I appreciate you being open about that. What happened at the club?"
+ },
+ {
+  "speaker": "student",
+  "text": "Nothing really, people were nice. I just didn't know how to start talking, so I left early."
+ }
+]

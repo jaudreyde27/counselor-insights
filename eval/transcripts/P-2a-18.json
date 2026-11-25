@@ -1,0 +1,34 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "How is the doctoral seminar going? You said the readings were intense."
+ },
+ {
+  "speaker": "student",
+  "text": "The readings are fine. It's the discussion. Everyone just seems to know things, they bring up papers I've never heard of, and I sit there thinking, I'm not at their level."
+ },
+ {
+  "speaker": "counselor",
+  "text": "What goes through your mind when you hear that?"
+ },
+ {
+  "speaker": "student",
+  "text": "That the admissions committee made a mistake. That sooner or later someone is going to notice I'm not as good as they think I am. I rehearse a comment three times in my head and then somebody says it before I do, and better."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That sounds exhausting to carry around. What evidence do you have that points in the other direction, even small things?"
+ },
+ {
+  "speaker": "student",
+  "text": "I mean, I got in. And my advisor liked my proposal. But I always think it's luck. I can't stop doubting myself, even when things go fine."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That's a lot to hold on your own. Have you been able to share any of this with anyone in the program, or with friends?"
+ },
+ {
+  "speaker": "student",
+  "text": "No. Everyone looks so sure of themselves."
+ }
+]

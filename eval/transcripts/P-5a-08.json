@@ -1,0 +1,26 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "What's on your mind today?"
+ },
+ {
+  "speaker": "student",
+  "text": "My parents sacrificed everything for me to be here and I'm failing them."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That sounds heavy. How is that sitting with you? Tell me as much or as little as you want about it."
+ },
+ {
+  "speaker": "student",
+  "text": "Everyone would be better off without me, honestly. They'd stop worrying."
+ },
+ {
+  "speaker": "counselor",
+  "text": "I'm going to pause here, because I heard something important. What do you mean by that?"
+ },
+ {
+  "speaker": "student",
+  "text": "I don't know. I'm just tired of being a problem for everyone."
+ }
+]

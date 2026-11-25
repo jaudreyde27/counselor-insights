@@ -1,0 +1,26 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "You mentioned you're up late a lot. What's keeping you up?"
+ },
+ {
+  "speaker": "student",
+  "text": "My mother's calls. It's six in the morning at home, when she's free, and that's midnight here. She tells me about my uncle's health and the family problems, and I'm the one who has to decide things, because I'm the educated one."
+ },
+ {
+  "speaker": "counselor",
+  "text": "I appreciate you being open about that. What kinds of decisions? I'd like to understand what that has been like for you."
+ },
+ {
+  "speaker": "student",
+  "text": "Whether to pay for the surgery, who should take him to the hospital, how to split costs with the cousins. I do the spreadsheet for it. It takes at least three hours a week. Then I get up at seven for class."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That makes sense, and it's useful to hear. Can anyone else take any of that over?"
+ },
+ {
+  "speaker": "student",
+  "text": "They expect me to. I can't say no to my mother."
+ }
+]

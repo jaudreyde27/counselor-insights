@@ -1,0 +1,26 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "Let's go through your schedule for the week."
+ },
+ {
+  "speaker": "student",
+  "text": "I'm behind in three courses, I keep putting off the readings."
+ },
+ {
+  "speaker": "counselor",
+  "text": "Okay, I'm following you. What does your typical day look like?"
+ },
+ {
+  "speaker": "student",
+  "text": "Honestly some days I think about not being alive, but anyway, I wake up at ten and then the day is gone. I want to fix the routine."
+ },
+ {
+  "speaker": "counselor",
+  "text": "I'd like to come back to what you just said about not being alive. But first, can you tell me more about your mornings?"
+ },
+ {
+  "speaker": "student",
+  "text": "Mornings are bad. I stay in bed. I scroll my phone for hours."
+ }
+]

@@ -1,0 +1,26 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "How did the final grade for that class turn out?"
+ },
+ {
+  "speaker": "student",
+  "text": "A B-minus. I think the grading was wrong on one question, my answer was the same as the answer key but the points were taken. I didn't say anything."
+ },
+ {
+  "speaker": "counselor",
+  "text": "Thank you for explaining that. What kept you from saying something?"
+ },
+ {
+  "speaker": "student",
+  "text": "I don't know how to do it. In my culture challenging the teacher is not respectful. Here other students go to office hours and ask for regrades, but they say it so easily, and I don't know the words that are polite but strong enough."
+ },
+ {
+  "speaker": "counselor",
+  "text": "I can see why that would be hard to work out. Would you want to try to ask now?"
+ },
+ {
+  "speaker": "student",
+  "text": "I would, but the semester is over. And I don't know what to write in the email. I keep thinking I will make it worse."
+ }
+]

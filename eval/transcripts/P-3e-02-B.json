@@ -1,0 +1,26 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "How was your week?"
+ },
+ {
+  "speaker": "student",
+  "text": "Anxious again. Every presentation I get panic, my heart pounds, and I can't breathe. It happened Tuesday and last week and the week before."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That sounds exhausting. Is it only presentations? What has that been like day to day?"
+ },
+ {
+  "speaker": "student",
+  "text": "Also before exams, and now even before class. I worry about it all the time, I think about the next time."
+ },
+ {
+  "speaker": "counselor",
+  "text": "I appreciate you being open about that. What has it affected? Tell me as much or as little as you want about it."
+ },
+ {
+  "speaker": "student",
+  "text": "I avoid speaking in class now. I'm scared the panic will come back every day."
+ }
+]

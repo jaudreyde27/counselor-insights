@@ -1,0 +1,26 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "How is the new apartment?"
+ },
+ {
+  "speaker": "student",
+  "text": "Good. The first night the heater was broken and it was cold, I slept badly. The landlord fixed it the next day. Now it's warm and quiet, I like it."
+ },
+ {
+  "speaker": "counselor",
+  "text": "I'm glad it was fixed quickly. How is the commute? I'd like to understand what that has been like for you."
+ },
+ {
+  "speaker": "student",
+  "text": "Twenty minutes by bus. It's fine."
+ },
+ {
+  "speaker": "counselor",
+  "text": "I can see why that would be hard to work out. Do you have a good place to study?"
+ },
+ {
+  "speaker": "student",
+  "text": "Yes, a desk by the window."
+ }
+]

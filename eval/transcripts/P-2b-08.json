@@ -1,0 +1,26 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "Last time you said you had two summer internship options. Where are you with the decision?"
+ },
+ {
+  "speaker": "student",
+  "text": "I think I'm leaning toward the consulting one. It's a bigger name, and they run a program for the whole summer class. The other one is at a smaller company where I'd get more responsibility, but the pay is lower."
+ },
+ {
+  "speaker": "counselor",
+  "text": "Those are two quite different experiences. What matters most to you for this summer?"
+ },
+ {
+  "speaker": "student",
+  "text": "Learning the most, I think, and having something good to say in interviews next year. I made a pros and cons list and I also asked two alumni for their opinion. They were both helpful."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That sounds like a thoughtful process. When do you need to decide?"
+ },
+ {
+  "speaker": "student",
+  "text": "By the end of the month. I'll probably accept the consulting one after one more call with a mentor."
+ }
+]

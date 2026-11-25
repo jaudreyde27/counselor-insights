@@ -1,0 +1,26 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "How are you finding the seminars?"
+ },
+ {
+  "speaker": "student",
+  "text": "I thought I would be fine here. Everyone told me I was top of my class back home, so I figured it would be easy, but I'm not. I sit in seminars and everyone sounds smarter than me and I think they'll find out I don't belong."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That sounds like a heavy thing to carry in the room. When did it start?"
+ },
+ {
+  "speaker": "student",
+  "text": "The first week. It's, um, been the same since."
+ },
+ {
+  "speaker": "counselor",
+  "text": "I can see why that would be hard to work out. Does it happen in every seminar?"
+ },
+ {
+  "speaker": "student",
+  "text": "Mostly the ones where we have to speak."
+ }
+]

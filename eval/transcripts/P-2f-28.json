@@ -1,0 +1,34 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "How are you?"
+ },
+ {
+  "speaker": "student",
+  "text": "Lonely. I eat alone and I haven't talked to anyone in days."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That helps me understand the situation better. What else? Tell me as much or as little as you want about it."
+ },
+ {
+  "speaker": "student",
+  "text": "I don't know how things work here, the bus pass, the bank app, the laundry system, I keep getting it wrong."
+ },
+ {
+  "speaker": "counselor",
+  "text": "I appreciate you being open about that. How is the loneliness affecting you? I'd like to understand what that has been like for you."
+ },
+ {
+  "speaker": "student",
+  "text": "I stay in my room. I stopped going to events and I feel nobody would notice."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That makes sense, and it's useful to hear. And the daily things?"
+ },
+ {
+  "speaker": "student",
+  "text": "I got a fine for the wrong bin day and I missed a bus. I spend hours figuring out simple stuff."
+ }
+]

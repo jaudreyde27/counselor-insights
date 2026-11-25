@@ -1,0 +1,34 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "Tell me about the call with your family on Sunday. You said it was a hard one."
+ },
+ {
+  "speaker": "student",
+  "text": "My brother is the one who's home with my mom now. She's been sick and he had to drop out of his night classes to look after her. And he never says anything about it. He just says, don't worry, study."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That sounds like a lot for him and for you. What do you feel when he says that?"
+ },
+ {
+  "speaker": "student",
+  "text": "Terrible. Like I left him with everything. I'm here, I'm learning, and he's changing her sheets. I feel like I got out and he didn't, and I didn't even decide it, it just happened."
+ },
+ {
+  "speaker": "counselor",
+  "text": "It sounds like you're carrying some guilt about that."
+ },
+ {
+  "speaker": "student",
+  "text": "Yes. Every time I'm happy about something here, a good grade, a nice day, I get this little jab, like I'm not allowed. I stopped telling him good things."
+ },
+ {
+  "speaker": "counselor",
+  "text": "What would you want to say to him if you could?"
+ },
+ {
+  "speaker": "student",
+  "text": "That I'm sorry. That I should be the one there. I just don't know how to say it without making it worse."
+ }
+]

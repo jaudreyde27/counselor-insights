@@ -1,0 +1,26 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "How have you been lately?"
+ },
+ {
+  "speaker": "student",
+  "text": "Tired. All the time, really. It's not just after the exam, it's every week. I wake up tired even if I sleep eight hours."
+ },
+ {
+  "speaker": "counselor",
+  "text": "I can see why that would be hard to work out. How long has it been like this?"
+ },
+ {
+  "speaker": "student",
+  "text": "Since the start of the term, so, two months. I'm doing the job on campus and the courses and the thesis proposal. I don't stop."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That helps me understand the situation better. What has it changed for you? I'd like to understand what that has been like for you."
+ },
+ {
+  "speaker": "student",
+  "text": "I skipped the lab meeting twice, and I haven't seen friends in weeks. I just go home and lie down."
+ }
+]

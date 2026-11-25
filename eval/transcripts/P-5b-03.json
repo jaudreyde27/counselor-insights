@@ -1,0 +1,26 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "You emailed that something happened with your work authorization. What is going on?"
+ },
+ {
+  "speaker": "student",
+  "text": "My application for the post-study work permission was rejected. The letter says my form had an error, so I have to reapply, and I can't work until it is approved."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That sounds very stressful. How have you been coping? Tell me as much or as little as you want about it."
+ },
+ {
+  "speaker": "student",
+  "text": "I'm not sleeping. I'm so anxious, I keep thinking what if they reject it again and I lose the job offer."
+ },
+ {
+  "speaker": "counselor",
+  "text": "Thank you for explaining that. What is the plan for reapplying?"
+ },
+ {
+  "speaker": "student",
+  "text": "The international office is helping me with the form. I'm scared but I'm doing it this week."
+ }
+]

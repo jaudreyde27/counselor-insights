@@ -1,0 +1,26 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "Your advisor encouraged you to submit to the spring conference. Are you planning to?"
+ },
+ {
+  "speaker": "student",
+  "text": "The paper is good, I think. But the registration is six hundred dollars, plus the flight and the hotel. The department only covers a part of it if you're presenting, and they pay after, not before."
+ },
+ {
+  "speaker": "counselor",
+  "text": "I can see why that would be hard to work out. So you'd have to cover it up front?"
+ },
+ {
+  "speaker": "student",
+  "text": "Yes, and I don't have it. I have about two hundred in my account until the next stipend. So I don't think I can go, even though it would help me meet people in the field."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That helps me understand the situation better. Have you asked about advance funding?"
+ },
+ {
+  "speaker": "student",
+  "text": "Yes, they said no. It's just the process."
+ }
+]

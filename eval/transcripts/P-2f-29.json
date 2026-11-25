@@ -1,0 +1,34 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "What has been on your mind?"
+ },
+ {
+  "speaker": "student",
+  "text": "I'm ashamed. I failed a qualifying section and I told nobody, I can't look at my advisor."
+ },
+ {
+  "speaker": "counselor",
+  "text": "I appreciate you being open about that. What else? I'd like to understand what that has been like for you."
+ },
+ {
+  "speaker": "student",
+  "text": "The fellowship says I need to pass all sections by June or I lose the funding."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That makes sense, and it's useful to hear. How does the shame show up?"
+ },
+ {
+  "speaker": "student",
+  "text": "I hide in the lab and avoid people. I feel like everyone knows."
+ },
+ {
+  "speaker": "counselor",
+  "text": "Okay, I'm following you. And the rule? Take your time with it."
+ },
+ {
+  "speaker": "student",
+  "text": "There are no exceptions, they said. If I don't pass I lose my stipend and I can't pay rent."
+ }
+]

@@ -1,0 +1,26 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "You sounded irritated in your email. What's going on?"
+ },
+ {
+  "speaker": "student",
+  "text": "Yeah. My group keeps changing the plan without telling me. It's the third time, I find out in the chat after they decided."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That sounds exhausting. How do you feel about it? Take your time with it."
+ },
+ {
+  "speaker": "student",
+  "text": "I'm angry. I do my part on time and nobody listens to me. I'm sick of it, honestly, it happens every week."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That helps me understand the situation better. Has it changed how you work with them?"
+ },
+ {
+  "speaker": "student",
+  "text": "I stopped replying in the chat, and I do my section alone now. I can't think about anything else when I open the group folder."
+ }
+]

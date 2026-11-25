@@ -1,0 +1,26 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "How did your finals turn out?"
+ },
+ {
+  "speaker": "student",
+  "text": "Better than I expected. I got an A in statistics and an A-minus in the policy course. The professor wrote a nice note on my final paper."
+ },
+ {
+  "speaker": "counselor",
+  "text": "I can see why that would be hard to work out. Congratulations, you worked hard on those. What are you planning for the break?"
+ },
+ {
+  "speaker": "student",
+  "text": "A road trip with two friends, we're driving down the coast for five days. We have a rough route and I booked the first motel. I've never done a road trip, so I'm looking forward to it."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That sounds like a fun way to rest. Anything you wanted to talk about before the break?"
+ },
+ {
+  "speaker": "student",
+  "text": "Just the course list for next term. I think I have what I need, I'll email you if something changes."
+ }
+]

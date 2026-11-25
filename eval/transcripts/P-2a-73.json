@@ -1,0 +1,26 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "Let's review your applications. Which ones moved forward?"
+ },
+ {
+  "speaker": "student",
+  "text": "Only the ones where I got a referral. A second-year knew someone at one company and that one got me an interview in two days. The ones where I applied online, nothing."
+ },
+ {
+  "speaker": "counselor",
+  "text": "I appreciate you being open about that. Can you get referrals for the others?"
+ },
+ {
+  "speaker": "student",
+  "text": "I tried. I wrote to people from my school who work at those companies. Most didn't answer. I don't know anyone personally, and a referral from a stranger doesn't carry weight, I think."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That makes sense, and it's useful to hear. What would change that? What has that been like day to day?"
+ },
+ {
+  "speaker": "student",
+  "text": "Knowing someone who is already inside. But I came here without any contacts. It's difficult to start from zero."
+ }
+]

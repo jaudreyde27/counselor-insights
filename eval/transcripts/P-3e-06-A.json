@@ -1,0 +1,26 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "How did the seminar go?"
+ },
+ {
+  "speaker": "student",
+  "text": "Good. One time I couldn't follow what a classmate said, he talked very fast, so I asked him to repeat and he did. Otherwise I understood everything and I spoke twice."
+ },
+ {
+  "speaker": "counselor",
+  "text": "Thank you for explaining that. Good that you asked him to repeat. What did you speak about?"
+ },
+ {
+  "speaker": "student",
+  "text": "About the reading, the second case. My point was understood."
+ },
+ {
+  "speaker": "counselor",
+  "text": "I can see why that would be hard to work out. Good. What do you want to work on next?"
+ },
+ {
+  "speaker": "student",
+  "text": "Maybe presenting more slowly."
+ }
+]

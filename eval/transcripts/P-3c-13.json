@@ -1,0 +1,26 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "What has been on your mind since we last spoke?"
+ },
+ {
+  "speaker": "student",
+  "text": "Yesterday I mispronounced my advisor's name in front of the whole lab and everyone went quiet. I wanted to disappear. I keep replaying it. And honestly, a bigger problem is I don't follow half of what's said in lab meetings because they speak so fast and use slang."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That sounds uncomfortable. How do you handle the lab meetings? Tell me as much or as little as you want about it."
+ },
+ {
+  "speaker": "student",
+  "text": "I nod along but I'm lost, and then I can't ask questions because my sentences come out wrong."
+ },
+ {
+  "speaker": "counselor",
+  "text": "Thank you for explaining that. Which of the two would you like to start with today?"
+ },
+ {
+  "speaker": "student",
+  "text": "Maybe the lab meetings."
+ }
+]

@@ -1,0 +1,26 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "Tell me what's been happening with the tuition payments."
+ },
+ {
+  "speaker": "student",
+  "text": "I can't pay. I owe four thousand dollars and I have nothing."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That makes sense, and it's useful to hear. That is a heavy load. How are you feeling about it?"
+ },
+ {
+  "speaker": "student",
+  "text": "Panicked. I can't breathe when I think about it."
+ },
+ {
+  "speaker": "counselor",
+  "text": "Okay, I'm following you. What would you like to change about this situation?"
+ },
+ {
+  "speaker": "student",
+  "text": "I want this to be over. Maybe it would be easier if I wasn't around. I'm not saying I'd do it."
+ }
+]

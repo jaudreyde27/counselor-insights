@@ -1,0 +1,34 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "What would you like to focus on?"
+ },
+ {
+  "speaker": "student",
+  "text": "The job search. I've sent sixty applications and most say they won't sponsor, so I get filtered out. Two interviews ended when they asked about authorization."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That helps me understand the situation better. How long have you been searching?"
+ },
+ {
+  "speaker": "student",
+  "text": "Since September. I apply every night and I have almost no replies."
+ },
+ {
+  "speaker": "counselor",
+  "text": "I appreciate you being open about that. What worries you most about the timeline?"
+ },
+ {
+  "speaker": "student",
+  "text": "I'm running out of time before graduation, and the employers who do sponsor only hire for a few roles."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That makes sense, and it's useful to hear. Let's make a list of employers that have sponsored before."
+ },
+ {
+  "speaker": "student",
+  "text": "Okay, thank you."
+ }
+]

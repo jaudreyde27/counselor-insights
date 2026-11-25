@@ -1,0 +1,26 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "I noticed in the group meeting you said yes to the action items. How clear were they for you?"
+ },
+ {
+  "speaker": "student",
+  "text": "Yes, clear. Everyone was talking and I agreed with the plan, so it's fine."
+ },
+ {
+  "speaker": "counselor",
+  "text": "I appreciate you being open about that. Can you tell me what your part was, as you understood it?"
+ },
+ {
+  "speaker": "student",
+  "text": "Um, I think to send the, the draft, by Friday? Or maybe the survey. I'm not sure. I wrote it down but they said it very fast. I usually check the email after and use the translator."
+ },
+ {
+  "speaker": "counselor",
+  "text": "How does the translator work out for the longer emails?"
+ },
+ {
+  "speaker": "student",
+  "text": "Sometimes it's strange. Last week I replied to my professor and he wrote back, what do you mean? I think I used a wrong word. I read everything two times and still maybe I miss something."
+ }
+]

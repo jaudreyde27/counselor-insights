@@ -1,0 +1,34 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "How has the lab work been? You were so excited about the project in September."
+ },
+ {
+  "speaker": "student",
+  "text": "It's fine. I go in, I run the samples, I write the notes. I do what I'm supposed to do."
+ },
+ {
+  "speaker": "counselor",
+  "text": "It sounds a little flat. What's changed since September?"
+ },
+ {
+  "speaker": "student",
+  "text": "I don't know. I used to read papers on the weekend for fun. Now I open them and I'm just looking at the words. I don't feel anything about the results anymore, even the good ones. I keep going because that's the job."
+ },
+ {
+  "speaker": "counselor",
+  "text": "I'm wondering whether it's just the lab or something larger. Has anything felt different for you outside of the lab as well?"
+ },
+ {
+  "speaker": "student",
+  "text": "I skip things. I used to cook, now I eat crackers over the sink. Everything feels like too much effort, even small stuff, like answering texts. I stare at the screen for a long time before I do anything."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That sounds like it's been wearing you down quietly, over a long time, without anyone really noticing from the outside."
+ },
+ {
+  "speaker": "student",
+  "text": "Yeah. I feel like a battery that doesn't charge anymore."
+ }
+]

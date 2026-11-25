@@ -1,0 +1,26 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "What happened with your roommate?"
+ },
+ {
+  "speaker": "student",
+  "text": "We had a screaming fight last night. He keeps leaving dishes and bringing friends over at midnight. I told him I couldn't take it, and he said I'm too sensitive."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That sounds really tense. Has this happened before? Take your time with it."
+ },
+ {
+  "speaker": "student",
+  "text": "Every week. I told him five times and nothing changes. I don't talk to him, I stay in my room, we haven't spoken since."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That sounds like a very frustrating situation to be in. How are you feeling about it right now?"
+ },
+ {
+  "speaker": "student",
+  "text": "Furious. I'm so frustrated I can't study. I'm asking housing for a room change today."
+ }
+]

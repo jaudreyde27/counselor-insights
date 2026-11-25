@@ -1,0 +1,26 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "You mentioned printing problems last week. Did that get sorted out?"
+ },
+ {
+  "speaker": "student",
+  "text": "Yes, the library printer was jammed for like an hour, that was annoying. But I used the other floor. It's fine."
+ },
+ {
+  "speaker": "counselor",
+  "text": "I can see why that would be hard to work out. Good. How is the group project coming along?"
+ },
+ {
+  "speaker": "student",
+  "text": "Pretty well. We split the sections and I'm writing the market analysis."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That helps me understand the situation better. When is it due?"
+ },
+ {
+  "speaker": "student",
+  "text": "The fifteenth. I'll send you a draft if you want to look."
+ }
+]

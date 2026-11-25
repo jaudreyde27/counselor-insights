@@ -1,0 +1,34 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "What has been the hardest part of this term?"
+ },
+ {
+  "speaker": "student",
+  "text": "Time. I start every project the night before and I'm always late. My studio is in Pennant Hall and I'm there until three in the morning before every review."
+ },
+ {
+  "speaker": "counselor",
+  "text": "I appreciate you being open about that. How is that affecting you?"
+ },
+ {
+  "speaker": "student",
+  "text": "Prof. Imelda Vance gave me a warning about missed deadlines. Bastian, my roommate, says I should plan in small steps, but I don't know how to break a big model into tasks."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That makes sense. What else is on your mind at Cedar Hollow University?"
+ },
+ {
+  "speaker": "student",
+  "text": "My father in Sendai had surgery and my mother calls me every night to ask for help with the insurance paperwork. I'm the only one who can read English, so it takes hours."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That makes sense, and it's useful to hear. Let's look at both. Would it help to start with a weekly plan?"
+ },
+ {
+  "speaker": "student",
+  "text": "Yes, I'd like that. Thank you."
+ }
+]

@@ -1,0 +1,34 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "How did your first group presentation go?"
+ },
+ {
+  "speaker": "student",
+  "text": "I was so embarrassed. I mixed up two slides and everyone stared. I wanted to leave the room."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That sounds like a painful moment. What else came out of it? What has that been like day to day?"
+ },
+ {
+  "speaker": "student",
+  "text": "The professor said my part didn't have a clear argument. In my country we just present the facts. I didn't know that here you're expected to take a position and defend it."
+ },
+ {
+  "speaker": "counselor",
+  "text": "I appreciate you being open about that. So the expectations were different from what you had learned."
+ },
+ {
+  "speaker": "student",
+  "text": "Yes, and nobody explained it ahead of time. I'm learning from my mistakes. I also think the grade was unfair because the group changed the slides without telling me."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That makes sense, and it's useful to hear. Did you raise that with anyone?"
+ },
+ {
+  "speaker": "student",
+  "text": "No. I don't know how to say it to the professor without sounding like I'm blaming my team. I don't have the words for that kind of email."
+ }
+]

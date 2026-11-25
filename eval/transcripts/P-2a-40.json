@@ -1,0 +1,26 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "How many applications have you sent out since our last session?"
+ },
+ {
+  "speaker": "student",
+  "text": "About thirty. Same CV every time, it's very detailed, four pages, with my father's name and my marks from every school. No response from anyone. I think it's just a bad year."
+ },
+ {
+  "speaker": "counselor",
+  "text": "I appreciate you being open about that. Have you shown your CV to anyone who works in the industry here?"
+ },
+ {
+  "speaker": "student",
+  "text": "No. Why would it be wrong? It has all my information. I also don't send a thank you email after interviews because it didn't seem necessary, in my country they just call you if you got the job."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That makes sense, and it's useful to hear. Do you know what employers here expect to see?"
+ },
+ {
+  "speaker": "student",
+  "text": "Not exactly. Nobody explained it."
+ }
+]

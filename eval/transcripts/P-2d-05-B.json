@@ -1,0 +1,26 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "Do you feel lonely here?"
+ },
+ {
+  "speaker": "student",
+  "text": "Yeah, I do, actually. I didn't want to say it but I eat alone every day and I go home to an empty apartment. I think about it a lot."
+ },
+ {
+  "speaker": "counselor",
+  "text": "Thank you for telling me. How long has it been? Tell me as much or as little as you want about it."
+ },
+ {
+  "speaker": "student",
+  "text": "Since September. I don't know anyone well enough to call. On weekends I don't speak to anybody."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That makes sense, and it's useful to hear. How does it affect you?"
+ },
+ {
+  "speaker": "student",
+  "text": "I feel heavy in the evenings, and I stopped going to lab dinners because I feel out of place there too."
+ }
+]

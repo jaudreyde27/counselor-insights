@@ -1,0 +1,26 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "How was the career fair last week?"
+ },
+ {
+  "speaker": "student",
+  "text": "It was big, forty companies. I prepared a short pitch, I printed my resume. But at the first five booths they asked me, are you a citizen or a permanent resident? And when I said no, they said sorry, we can't hire you."
+ },
+ {
+  "speaker": "counselor",
+  "text": "I can see why that would be hard to work out. How many did you speak to in total?"
+ },
+ {
+  "speaker": "student",
+  "text": "Maybe twelve. Only three said they might consider me. The rest just said they don't have the ability to sponsor. It's not that I lack the skills, the door is simply closed for most of them."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That helps me understand the situation better. What did you take away from it?"
+ },
+ {
+  "speaker": "student",
+  "text": "To only go to the few that are open to it. But it's a very short list."
+ }
+]

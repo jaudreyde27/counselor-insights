@@ -1,0 +1,26 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "How is your budget this month?"
+ },
+ {
+  "speaker": "student",
+  "text": "This month rent was due and I was short a hundred dollars, so I borrowed from a friend. It was stressful, I skipped lunch twice. It's resolved now, my stipend came in. Next month should be fine."
+ },
+ {
+  "speaker": "counselor",
+  "text": "I'm glad it's resolved. How are you feeling about next month? Tell me as much or as little as you want about it."
+ },
+ {
+  "speaker": "student",
+  "text": "Fine. I made a plan for the groceries."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That makes sense, and it's useful to hear. Good. Anything else you'd like to talk about?"
+ },
+ {
+  "speaker": "student",
+  "text": "My course plan. I need one more elective."
+ }
+]

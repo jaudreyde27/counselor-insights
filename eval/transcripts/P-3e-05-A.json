@@ -1,0 +1,26 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "How are you finding things so far?"
+ },
+ {
+  "speaker": "student",
+  "text": "Good. Today was a hard day, it's my grandmother's birthday and I really missed home, I cried a bit this morning. But I'm okay now, I went to class and I'm fine."
+ },
+ {
+  "speaker": "counselor",
+  "text": "Okay, I'm following you. It's natural to feel that on a day like that. How are the classes?"
+ },
+ {
+  "speaker": "student",
+  "text": "Good. I like the statistics course."
+ },
+ {
+  "speaker": "counselor",
+  "text": "Thank you for explaining that. What do you like about it? I'd like to understand what that has been like for you."
+ },
+ {
+  "speaker": "student",
+  "text": "The professor explains with real examples. It's clear."
+ }
+]

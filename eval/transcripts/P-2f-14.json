@@ -1,0 +1,34 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "How is the job search?"
+ },
+ {
+  "speaker": "student",
+  "text": "Nothing. Two hundred applications and no offers because they can't hire someone who needs authorization. I spend every night on it."
+ },
+ {
+  "speaker": "counselor",
+  "text": "I appreciate you being open about that. What has it changed for you? What has that been like day to day?"
+ },
+ {
+  "speaker": "student",
+  "text": "I stopped attending classes some days, I'm applying in my home country now, and I may leave the program."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That makes sense, and it's useful to hear. Anything else? Tell me as much or as little as you want about it."
+ },
+ {
+  "speaker": "student",
+  "text": "I doubt myself a bit, sure."
+ },
+ {
+  "speaker": "counselor",
+  "text": "Okay. Anything else? I'd like to understand what that has been like for you."
+ },
+ {
+  "speaker": "student",
+  "text": "No. I have to decide by January if I'm staying."
+ }
+]

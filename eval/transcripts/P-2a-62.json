@@ -1,0 +1,26 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "Let's finalize your spring courses. Are you registered for everything?"
+ },
+ {
+  "speaker": "student",
+  "text": "No, there's a hold on my account. It says see the bursar. I went to the bursar and they said it's from the health office. The health office said they already cleared it, and it just hasn't updated in the system."
+ },
+ {
+  "speaker": "counselor",
+  "text": "I can see why that would be hard to work out. So the clearance exists, but it hasn't reached the registration system."
+ },
+ {
+  "speaker": "student",
+  "text": "Yes. They said it could take ten business days, but registration for my required class closes in four. Nobody has a way to push it faster."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That helps me understand the situation better. Did anyone suggest a workaround?"
+ },
+ {
+  "speaker": "student",
+  "text": "One person said maybe I can email the professor to add me later. But I don't know if that works. Everything seems to depend on a different person."
+ }
+]

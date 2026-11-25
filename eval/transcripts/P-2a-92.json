@@ -1,0 +1,26 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "You said you missed the deadline because you were unwell. Did you tell your instructor?"
+ },
+ {
+  "speaker": "student",
+  "text": "No. It's not something I discuss. In my family if you say you're struggling, people think you're making excuses, or that you're weak. I felt that if I explained, they'd see me differently."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That makes sense, and it's useful to hear. What did you do instead?"
+ },
+ {
+  "speaker": "student",
+  "text": "I submitted late and took the penalty. I could have asked for an extension and probably gotten it, but I couldn't make myself write that email. Also I haven't told my advisor, and I wouldn't want her to see me as someone who needs special treatment."
+ },
+ {
+  "speaker": "counselor",
+  "text": "Okay, I'm following you. Is that how you handle other things too?"
+ },
+ {
+  "speaker": "student",
+  "text": "Yes. I'd rather lose points than ask."
+ }
+]

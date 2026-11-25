@@ -1,0 +1,34 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "Your qualifying exam is coming up. How is the preparation going?"
+ },
+ {
+  "speaker": "student",
+  "text": "It's going. I'm on schedule. I do four hours in the morning and four in the evening."
+ },
+ {
+  "speaker": "counselor",
+  "text": "Eight hours is a lot. How are you feeling about it overall?"
+ },
+ {
+  "speaker": "student",
+  "text": "I keep checking the exam committee's emails to see if something changed. I check them like, twenty times a day. And I woke up last night at two thinking I'd read the wrong chapter, and I got out of bed and checked."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That sounds like your mind isn't getting much rest. What happens when you think about the exam itself?"
+ },
+ {
+  "speaker": "student",
+  "text": "I picture the room and I can't breathe properly, like, it's hard to get air for a second. Then I tell myself it's fine and I go back to the book. I've been doing that all week."
+ },
+ {
+  "speaker": "counselor",
+  "text": "What do you think you're most afraid of?"
+ },
+ {
+  "speaker": "student",
+  "text": "Not passing. Everything depends on it. If I stop I think something bad will happen."
+ }
+]

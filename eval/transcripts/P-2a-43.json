@@ -1,0 +1,26 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "You mentioned a bill from the hospital that you weren't sure about?"
+ },
+ {
+  "speaker": "student",
+  "text": "Yes, it's eight hundred dollars. I went to the emergency room for my wrist last month. The school plan was supposed to pay for it, I thought, but the letter says I owe this."
+ },
+ {
+  "speaker": "counselor",
+  "text": "Thank you for explaining that. What does the letter say about why?"
+ },
+ {
+  "speaker": "student",
+  "text": "Something about the hospital being out of network. I didn't know there was an in-network. I just went to the nearest one. And there was another paper saying it's not a bill, it's an explanation of benefits. I can't tell which is the real bill."
+ },
+ {
+  "speaker": "counselor",
+  "text": "I can see why that would be hard to work out. How would you want to approach it?"
+ },
+ {
+  "speaker": "student",
+  "text": "I don't know where to begin. Who do I call, the hospital or the insurance? Nobody told me about any of this."
+ }
+]

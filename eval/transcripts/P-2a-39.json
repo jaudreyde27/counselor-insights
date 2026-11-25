@@ -1,0 +1,26 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "Let's work on your application materials. Where are you with them?"
+ },
+ {
+  "speaker": "student",
+  "text": "I have a resume from home, it's three pages, with my photo and my date of birth. A friend said that's wrong here. I don't know what the right format is. And what is a cover letter? Do I write it for every job or just some of them?"
+ },
+ {
+  "speaker": "counselor",
+  "text": "Those are good questions. What do you think the purpose of a cover letter is?"
+ },
+ {
+  "speaker": "student",
+  "text": "Maybe to introduce myself? I tried writing one and it sounded very formal, like a letter to a king. I don't know how to talk about my own skills without sounding arrogant. At home you let others praise you."
+ },
+ {
+  "speaker": "counselor",
+  "text": "Okay, I'm following you. So the style of presenting yourself is part of what's new."
+ },
+ {
+  "speaker": "student",
+  "text": "Yes. I need examples, and someone to tell me what's normal."
+ }
+]

@@ -1,0 +1,34 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "How is the group project going? The last time we spoke you were a bit worried about the presentation."
+ },
+ {
+  "speaker": "student",
+  "text": "It's actually going well. We split the sections, I have the data part, and we met yesterday for like three hours and it went smoothly."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That's good to hear. How did the meeting end?"
+ },
+ {
+  "speaker": "student",
+  "text": "Everyone left together, they were going to get dinner, and it was like they forgot to ask, or maybe they asked and I said no, I don't remember. I went home and ate cereal. I do that a lot."
+ },
+ {
+  "speaker": "counselor",
+  "text": "Would you have wanted to go along?"
+ },
+ {
+  "speaker": "student",
+  "text": "Yeah, I really would have. I just, I feel so alone here sometimes, even when I'm in a room full of people. Like, I'm there, but nobody knows me. I wish somebody would just ask me twice."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That sounds like it hurts. Is there something small you could try, even just saying yes next time?"
+ },
+ {
+  "speaker": "student",
+  "text": "Maybe. I'll try saying yes. It's just that I'd rather have someone who already knows me."
+ }
+]

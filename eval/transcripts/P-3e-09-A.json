@@ -1,0 +1,26 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "Who do you talk to when you're stressed?"
+ },
+ {
+  "speaker": "student",
+  "text": "Usually my roommate. Once last week she was away and I didn't have anyone to talk to about the exam, which was a bit hard. But she came back on Sunday and we talked. So it's fine."
+ },
+ {
+  "speaker": "counselor",
+  "text": "I appreciate you being open about that. Good that she's back. How are things with your other friends?"
+ },
+ {
+  "speaker": "student",
+  "text": "Good. We're planning a dinner on Saturday."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That makes sense, and it's useful to hear. What are you cooking? I'd like to understand what that has been like for you."
+ },
+ {
+  "speaker": "student",
+  "text": "Something from my country, moussaka. I'm going shopping tomorrow."
+ }
+]

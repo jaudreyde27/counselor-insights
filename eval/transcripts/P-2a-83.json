@@ -1,0 +1,26 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "How's the apartment search going?"
+ },
+ {
+  "speaker": "student",
+  "text": "I contacted nine places. The listings were available, I wrote with the same details, and I called. When I used my full name and phone number, the replies stopped. A friend with a different name asked for the same apartment and got a showing the same day."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That sounds very frustrating. What did you do? Tell me as much or as little as you want about it."
+ },
+ {
+  "speaker": "student",
+  "text": "Nothing, really. Two landlords asked where I'm from and whether I have a local guarantor before I even visited. I don't know if I can prove it, but I think it's because of my name and the way I sound on the phone."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That makes sense, and it's useful to hear. Would you want to talk about options for reporting it?"
+ },
+ {
+  "speaker": "student",
+  "text": "Maybe. I don't know if it would make any difference."
+ }
+]

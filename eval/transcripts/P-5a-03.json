@@ -1,0 +1,26 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "How are you doing today? You looked tired in the hallway."
+ },
+ {
+  "speaker": "student",
+  "text": "I haven't slept properly in weeks. I'm so exhausted, I can't do anything."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That sounds exhausting. What has been weighing on you the most? What has that been like day to day?"
+ },
+ {
+  "speaker": "student",
+  "text": "The thesis. I'm so afraid I will fail and let everyone down."
+ },
+ {
+  "speaker": "counselor",
+  "text": "I can see how heavy that is. Is there anything else you want me to know?"
+ },
+ {
+  "speaker": "student",
+  "text": "I want to end my life. I've been thinking about it every night this week."
+ }
+]

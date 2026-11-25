@@ -1,0 +1,26 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "How is the search for research assistant positions going?"
+ },
+ {
+  "speaker": "student",
+  "text": "I only look at the ones on campus. The lab in the engineering school has a better one, with an outside company, but I can't apply for it, so I don't look at it anymore."
+ },
+ {
+  "speaker": "counselor",
+  "text": "Thank you for explaining that. What makes you say you can't apply?"
+ },
+ {
+  "speaker": "student",
+  "text": "My permission to work only covers certain things. I read it carefully last year. Anything with an outside payer is not allowed. So I just skip those. My friend who's a citizen applied for three of them and got an interview."
+ },
+ {
+  "speaker": "counselor",
+  "text": "I can see why that would be hard to work out. How do you feel about having to skip them?"
+ },
+ {
+  "speaker": "student",
+  "text": "It's just how it is. I just wish the good projects were all on campus."
+ }
+]

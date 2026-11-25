@@ -1,0 +1,26 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "You said the paperwork was stuck. Tell me more."
+ },
+ {
+  "speaker": "student",
+  "text": "Yes. My transcript request has been bouncing between the registrar and the department for six weeks. Each says it is the other's job."
+ },
+ {
+  "speaker": "counselor",
+  "text": "I can see why that would be hard to work out. What have you tried?"
+ },
+ {
+  "speaker": "student",
+  "text": "I went three times, and I sent five emails. They keep asking for the same form, which I already filed. I have no answer."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That helps me understand the situation better. How is it affecting you? I'd like to understand what that has been like for you."
+ },
+ {
+  "speaker": "student",
+  "text": "I can't apply to the scholarship without the transcript. The deadline is next week and I can't sleep."
+ }
+]

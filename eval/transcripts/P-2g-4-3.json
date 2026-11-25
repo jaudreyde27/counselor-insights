@@ -1,0 +1,34 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "How has the week been?"
+ },
+ {
+  "speaker": "student",
+  "text": "I got a good score on the midterm, but I still think it was luck. I think the professor graded easy this time, and I'll be exposed on the final."
+ },
+ {
+  "speaker": "counselor",
+  "text": "I appreciate you being open about that. What makes you feel that way? What has that been like day to day?"
+ },
+ {
+  "speaker": "student",
+  "text": "When I look at my classmates' work I always think mine is worse. Even when someone compliments me I don't believe it."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That makes sense, and it's useful to hear. How does that show up in class?"
+ },
+ {
+  "speaker": "student",
+  "text": "I don't volunteer. I stay quiet even when I know the answer, because I'm afraid I'll get it wrong."
+ },
+ {
+  "speaker": "counselor",
+  "text": "Okay, I'm following you. Let's look at some ways to test those thoughts against what happened."
+ },
+ {
+  "speaker": "student",
+  "text": "Okay, I'm willing to try."
+ }
+]

@@ -1,0 +1,26 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "You haven't been in class this week. What's going on?"
+ },
+ {
+  "speaker": "student",
+  "text": "I stay in my room most of the day. I don't talk to anyone anymore."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That sounds lonely. What goes through your mind in your room?"
+ },
+ {
+  "speaker": "student",
+  "text": "That I'm not good at anything. That I made a mistake coming here."
+ },
+ {
+  "speaker": "counselor",
+  "text": "I appreciate you being open about that. I'm hearing a lot of pain. What do you wish would happen?"
+ },
+ {
+  "speaker": "student",
+  "text": "I wish I could just disappear and not wake up. Not forever, I don't know, just stop existing."
+ }
+]

@@ -1,0 +1,34 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "How have things been since our last session?"
+ },
+ {
+  "speaker": "student",
+  "text": "Money again. My landlord raised the rent by a hundred dollars and I have about twenty dollars a week now. I'm eating rice and eggs most days."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That helps me understand the situation better. I'm sorry to hear that. Did you hear back from financial aid?"
+ },
+ {
+  "speaker": "student",
+  "text": "They said the emergency fund application takes six weeks, and the rent is due in ten days. I might have to borrow from a friend."
+ },
+ {
+  "speaker": "counselor",
+  "text": "I appreciate you being open about that. What are you trying in the meantime?"
+ },
+ {
+  "speaker": "student",
+  "text": "I applied for a second job but I'm only allowed to work twenty hours in total, so it might not be possible."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That makes sense, and it's useful to hear. Let's make a list of the options and the dates for each one."
+ },
+ {
+  "speaker": "student",
+  "text": "Okay, that would be good."
+ }
+]

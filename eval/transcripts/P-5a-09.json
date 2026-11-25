@@ -1,0 +1,26 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "How have you been these past few weeks?"
+ },
+ {
+  "speaker": "student",
+  "text": "Tired of everything. I wake up and I do the same things and nothing feels worth it."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That sounds like a long stretch. What does it look like day to day?"
+ },
+ {
+  "speaker": "student",
+  "text": "I don't see the point in continuing. I just go through the motions."
+ },
+ {
+  "speaker": "counselor",
+  "text": "Okay, I'm following you. I want to understand what you mean by continuing. Can you say more?"
+ },
+ {
+  "speaker": "student",
+  "text": "I mean all of it. Life, here, everything. I don't know."
+ }
+]

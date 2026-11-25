@@ -1,0 +1,26 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "Networking came up last time, so I'd like to hear how it's going now and what you've tried since we talked."
+ },
+ {
+  "speaker": "student",
+  "text": "I know how to do it. I know about coffee chats, informational interviews, I even have a script for LinkedIn messages. But I don't know anyone in the industry here. I don't have a single person to reach out through."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That helps me understand the situation better. What happens when you send cold messages?"
+ },
+ {
+  "speaker": "student",
+  "text": "About one in fifteen replies. People with a mutual friend get answers much faster. I come from a different country, my school has few alumni in my field in this city, and I don't have family friends or old classmates here."
+ },
+ {
+  "speaker": "counselor",
+  "text": "Are there any people you've connected with so far?"
+ },
+ {
+  "speaker": "student",
+  "text": "Two second-years. But they are also looking for jobs, so we can't help each other much."
+ }
+]

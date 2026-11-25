@@ -1,0 +1,34 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "What would you like to focus on today?"
+ },
+ {
+  "speaker": "student",
+  "text": "Money. After rent I have about thirty dollars a week. I work early shifts at Quill & Crumb, the bakery, but the visa rules only let me work twenty hours and it's not enough."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That sounds hard. How are you managing? I'd like to understand what that has been like for you."
+ },
+ {
+  "speaker": "student",
+  "text": "I skip lunch and I use the library copies of the textbooks. Felix, my roommate, shares his groceries sometimes, but I don't want to take advantage of him."
+ },
+ {
+  "speaker": "counselor",
+  "text": "I'm glad you told me. What else is going on at Stonebrook College?"
+ },
+ {
+  "speaker": "student",
+  "text": "Prof. Dorothea Wing told me to network, but I don't know how to do it here. Back in Kumasi you get a job through family, not through coffee chats and cold emails."
+ },
+ {
+  "speaker": "counselor",
+  "text": "I can see why that would be hard to work out. Let's talk about what a networking conversation looks like in practice."
+ },
+ {
+  "speaker": "student",
+  "text": "Yes, please. That would help."
+ }
+]

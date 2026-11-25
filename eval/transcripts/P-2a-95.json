@@ -1,0 +1,26 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "You've been late to your morning class a few times. What's going on?"
+ },
+ {
+  "speaker": "student",
+  "text": "The bus from my apartment is unreliable. It's an hour and a half each way, with a change at a station that doesn't feel safe in the early morning. When it's cold or dark, I wait with nobody around, so sometimes I let one bus go by."
+ },
+ {
+  "speaker": "counselor",
+  "text": "I can see why that would be hard to work out. Is there a way to live closer?"
+ },
+ {
+  "speaker": "student",
+  "text": "The housing near campus is double what I pay, and the university housing waiting list is a year. My building also has no working lock on the front door, and the landlord says it's on the list."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That helps me understand the situation better. How are you managing?"
+ },
+ {
+  "speaker": "student",
+  "text": "I leave earlier, and I'm tired all day. There's not much else I can do right now."
+ }
+]

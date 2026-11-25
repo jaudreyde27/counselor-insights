@@ -1,0 +1,26 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "Tell me about the meeting with the course instructor last week."
+ },
+ {
+  "speaker": "student",
+  "text": "He said my homework looked very similar to another student's. We did it together at the library, we shared the outline and each wrote our own part. I didn't know that's not allowed in this class."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That makes sense, and it's useful to hear. What did you understand the rules to be before the meeting?"
+ },
+ {
+  "speaker": "student",
+  "text": "In my first degree you always worked together on problem sets. Here some classes say discuss, some say no collaboration. I didn't know that there were different levels, I never read the part about permitted help."
+ },
+ {
+  "speaker": "counselor",
+  "text": "Okay, I'm following you. What was the outcome? Tell me as much or as little as you want about it."
+ },
+ {
+  "speaker": "student",
+  "text": "A warning only. But now I don't know what's okay in my other classes. I think I need someone to explain the policy, not just the paper."
+ }
+]

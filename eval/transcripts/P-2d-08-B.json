@@ -1,0 +1,26 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "How are you doing with money?"
+ },
+ {
+  "speaker": "student",
+  "text": "Not good. My friend Rahim told me about the emergency fund so I applied, because I also can't pay my rent this month. I'm about two hundred short."
+ },
+ {
+  "speaker": "counselor",
+  "text": "I can see why that would be hard to work out. I'm sorry to hear that. How has it been in recent months?"
+ },
+ {
+  "speaker": "student",
+  "text": "Every month. My scholarship covers tuition but not rent, and I skip meals to make it work."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That helps me understand the situation better. How is that affecting you?"
+ },
+ {
+  "speaker": "student",
+  "text": "I can't concentrate, I'm anxious about the landlord, I'm thinking about quitting the program."
+ }
+]

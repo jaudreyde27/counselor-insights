@@ -1,0 +1,26 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "How is the sharing of the rent and the bills with your roommates going?"
+ },
+ {
+  "speaker": "student",
+  "text": "They say just Venmo me. I don't know what that is, or how it works. I opened an account, and it asked for my bank, and then there was a fee when I moved money from my card. I didn't see that coming."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That makes sense, and it's useful to hear. What did you do about the fee?"
+ },
+ {
+  "speaker": "student",
+  "text": "I paid it, but I don't understand why. And they use another app for the utilities. I'm not sure which one is safe or if you can lose money on them. I also don't know how to track what I owe each month."
+ },
+ {
+  "speaker": "counselor",
+  "text": "Okay, I'm following you. Sounds like the tools are new to you."
+ },
+ {
+  "speaker": "student",
+  "text": "Yes. At home we transfer from the bank directly. I just need someone to show me how to use them."
+ }
+]

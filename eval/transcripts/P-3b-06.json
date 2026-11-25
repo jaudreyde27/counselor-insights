@@ -1,0 +1,26 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "Are you feeling exhausted, like you can barely get through the day and you've lost your energy for things?"
+ },
+ {
+  "speaker": "student",
+  "text": "A little, I guess."
+ },
+ {
+  "speaker": "counselor",
+  "text": "When students are this exhausted, they often stop doing things they enjoy. Has that happened to you?"
+ },
+ {
+  "speaker": "student",
+  "text": "Maybe. I'm not sure."
+ },
+ {
+  "speaker": "counselor",
+  "text": "Tell me about a normal day this week, from when you wake up."
+ },
+ {
+  "speaker": "student",
+  "text": "I wake at six, I work in the lab until ten at night, and I'm so tired I fall asleep on the bus. I skipped the soccer game on Saturday, I haven't taken a day off since October."
+ }
+]

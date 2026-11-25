@@ -1,0 +1,34 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "How are you settling in? It's been about six weeks, and I wanted to hear it in your own words."
+ },
+ {
+  "speaker": "student",
+  "text": "Honestly, lonely. I didn't think I would say that out loud. I eat lunch in the library almost every day, by myself, and I kind of watch other people sit together."
+ },
+ {
+  "speaker": "counselor",
+  "text": "Thank you for saying it. When does it feel the strongest?"
+ },
+ {
+  "speaker": "student",
+  "text": "Weekends, I think. Everyone has plans and I just, um, I walk around the grocery store for an hour so I'm around people. That's the weekend."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That's a long time to spend feeling that way. Have you had any moments in the past weeks that felt different?"
+ },
+ {
+  "speaker": "student",
+  "text": "Once, after the stats review session, someone said bye to me by name and I felt weirdly happy the whole walk home. Which is kind of sad."
+ },
+ {
+  "speaker": "counselor",
+  "text": "It doesn't sound sad to me. It sounds like you're really wanting connection. What would you want more of?"
+ },
+ {
+  "speaker": "student",
+  "text": "Just someone to sit with. I don't need a lot. I just feel really alone here."
+ }
+]

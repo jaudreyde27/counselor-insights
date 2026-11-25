@@ -1,0 +1,26 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "You mentioned your lease is up in June. How are the renewal papers going?"
+ },
+ {
+  "speaker": "student",
+  "text": "Pretty simple, actually. The landlord sent the form and I need to sign and return it by the first. I wanted to check that the rent increase is the same as what the notice says, it's fifty dollars more per month."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That makes sense, and it's useful to hear. It's good to double-check that. Did the amount match what you were expecting?"
+ },
+ {
+  "speaker": "student",
+  "text": "Yes, it matched. I also asked about the parking permit and they said it's included. So I think I'm done after I sign."
+ },
+ {
+  "speaker": "counselor",
+  "text": "Great. Is there anything else on the housing side, like utilities or renter's insurance?"
+ },
+ {
+  "speaker": "student",
+  "text": "I already set up renter's insurance last year, it renews automatically. So no, I think that's all."
+ }
+]

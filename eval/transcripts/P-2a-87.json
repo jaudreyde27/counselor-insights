@@ -1,0 +1,26 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "How are you finding the balance between studies and home?"
+ },
+ {
+  "speaker": "student",
+  "text": "Hard. I send half of my stipend home every month, my parents depend on it, and my sister's school fees. That's not optional, it's what is expected of me as the oldest."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That helps me understand the situation better. How does that affect your time? Tell me as much or as little as you want about it."
+ },
+ {
+  "speaker": "student",
+  "text": "I call every night at ten, because my mother wants to hear about my day, and the call is often an hour. On weekends I'm helping my cousin with a visa form, remotely. I miss study sessions and events because of it."
+ },
+ {
+  "speaker": "counselor",
+  "text": "I appreciate you being open about that. Is there room to adjust any of that?"
+ },
+ {
+  "speaker": "student",
+  "text": "Not really. They need me, so I have to find the time somewhere."
+ }
+]

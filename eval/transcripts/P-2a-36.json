@@ -1,0 +1,26 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "You mentioned an assignment feedback email. What did it say?"
+ },
+ {
+  "speaker": "student",
+  "text": "That I should cite more. But I did write the sources at the end. I don't know what the difference is between a reference and a citation inside the text, and what counts as copying. In my university we just memorized and wrote."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That helps me understand the situation better. So the expectations here are different from what you learned. What parts are unclear?"
+ },
+ {
+  "speaker": "student",
+  "text": "Everything, honestly. If I use an idea from a paper, do I need to put the name? If I write it in my own words? Also, can I study with a friend and discuss the answers? The syllabus has a long paragraph about integrity but I read it three times and I'm still not sure."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That's a very reasonable question to bring to someone. Who could you ask?"
+ },
+ {
+  "speaker": "student",
+  "text": "I don't know who. Maybe the teaching assistant. I just don't want to do something wrong by mistake."
+ }
+]

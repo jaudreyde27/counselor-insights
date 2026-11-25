@@ -1,0 +1,34 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "How have you been since the semester started?"
+ },
+ {
+  "speaker": "student",
+  "text": "Okay. I miss my family a lot, especially in the evenings. It's my sister's birthday this week and I won't be there, and that has been on my mind."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That sounds like a hard time to be far away. What do you do on those evenings?"
+ },
+ {
+  "speaker": "student",
+  "text": "I call them, but with the time difference it's always short. I look at old photos, which probably makes it worse. I just miss being around them."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That makes sense, and it's useful to hear. Is there anything else that's been taking up your attention?"
+ },
+ {
+  "speaker": "student",
+  "text": "Yes, the internship. I don't understand the rules about whether I can start in June. I looked at the website and I couldn't tell if I need to file something first, or if my school does it."
+ },
+ {
+  "speaker": "counselor",
+  "text": "Okay, I'm following you. What have you found out so far?"
+ },
+ {
+  "speaker": "student",
+  "text": "Nothing clear. I don't know which form, and I don't know who is supposed to tell me."
+ }
+]

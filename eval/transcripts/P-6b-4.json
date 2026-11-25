@@ -1,0 +1,34 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "How are you feeling about the program so far?"
+ },
+ {
+  "speaker": "student",
+  "text": "I don't think I belong at Northgate University. Everyone in my algorithms class sounds smarter, and I keep thinking Dr. Evander Moss will find out he made a mistake admitting me."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That helps me understand the situation better. Can you say more about when that happens?"
+ },
+ {
+  "speaker": "student",
+  "text": "When I have to speak up. I rehearse my question three times and then I don't ask it. I never felt like this back in Coimbatore."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That sounds heavy. Is there anything else you wanted to raise?"
+ },
+ {
+  "speaker": "student",
+  "text": "I eat alone most days. Greta, my roommate at Birchwood Apartments, is nice but we hardly talk. I joined the chess club, but I only went once."
+ },
+ {
+  "speaker": "counselor",
+  "text": "Thank you for telling me. Let's see what would make the chess club easier to try again."
+ },
+ {
+  "speaker": "student",
+  "text": "Okay. Maybe with someone from class."
+ }
+]

@@ -1,0 +1,26 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "How are things with your friends from the program?"
+ },
+ {
+  "speaker": "student",
+  "text": "Good, but I've been missing home. I call my family every night and I cry afterwards, I, I can't stop thinking about them."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That helps me understand the situation better. I'm sorry you're going through that. How long has it been?"
+ },
+ {
+  "speaker": "student",
+  "text": "Since the start of the term. It's worse on weekends when I don't have class. I look at old pictures."
+ },
+ {
+  "speaker": "counselor",
+  "text": "I appreciate you being open about that. What do you do to cope?"
+ },
+ {
+  "speaker": "student",
+  "text": "I try to go out, but I miss them too much to enjoy it. I'm okay in class, it's the evenings."
+ }
+]

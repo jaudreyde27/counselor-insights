@@ -1,0 +1,34 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "How was your weekend? I'm interested in what a typical weekend looks like for you these days."
+ },
+ {
+  "speaker": "student",
+  "text": "Not much. I like quiet weekends, so it's, yeah, it's not a problem."
+ },
+ {
+  "speaker": "counselor",
+  "text": "Quiet weekends can be restful. Who, if anyone, did you spend time with over the weekend?"
+ },
+ {
+  "speaker": "student",
+  "text": "No one, really. I went to the library Saturday and Sunday I cooked and, I don't know, watched shows. Oh, and last weekend I had a fever, I was in bed two days, and I didn't tell anyone."
+ },
+ {
+  "speaker": "counselor",
+  "text": "Two days with a fever and nobody knowing. What kept you from letting someone know?"
+ },
+ {
+  "speaker": "student",
+  "text": "There isn't anyone to tell. My roommates are always traveling, and my classmates, we only really talk about assignments. At home I'd just call my mom but here it's like six in the morning there so I can't."
+ },
+ {
+  "speaker": "counselor",
+  "text": "I'm glad you told me that. When those days happen, how do you feel while they're happening?"
+ },
+ {
+  "speaker": "student",
+  "text": "Empty. I mean, it's okay. I'm used to it now."
+ }
+]

@@ -1,0 +1,26 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "Last time we talked about your OPT application, and I wanted to check in on how you're feeling about it. Is it weighing on you?"
+ },
+ {
+  "speaker": "student",
+  "text": "No, not really. I'm not worried about my visa. My advisor told me the timeline and I already filed what I needed, so, yeah, it's fine."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That's good to hear, and it sounds like you're on top of it. Is there anything else on your mind today?"
+ },
+ {
+  "speaker": "student",
+  "text": "Well, my friend Mateo is kind of stressing about his, though. He barely eats. I told him to talk to the international office."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That was a kind thing to do for a friend. How has life been for you in general?"
+ },
+ {
+  "speaker": "student",
+  "text": "Good, yeah. I'm taking a pottery class on Thursdays, and I finally found a decent grocery store near my apartment."
+ }
+]

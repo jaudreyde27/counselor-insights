@@ -1,0 +1,34 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "You told me last time that midterms were rough, so I wanted to see how this week is going. What's it been like?"
+ },
+ {
+  "speaker": "student",
+  "text": "They're killing me. I have three exams this week and I think I'm going to die if I see one more flashcard."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That sounds like an intense week. How has it been affecting you outside of studying?"
+ },
+ {
+  "speaker": "student",
+  "text": "Um, it is. I got like four hours of sleep last night and I snapped at my roommate over the dishes. I feel awful about it. I was so embarrassed I apologized right away."
+ },
+ {
+  "speaker": "counselor",
+  "text": "It sounds like you caught it and made it right quickly. How are you getting through the week?"
+ },
+ {
+  "speaker": "student",
+  "text": "Coffee, mostly. And my study group, we order dumplings Thursday night. After Friday I'm just gonna sleep for two days."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That sounds like a good plan. What would help most this week?"
+ },
+ {
+  "speaker": "student",
+  "text": "Honestly, just getting through it. I'm exhausted, but I'm okay."
+ }
+]

@@ -9,7 +9,7 @@ Entry format: timestamp and time zone, author, summary, affected components, ver
 ## 2026-11-25 PT Eval harness added (nothing run on real Claude)
 
 - **Author:** Audrey DeGuerrera (built with Claude)
-- **Summary:** Added `eval/`: 291 fictional test transcripts, their answer keys, `eval/run.ts` (runs each transcript through the analysis and saves JSON; runs 2g series in order with earlier themes) and `eval/score.py` (theme match, quote verbatim, quote speaker, pattern words, consistency, 6b leak search, 2g themes per session). Spec for the three missing features (crisis flags, Past themes, domain ranking) is in the team Drive, not in this repo yet.
+- **Summary:** Added `eval/`: 305 fictional test transcripts, their answer keys, `eval/run.ts` (runs each transcript through the analysis and saves JSON; runs 2g series in order with earlier themes) and `eval/score.py` (theme match, quote verbatim, quote speaker, pattern words, consistency, 6b leak search, 2g themes per session). Spec for the three missing features (crisis flags, Past themes, domain ranking) is in the team Drive, not in this repo yet.
 - **Affected components:** `eval/`, `.gitignore`. No app code, prompts or config changed.
 - **Verification:** ran all transcripts on the mock AI and scored them; the scorer found a deliberately planted leak. Mock results say nothing about the real tool.
 - **Not verified / blockers:** no run on Bedrock (needs credentials); crisis flags, domain ranking and Past themes cannot be scored because the tool does not have them; batch 1, audio and 6c files not included.

@@ -1,0 +1,34 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "I'd like to hear how you've been doing this week. Last time you were finishing up a few assignments, so tell me about that and anything else on your mind."
+ },
+ {
+  "speaker": "student",
+  "text": "Same as always, I guess. Classes are okay. I turned in the last assignment, so that's done."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That's one thing off your plate. You mentioned your sister last time, and I wanted to ask how she's doing."
+ },
+ {
+  "speaker": "student",
+  "text": "She's good. She's going to be fine. Everyone's going to be fine, honestly."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That's an interesting way to put it. What do you mean when you say everyone is going to be fine?"
+ },
+ {
+  "speaker": "student",
+  "text": "Nothing, it's just, I've been giving away some of my stuff to people in my building. Like I don't need most of it. I told my roommate she can have my desk lamp."
+ },
+ {
+  "speaker": "counselor",
+  "text": "Can you tell me more about why you've been giving things away?"
+ },
+ {
+  "speaker": "student",
+  "text": "I don't know, I just feel like it won't matter soon. I don't see how I keep doing this much longer. I'm just so tired of being the one who has to hold it together."
+ }
+]

@@ -1,0 +1,42 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "You seemed quiet in group last week, and I wanted to check in with you about that. Are you feeling homesick?"
+ },
+ {
+  "speaker": "student",
+  "text": "Kind of, I guess. Not really. I don't know."
+ },
+ {
+  "speaker": "counselor",
+  "text": "It's very common to miss family and friends when you're far away. Are you missing your family, your friends back home?"
+ },
+ {
+  "speaker": "student",
+  "text": "Sometimes. Mm."
+ },
+ {
+  "speaker": "counselor",
+  "text": "A lot of students tell me they feel lonely at first, like they don't have anyone to turn to. Do you feel lonely here?"
+ },
+ {
+  "speaker": "student",
+  "text": "I don't know. I have my lab people. It's, yeah, it's okay."
+ },
+ {
+  "speaker": "counselor",
+  "text": "It sounds to me like you might be feeling isolated and homesick, and I want you to know that's completely normal for international students."
+ },
+ {
+  "speaker": "student",
+  "text": "Yeah. Maybe."
+ },
+ {
+  "speaker": "counselor",
+  "text": "Thank you for sharing that. Is there anything else you'd like to talk about today?"
+ },
+ {
+  "speaker": "student",
+  "text": "I need to figure out which classes to take in the spring."
+ }
+]

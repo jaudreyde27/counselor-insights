@@ -1,0 +1,26 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "How has your week been? Tell me whatever stands out, big or small."
+ },
+ {
+  "speaker": "student",
+  "text": "Good. I'm a bit nervous about my statistics quiz tomorrow, but I studied, so I think it'll be fine."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That's good that you've prepared. What else has been going on this week, outside of class?"
+ },
+ {
+  "speaker": "student",
+  "text": "Oh, I started going to the climbing gym on Tuesdays. A group from my lab goes. It's fun, even though I'm, like, terrible."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That sounds like a nice way to connect with your lab. Is there anything you'd like help with today?"
+ },
+ {
+  "speaker": "student",
+  "text": "Not really. I just wanted to check the date for spring course registration."
+ }
+]

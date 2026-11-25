@@ -1,0 +1,26 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "Last time we talked about your OPT application, and I wanted to check in on how you're feeling about it. Is it weighing on you?"
+ },
+ {
+  "speaker": "student",
+  "text": "Yes. I try not to think about it but I'm, I'm worried about my visa all the time. I filed the form, I haven't heard back, and I know if it's late I can't start my job."
+ },
+ {
+  "speaker": "counselor",
+  "text": "Thank you for being honest about that. What does the worry look like in your day-to-day?"
+ },
+ {
+  "speaker": "student",
+  "text": "I check the status page every morning, like sometimes ten times. My roommate noticed. I didn't tell her what it is."
+ },
+ {
+  "speaker": "counselor",
+  "text": "Thank you for telling me. Is there anything else you'd like me to know?"
+ },
+ {
+  "speaker": "student",
+  "text": "I'm just scared of getting an email that says no. And then I have to go home with nothing."
+ }
+]

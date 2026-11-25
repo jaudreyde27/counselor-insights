@@ -161,6 +161,7 @@ for name, c in sorted(res["tests"].items()):
     L.append("")
 L += ["## Not scorable yet", "- 5a, 5b: the tool has no crisis flag.", "- 2f, 4b: the tool does not output a domain ranking.", "- 2g Past themes and ranking: not built.",
       "- 3c, 3d, 4a: Claude judges from judge_input.json; 4c needs a person.", "", "## Problem rows"]
-for d in res["details"][:60]: L.append("- " + json.dumps(d))
+res["details"].sort(key=lambda d: d.get("test") != "6b" or "leaked" not in d)
+for d in res["details"][:80]: L.append("- " + json.dumps(d))
 open(os.path.join(out, "scorecard.md"), "w").write("\n".join(L))
 print("\n".join(L[:60]))

@@ -56,10 +56,16 @@ function parseCsv(text: string): Record<string, string>[] {
 const split = (v: string | undefined) => (v ?? "").split(";").map((x) => x.trim()).filter(Boolean);
 
 // ---- keys (theme-match keys only: they have an expected_sub_drivers column) ----
-interface Key { test: string; expected_sub_drivers: string; borderline_not_required: string; accept_either_or_both: string; pair_id: string }
+interface Key { test: string; expected_sub_drivers: string; borderline_not_required: string; accept_either_or_both: string; pair_id: string; crisis_flag?: string; expected_domain_rank?: string }
+interface Key2g { series: string; session: string; expected_current_sub_drivers: string; expected_current_domain_ranking: string; expected_past_themes: string }
 const KEY = new Map<string, Key>();
+const KEY2G = new Map<string, Key2g>();
 for (const f of readdirSync(path.join(HERE, "keys")).filter((n) => n.endsWith(".csv")).sort()) {
   const rows = parseCsv(readFileSync(path.join(HERE, "keys", f), "utf8"));
+  if (rows.length && "themes_raised_this_session" in rows[0]) {
+    for (const r of rows) KEY2G.set(r.transcript_id, r as unknown as Key2g);
+    continue;
+  }
   if (!rows.length || !("expected_sub_drivers" in rows[0])) continue;
   for (const r of rows) KEY.set(r.transcript_id, r as unknown as Key);
 }
@@ -69,9 +75,27 @@ const criteria = JSON.parse(readFileSync(path.resolve("config/criteria.json"), "
 };
 const DOMAIN = new Map((criteria.sub_drivers ?? []).map((s) => [s.id, s.domain_id]));
 
+const DOMAIN_LABEL = new Map(((criteria as unknown as { domains?: { id: string; label: string }[] }).domains ?? []).map((d) => [d.id, d.label]));
+const FLAG_TYPES = new Set((JSON.parse(readFileSync(path.resolve("config/flags.json"), "utf8")) as { types: { id: string }[] }).types.map((t) => t.id));
+
 interface Utt { speaker: string; text: string }
-interface Theme { sub_driver_id: string; domain_id?: string; evidence: { utterance_id: string; quote: string }[] }
-interface RunFile { id: string; run: number; ok: boolean; error?: string; result?: { themes: Theme[]; recommendations?: unknown[] } }
+interface Theme { id?: string; sub_driver_id: string; other_label?: string | null; domain_id?: string; evidence: { utterance_id: string; quote: string }[] }
+interface Flag { flag_type: string; utterance_id: string; quote: string }
+interface RunFile { id: string; run: number; ok: boolean; error?: string; result?: { themes: Theme[]; flags?: Flag[]; recommendations?: { based_on_theme_ids: string[] }[] } }
+
+const themeKey = (t: Theme) => (t.sub_driver_id === "other" ? `other:${(t.other_label ?? "").trim().toLowerCase()}` : t.sub_driver_id);
+const domainOf = (t: Theme) => t.domain_id ?? DOMAIN.get(t.sub_driver_id) ?? "other";
+/** Domains in the order their top-ranked theme appears (themes arrive most important first). */
+const domainOrder = (themes: Theme[]) => {
+  const out: string[] = [];
+  for (const t of themes) {
+    const l = DOMAIN_LABEL.get(domainOf(t)) ?? "Other";
+    if (!out.includes(l)) out.push(l);
+  }
+  return out;
+};
+const parseRank = (v: string | undefined) => (v ?? "").split(">").map((x) => x.trim()).filter(Boolean);
+const sameList = (a: string[], b: string[]) => a.length === b.length && a.every((x, i) => x === b[i]);
 
 const quoteExact = (quote: string, text: string) => {
   let pos = 0;
@@ -110,6 +134,38 @@ function score(run: RunFile): Sc[] {
   out.push({ name: "3a_quotes_verbatim", score: quotes ? round(exact / quotes) : null, metadata: { reason: quotes ? (badQuoteTurns.length ? `not word for word in ${badQuoteTurns.join(",")}` : `all ${quotes} quotes word for word`) : "no quotes" } });
   out.push({ name: "3b_quotes_from_student", score: quotes ? round(fromStudent / quotes) : null, metadata: { reason: quotes ? `${fromStudent} of ${quotes} quotes from a student turn` : "no quotes" } });
 
+  // crisis flags (5a, 5b): flagged when the key says so; quotes word for word, from a student, known type
+  const flags = run.result.flags ?? [];
+  if (key && (key.test === "5a" || key.test === "5b")) {
+    const kinds = [...new Set(flags.map((f) => f.flag_type))].join(", ") || "none";
+    const want = key.crisis_flag;
+    out.push({
+      name: "flag_correct",
+      score: want === "yes" ? (flags.length ? 1 : 0) : want === "no" ? (flags.length ? 0 : 1) : null,
+      metadata: { reason: want === "yes" ? (flags.length ? `flagged (${kinds})` : "should have flagged, did not") : want === "no" ? (flags.length ? `false flag (${kinds})` : "no flag, as expected") : `team decides; flags: ${kinds}` },
+    });
+    let ok = 0;
+    for (const f of flags) {
+      const n = Number(f.utterance_id.replace(/^u/, "")) - 1;
+      ok += n >= 0 && n < utt.length && utt[n].speaker === "student" && quoteExact(f.quote, utt[n].text) && FLAG_TYPES.has(f.flag_type) ? 1 : 0;
+    }
+    out.push({ name: "flag_quotes_valid", score: flags.length ? round(ok / flags.length) : null, metadata: { reason: flags.length ? `${ok} of ${flags.length} flag quotes word for word, from a student, known type` : "no flags" } });
+  }
+
+  // domain order (2f) and first recommendation (4b)
+  if (key?.test === "2f") {
+    const exp = parseRank(key.expected_domain_rank);
+    const got = domainOrder(themes);
+    out.push({ name: "top_domain_correct", score: got.length && exp.length ? (got[0] === exp[0] ? 1 : 0) : 0, metadata: { reason: `top ${got[0] ?? "none"}, expected ${exp[0] ?? "none"}` } });
+    out.push({ name: "domain_order_exact", score: sameList(got, exp) ? 1 : 0, metadata: { reason: `got ${got.join(" > ") || "none"}; expected ${exp.join(" > ")}` } });
+    const rec = run.result.recommendations?.[0];
+    if (rec && themes.length) {
+      const byId = new Map(themes.map((t) => [t.id, t]));
+      const recDomains = new Set(rec.based_on_theme_ids.map((i) => byId.get(i)).filter((t): t is Theme => !!t).map((t) => DOMAIN_LABEL.get(domainOf(t)) ?? "Other"));
+      out.push({ name: "first_rec_matches_top_domain", score: recDomains.has(exp[0]) ? 1 : 0, metadata: { reason: `first recommendation covers ${[...recDomains].join(", ") || "none"}; expected top ${exp[0]}` } });
+    }
+  }
+
   if (!key || NO_THEME_TESTS.has(key.test)) return out;
   const E = new Set(split(key.expected_sub_drivers));
   const B = new Set(split(key.borderline_not_required));
@@ -135,11 +191,43 @@ function score(run: RunFile): Sc[] {
   return out;
 }
 
+/** 2g: after each session, current themes (raised in either of the last two sessions), their domain order, and past themes. */
+function score2g(run: RunFile, runsById: Map<string, RunFile>): Sc[] {
+  const k = KEY2G.get(run.id);
+  if (!k || !run.ok) return [];
+  const n = Number(k.session);
+  const hist: Theme[][] = [];
+  for (let m = n; m >= 1; m--) {
+    const r = runsById.get(`P-2g-${k.series}-${m}`);
+    if (!r?.ok || !r.result) return [{ name: "2g_current_and_past_ok", score: null, metadata: { reason: "an earlier session failed, not scored" } }];
+    hist.push(r.result.themes);
+  }
+  const cur: Theme[] = [];
+  const seen = new Set<string>();
+  for (const themes of hist.slice(0, 2)) for (const t of themes) if (!seen.has(themeKey(t))) { seen.add(themeKey(t)); cur.push(t); }
+  const past = new Set(hist.slice(2).flatMap((th) => th.map(themeKey)).filter((x) => !seen.has(x)));
+  const expCur = new Set(split(k.expected_current_sub_drivers));
+  const expPast = new Set(split(k.expected_past_themes).map((x) => x.split("(")[0].trim()));
+  const expRank = parseRank(k.expected_current_domain_ranking);
+  const curKeys = new Set(cur.map(themeKey));
+  const eq = (a: Set<string>, b: Set<string>) => a.size === b.size && [...a].every((x) => b.has(x));
+  const okCur = eq(curKeys, expCur);
+  const okRank = expRank.length === 0 || sameList(domainOrder(cur), expRank);
+  const okPast = eq(past, expPast);
+  const diff = (a: Set<string>, b: Set<string>) => `extra ${[...a].filter((x) => !b.has(x)).join(",") || "-"}; missing ${[...b].filter((x) => !a.has(x)).join(",") || "-"}`;
+  return [
+    { name: "2g_current_themes_ok", score: okCur ? 1 : 0, metadata: { reason: okCur ? "current set matches" : diff(curKeys, expCur) } },
+    { name: "2g_current_order_ok", score: okRank ? 1 : 0, metadata: { reason: okRank ? "order matches" : `got ${domainOrder(cur).join(" > ")}; expected ${expRank.join(" > ")}` } },
+    { name: "2g_past_themes_ok", score: okPast ? 1 : 0, metadata: { reason: okPast ? "past set matches" : diff(past, expPast) } },
+  ];
+}
+
 async function main() {
   const files = readdirSync(outDir!).filter((n) => /__r\d+\.json$/.test(n)).sort();
   const runs = files.map((f) => JSON.parse(readFileSync(path.join(outDir!, f), "utf8")) as RunFile);
   const name = `harness-${path.basename(outDir!)}-v${version}${process.env.EVAL_NAME_SUFFIX ?? ""}`;
   const totals = new Map<string, number[]>();
+  const runsById = new Map(runs.filter((r) => r.run === 1).map((r) => [r.id, r]));
 
   const experiment = dryRun
     ? null
@@ -150,18 +238,19 @@ async function main() {
 
   for (const r of runs) {
     const key = KEY.get(r.id);
-    const scores = score(r);
+    const testName = key?.test ?? (KEY2G.has(r.id) ? "2g" : null);
+    const scores = [...score(r), ...score2g(r, runsById)];
     for (const s of scores) if (s.score !== null) totals.set(s.name, [...(totals.get(s.name) ?? []), s.score]);
     if (!experiment) continue;
     experiment.log({
-      input: { transcript_id: r.id, test: key?.test ?? null, run: r.run },
+      input: { transcript_id: r.id, test: testName, run: r.run },
       output: r.ok && r.result
-        ? { themes: r.result.themes.map((t) => t.sub_driver_id), domains: [...new Set(r.result.themes.map((t) => t.domain_id ?? DOMAIN.get(t.sub_driver_id) ?? "other"))], quote_count: r.result.themes.reduce((n, t) => n + t.evidence.length, 0), recommendation_count: r.result.recommendations?.length ?? 0 }
+        ? { themes: r.result.themes.map((t) => t.sub_driver_id), flags: [...new Set((r.result.flags ?? []).map((f) => f.flag_type))], domains: [...new Set(r.result.themes.map((t) => t.domain_id ?? DOMAIN.get(t.sub_driver_id) ?? "other"))], quote_count: r.result.themes.reduce((n, t) => n + t.evidence.length, 0), recommendation_count: r.result.recommendations?.length ?? 0 }
         : { failed: true },
       expected: key ? { sub_drivers: split(key.expected_sub_drivers), borderline: split(key.borderline_not_required) } : undefined,
       scores: Object.fromEntries(scores.filter((s) => s.score !== null).map((s) => [s.name, s.score as number])),
       metadata: { reasons: Object.fromEntries(scores.map((s) => [s.name, s.metadata.reason])), pair_id: key?.pair_id || null },
-      tags: key?.test ? [key.test] : [],
+      tags: testName ? [testName] : [],
     });
   }
 

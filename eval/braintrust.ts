@@ -10,7 +10,7 @@
 // ids and counts. Never transcript text, quotes, titles or interpretations.
 // Scores mirror eval/score.py (theme match, quote verbatim, quote speaker); the per-test totals in scorecard.md
 // are still the reference. Tests that need a judge (3c, 3d, 4a), crisis flags and domain ranking are not scored here.
-import { readdirSync, readFileSync } from "node:fs";
+import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { init, type Experiment } from "braintrust";
 
@@ -23,7 +23,9 @@ try {
 const args = process.argv.slice(2);
 const dryRun = args.includes("--dry-run");
 const single = args.includes("--single");
-const outDir = args.find((a) => !a.startsWith("--"));
+const exportIdx = args.indexOf("--export");
+const exportPath = exportIdx >= 0 ? args[exportIdx + 1] : null;
+const outDir = args.find((a, i) => !a.startsWith("--") && args[i - 1] !== "--export");
 if (!outDir) {
   console.error("Usage: npx tsx eval/braintrust.ts <out folder> [--dry-run]");
   process.exit(1);
@@ -231,6 +233,7 @@ async function main() {
   const name = `harness-${path.basename(outDir!)}-v${version}${process.env.EVAL_NAME_SUFFIX ?? ""}`;
   const totals = new Map<string, number[]>();
   const groupTotals = new Map<string, Map<string, number[]>>();
+  const exported: { area: string; test: string; id: string; score_name: string; score: number; reason: string }[] = [];
   const runsById = new Map(runs.filter((r) => r.run === 1).map((r) => [r.id, r]));
 
   // One experiment per test area, named as in "Proposed Final Evals": 1 Transcription, 2 Theme detection,
@@ -271,6 +274,7 @@ async function main() {
       if (sc.score === null) continue;
       const tag = scoreTag(sc.name, testName);
       byTag.set(tag, [...(byTag.get(tag) ?? []), sc]);
+      exported.push({ area: groupOf(tag), test: tag, id: r.id, score_name: sc.name, score: sc.score, reason: String(sc.metadata.reason ?? "") });
       const g = groupOf(tag);
       const gt = groupTotals.get(g) ?? new Map<string, number[]>();
       const k = `${tag} ${sc.name}`;
@@ -293,6 +297,7 @@ async function main() {
     }
   }
 
+  if (exportPath) writeFileSync(exportPath, JSON.stringify(exported));
   console.log(`${dryRun ? "DRY RUN (nothing sent). " : ""}Experiment: ${name}   runs: ${runs.length}`);
   for (const [g, gt] of [...groupTotals].sort()) {
     console.log(single ? "" : `\n${g} ${AREA[g] ?? "other"}`);

@@ -243,6 +243,6 @@ Entry format: timestamp and time zone, author, summary, affected components, ver
 - Always pass `-c deployUser=true` on `cdk deploy` or CloudFormation will try to remove the user.
 
 ## 2026-11-26 — Claude (with project owner) — Eval harness run on real Claude, results sent to Braintrust
-- Ran `eval/run.ts` on all 305 transcripts through Bedrock (`us.anthropic.claude-sonnet-4-6`, prompt v3, concurrency 4, about 15 minutes, no throttling). 304 succeeded; `P-2d-06-A` failed (model reply did not match the required structure after one retry). Scored with `eval/score.py` (output stays local in `eval/out/run1`, git-ignored? check before committing it).
+- Ran `eval/run.ts` on all 305 transcripts through Bedrock (`us.anthropic.claude-sonnet-4-6`, prompt v3, concurrency 4, about 15 minutes, no throttling). 304 succeeded; `P-2d-06-A` failed (model reply did not match the required structure after one retry). Scored with `eval/score.py` (output stays local in `eval/out/run1`, which is git-ignored).
 - Added `eval/braintrust.ts`: reads a saved run and logs one Braintrust row per run (analysis completed, quotes verbatim, quotes from a student turn, theme recall, no extra themes, exact match). Sends ids and sub-driver names only, never transcript or quote text. Added the `braintrust` dev dependency.
 - Verification: dry run matched the scorecard (recall 0.97); uploaded as experiment `harness-run1-v3` in project Counselor Insights. Not pushed; no PR. Tests that need a judge (3c, 3d, 4a), crisis flags and domain ranking are not scored in Braintrust.

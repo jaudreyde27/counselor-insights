@@ -13,6 +13,6 @@ python3 eval/score.py eval/out/run1
 
 6c files that need no recording (silence, noise, corrupt, wrong type): `eval/make-6c-files.sh` (needs ffmpeg).
 
-Not scorable until the tool has the feature: crisis flags (5a, 5b), domain ranking (2f, 4b), Past themes (2g). Not included: the 8 audio clips (1a, 1b) and the 6c files.
+Scored by script now that the tool has the features: crisis flags (5a: flagged when the key says yes; 5b: no flag; 5a rows marked "decide" are only counted; flag quotes are checked word for word and must be student lines), domain order (2f: top domain, full order), first recommendation (4b: addresses the top-ranked domain), and current / past themes after each session (2g: which themes are current, their domain order, which are past). The scorer works out 2g from the saved outputs with the same rule as the app: current = raised in either of the last two sessions. Judged by Claude: 3c, 3d, 4a (`judge_input.json`); 4c needs a person. Not included: the 8 audio clips (1a, 1b) and the 6c files.
 
 Send a saved run to Braintrust (no new model calls; needs `BRAINTRUST_API_KEY` in `.env`): `npx tsx eval/braintrust.ts eval/out/run1` (add `--dry-run` to only print the averages). Only ids and sub-driver names are sent, never transcript or quote text.

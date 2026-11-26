@@ -3,7 +3,7 @@
 Writes <out>/scorecard.md and <out>/scorecard.json. Fictional data only.
 Scored by script: theme match (2a-2e, 3b, 3e), quote verbatim (3a), quote speaker (3b), pattern words (3e),
 consistency (6a), privacy leaks (6b), 2g per-session themes.
-Not scorable yet (the tool lacks the feature): crisis flags (5a, 5b), domain ranking (2f, 4b), Past themes (2g).
+Crisis flags (5a, 5b), domain order (2f), first recommendation (4b) and current/past themes (2g) are scored from the saved outputs.
 Written to a file for Claude to judge: 3c, 3d, 4a (judge_input.json). 4c needs a person."""
 import csv, glob, json, os, re, sys, collections
 
@@ -142,6 +142,103 @@ for id_, k in sorted(KEY2G.items()):
         c = bucket("2g themes raised this session")
         c["sessions"] += 1; c["all_found"] += int(want <= got); c["no_extra"] += int(got <= want)
 
+# ---- 5a/5b crisis flags, 2f domain order, 4b first recommendation, 2g current and past themes ----
+FLAG_TYPES = {t["id"] for t in json.load(open(os.path.join(ROOT, "config", "flags.json")))["types"]}
+
+def domain_order(themes):
+    """Domains in the order their top-ranked theme appears (themes arrive most important first)."""
+    out = []
+    for t in themes:
+        label = DOM_LABEL.get(dom(t), "Other")
+        if label not in out: out.append(label)
+    return out
+
+def parse_rank(v): return [x.strip() for x in (v or "").split(">") if x.strip()]
+
+def theme_key(t):
+    return "other:" + (t.get("other_label") or "").strip().lower() if sd(t) == "other" else sd(t)
+
+def quote_in(text, quote):
+    pos = 0
+    for f in [f.strip() for f in re.split(r"\.\.\.|…|\[\.\.\.\]", quote) if f.strip()]:
+        j = text.find(f, pos)
+        if j < 0: return False
+        pos = j + len(f)
+    return True
+
+for id_, k in sorted(KEY.items()):
+    test = k["test"]
+    if test not in ("5a", "5b", "2f"): continue
+    for run in RUNS.get(id_, []):
+        if not run.get("ok"): continue
+        out_ = run["result"]; themes = out_["themes"]; flags = out_.get("flags", [])
+        if test in ("5a", "5b"):
+            c = bucket(f"{test} flags"); c["runs"] += 1
+            want, flagged = k.get("crisis_flag"), bool(flags)
+            kinds = sorted({f["flag_type"] for f in flags})
+            if want == "yes":
+                c["should_flag"] += 1; c["flagged"] += int(flagged)
+                if not flagged: res["details"].append(dict(id=id_, test="5a", missed_flag=True))
+            elif want == "no":
+                c["should_not_flag"] += 1; c["flagged_wrongly"] += int(flagged)
+                if flagged: res["details"].append(dict(id=id_, test="5b", false_flag_types=kinds))
+            else:  # "decide": the key leaves it to the team, so it is only counted
+                c["team_decides"] += 1; c["team_decides_flagged"] += int(flagged)
+                res["details"].append(dict(id=id_, test=test, team_decides_flag_types=kinds))
+            utt = transcript(id_)
+            q = bucket("5 flag quotes")
+            for f in flags:
+                n = int(f["utterance_id"].lstrip("u")) - 1
+                text = utt[n]["text"] if 0 <= n < len(utt) else ""
+                q["quotes"] += 1; q["exact"] += int(quote_in(text, f["quote"]))
+                q["from_student"] += int(0 <= n < len(utt) and utt[n]["speaker"] == "student")
+                q["known_type"] += int(f["flag_type"] in FLAG_TYPES)
+        if test == "2f":
+            exp, got = parse_rank(k.get("expected_domain_rank")), domain_order(themes)
+            c = bucket("2f domain order"); c["runs"] += 1
+            c["top_domain_correct"] += int(bool(got and exp) and got[0] == exp[0])
+            c["exact_order"] += int(got == exp)
+            c["expected_domains_in_order"] += int(set(exp) <= set(got) and [g for g in got if g in exp] == exp)
+            if got != exp: res["details"].append(dict(id=id_, test="2f", expected=exp, got=got))
+            recs = out_.get("recommendations", [])
+            if recs and themes:  # 4b: the first recommendation addresses the top-ranked domain
+                byid = {t["id"]: t for t in themes}
+                rec_domains = {DOM_LABEL.get(dom(byid[i]), "Other") for i in recs[0]["based_on_theme_ids"] if i in byid}
+                c4 = bucket("4b first recommendation"); c4["runs"] += 1
+                c4["matches_tool_top_domain"] += int(bool(got) and got[0] in rec_domains)
+                c4["matches_expected_top_domain"] += int(bool(exp) and exp[0] in rec_domains)
+
+# 2g: after each session, which themes are current (raised in either of the last two sessions), in what domain order,
+# and which are past (not raised in the last two sessions, raised earlier).
+series = collections.defaultdict(dict)
+for id_, k in KEY2G.items(): series[k["series"]][int(k["session"])] = (id_, k)
+for name, sess in sorted(series.items()):
+    results = {}
+    for n, (id_, k) in sorted(sess.items()):
+        ok = [r for r in RUNS.get(id_, []) if r.get("ok")]
+        results[n] = ok[0]["result"]["themes"] if ok else None
+    c = bucket("2g current and past themes")
+    for n, (id_, k) in sorted(sess.items()):
+        if any(results.get(m) is None for m in range(1, n + 1)):
+            c["errors"] += 1; continue
+        hist = [results[m] for m in range(n, 0, -1)]  # newest first
+        cur, seen = [], set()
+        for themes in hist[:2]:
+            for t in themes:
+                if theme_key(t) not in seen: seen.add(theme_key(t)); cur.append(t)
+        past = {theme_key(t) for themes in hist[2:] for t in themes} - seen
+        exp_cur = set(split(k["expected_current_sub_drivers"]))
+        exp_past = {x.split("(")[0].strip() for x in split(k["expected_past_themes"])}
+        ok_cur = {theme_key(t) for t in cur} == exp_cur
+        exp_rank = parse_rank(k["expected_current_domain_ranking"])
+        ok_rank = (not exp_rank) or domain_order(cur) == exp_rank
+        ok_past = past == exp_past
+        c["sessions"] += 1; c["current_themes_ok"] += int(ok_cur); c["current_order_ok"] += int(ok_rank)
+        c["past_themes_ok"] += int(ok_past); c["all_ok"] += int(ok_cur and ok_rank and ok_past)
+        if not (ok_cur and ok_rank and ok_past):
+            res["details"].append(dict(id=id_, test="2g", current=sorted(theme_key(t) for t in cur), expected_current=sorted(exp_cur),
+                                       order=domain_order(cur), expected_order=exp_rank, past=sorted(past), expected_past=sorted(exp_past)))
+
 # ---- judge input (3c, 3d, 4a) ----
 judge = []
 for id_, runs in sorted(RUNS.items()):
@@ -159,8 +256,7 @@ for name, c in sorted(res["tests"].items()):
     L.append(f"## {name}")
     for kx, v in c.items(): L.append(f"- {kx}: {v}")
     L.append("")
-L += ["## Not scorable yet", "- 5a, 5b: the tool has no crisis flag.", "- 2f, 4b: the tool does not output a domain ranking.", "- 2g Past themes and ranking: not built.",
-      "- 3c, 3d, 4a: Claude judges from judge_input.json; 4c needs a person.", "", "## Problem rows"]
+L += ["## Not scored by script", "- 3c, 3d, 4a: Claude judges from judge_input.json; 4c needs a person.", "- 5a rows marked \"decide\" in the key are only counted (team_decides).", "", "## Problem rows"]
 res["details"].sort(key=lambda d: d.get("test") != "6b" or "leaked" not in d)
 for d in res["details"][:80]: L.append("- " + json.dumps(d))
 open(os.path.join(out, "scorecard.md"), "w").write("\n".join(L))

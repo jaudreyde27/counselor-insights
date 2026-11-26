@@ -70,6 +70,22 @@ async function callValidated<S extends z.ZodType>(
 }
 
 /**
+ * Recommendations follow the themes' order (themes arrive most important first).
+ * A recommendation ranks by the best-ranked theme it is based on; ties keep the model's order.
+ */
+export function orderByThemeRank<R extends { based_on_theme_ids: string[] }>(
+  recs: R[],
+  themes: Array<{ id: string }>,
+): R[] {
+  const rank = new Map(themes.map((t, i) => [t.id, i]));
+  const best = (r: R) => Math.min(...r.based_on_theme_ids.map((id) => rank.get(id) ?? Infinity));
+  return recs
+    .map((r, i) => ({ r, i }))
+    .sort((a, b) => best(a.r) - best(b.r) || a.i - b.i)
+    .map((x) => x.r);
+}
+
+/**
  * Runs call 1 (themes), verifies every quote in code, then runs
  * call 2 (recommendations) on the verified themes. Touches no database and no UI,
  * so it can be used by `npm run analyze` and by evals.
@@ -180,7 +196,7 @@ export async function analyzeTranscript(input: AnalyzeInput, deps: AnalyzeDeps):
       }
       recommendations.push({ ...r, based_on_theme_ids: ids });
     }
-    recommendations = recommendations.slice(0, 2); // at most two, the most important first
+    recommendations = orderByThemeRank(recommendations, themes).slice(0, 2); // at most two, in theme rank order
     changes =
       earlier.length === 0 // a first session has no earlier sessions to compare with
         ? []

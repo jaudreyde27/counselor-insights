@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import type { Criteria } from "../criteria";
 
-export const DEFAULT_PROMPT_VERSION = "v3";
+export const DEFAULT_PROMPT_VERSION = "v5";
 
 /** PROMPT_VERSION=v3 selects prompts/v3/. A bare number like "3" also means v3. */
 export function promptVersion(env: NodeJS.ProcessEnv = process.env): string {

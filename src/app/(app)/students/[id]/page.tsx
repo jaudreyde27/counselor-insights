@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { AutoRefresh } from "@/components/AutoRefresh";
 import { ConfirmButton } from "@/components/ConfirmButton";
 import { AddSessionForm } from "@/components/forms";
+import { RankedThemes, type RankedItem } from "@/components/RankedThemes";
 import {
   BackLink,
   Chip,
@@ -16,7 +17,7 @@ import { requireCounselor } from "@/lib/auth";
 import { getCriteria } from "@/lib/criteria";
 import { withCounselor } from "@/lib/db";
 import { formatDate, processingCopy } from "@/lib/data/format";
-import { getStudentView, type ThemeView } from "@/lib/data/students";
+import { getStudentView } from "@/lib/data/students";
 import { degreeLabel } from "@/lib/student-options";
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -33,16 +34,23 @@ export default async function StudentPage({ params }: { params: Promise<{ id: st
   const subLabel = (t: { sub_driver_id: string; other_label: string | null }) =>
     criteria.subDriver(t.sub_driver_id)?.label ?? t.other_label ?? "Other";
 
-  // One card per domain that has themes, in the config's order. "Other" themes get their own card last.
-  const domainCards: Array<{ key: string; label: string; themes: ThemeView[] }> = [];
-  if (latest) {
-    for (const d of criteria.domains) {
-      const themes = latest.themes.filter((t) => t.domain_id === d.id);
-      if (themes.length) domainCards.push({ key: d.id, label: d.label, themes });
-    }
-    const other = latest.themes.filter((t) => !criteria.domain(t.domain_id));
-    if (other.length) domainCards.push({ key: "other", label: "Other", themes: other });
-  }
+  // Themes arrive most important first (saved in that order). Each carries its domain; the cards follow the ranking.
+  const rankedItems: RankedItem[] = latest
+    ? latest.themes.map((t) => ({
+        id: t.id,
+        title: t.title,
+        domainKey: criteria.domain(t.domain_id) ? t.domain_id : "other",
+        domainLabel: criteria.domain(t.domain_id)?.label ?? "Other",
+        node: (
+          <>
+            <Chip size="md">{subLabel(t)}</Chip>
+            <h3 className="mt-3 font-semibold">{t.title}</h3>
+            <p className="mt-1.5 text-sm leading-relaxed">{t.interpretation}</p>
+            <Evidence quotes={t.evidence} sessionId={latest.session_id} date={latest.session_date} />
+          </>
+        ),
+      }))
+    : [];
 
   return (
     <div className="space-y-6">
@@ -96,34 +104,10 @@ export default async function StudentPage({ params }: { params: Promise<{ id: st
           ) : latest.themes.length === 0 ? (
             <p className="text-sm text-muted">No themes came up in the most recent session ({formatDate(latest.session_date)}).</p>
           ) : (
-            <div className="space-y-5">
-              <div className="rounded-lg bg-accent-soft p-5">
-                <p className="text-xs font-semibold uppercase tracking-wide text-accent-dark">
-                  Themes in the most recent session · {formatDate(latest.session_date)}
-                </p>
-                <ul className="mt-3 list-disc space-y-1.5 pl-5 text-sm">
-                  {latest.themes.map((t) => (
-                    <li key={t.id}>{t.title}</li>
-                  ))}
-                </ul>
-              </div>
-
-              {domainCards.map((d) => (
-                <div key={d.key} className="rounded-lg border border-line p-5">
-                  <SmallCaps>{d.label}</SmallCaps>
-                  <div className="mt-4 divide-y divide-line">
-                    {d.themes.map((t) => (
-                      <div key={t.id} className="py-5 first:pt-0 last:pb-0">
-                        <Chip size="md">{subLabel(t)}</Chip>
-                        <h3 className="mt-3 font-semibold">{t.title}</h3>
-                        <p className="mt-1.5 text-sm leading-relaxed">{t.interpretation}</p>
-                        <Evidence quotes={t.evidence} sessionId={latest.session_id} date={latest.session_date} />
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              ))}
-            </div>
+            <RankedThemes
+              items={rankedItems}
+              summaryLabel={`Themes in the most recent session · ${formatDate(latest.session_date)}`}
+            />
           )}
         </SectionCard>
 

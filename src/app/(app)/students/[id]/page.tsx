@@ -34,23 +34,25 @@ export default async function StudentPage({ params }: { params: Promise<{ id: st
   const subLabel = (t: { sub_driver_id: string; other_label: string | null }) =>
     criteria.subDriver(t.sub_driver_id)?.label ?? t.other_label ?? "Other";
 
-  // Themes arrive most important first (saved in that order). Each carries its domain; the cards follow the ranking.
-  const rankedItems: RankedItem[] = latest
-    ? latest.themes.map((t) => ({
-        id: t.id,
-        title: t.title,
-        domainKey: criteria.domain(t.domain_id) ? t.domain_id : "other",
-        domainLabel: criteria.domain(t.domain_id)?.label ?? "Other",
-        node: (
-          <>
-            <Chip size="md">{subLabel(t)}</Chip>
-            <h3 className="mt-3 font-semibold">{t.title}</h3>
-            <p className="mt-1.5 text-sm leading-relaxed">{t.interpretation}</p>
-            <Evidence quotes={t.evidence} sessionId={latest.session_id} date={latest.session_date} />
-          </>
-        ),
-      }))
-    : [];
+  // Current themes arrive most important first: the latest session's, then those still current from the session
+  // before. Each carries its domain; the cards follow the ranking. A theme from an earlier session says so by date.
+  const rankedItems: RankedItem[] = view.currentThemes.map((t) => ({
+    id: t.id,
+    title: t.title,
+    domainKey: criteria.domain(t.domain_id) ? t.domain_id : "other",
+    domainLabel: criteria.domain(t.domain_id)?.label ?? "Other",
+    node: (
+      <>
+        <Chip size="md">{subLabel(t)}</Chip>
+        <h3 className="mt-3 font-semibold">{t.title}</h3>
+        <p className="mt-1.5 text-sm leading-relaxed">{t.interpretation}</p>
+        {latest && t.session_id !== latest.session_id && (
+          <p className="mt-1.5 text-xs text-muted">From the session on {formatDate(t.session_date)}</p>
+        )}
+        <Evidence quotes={t.evidence} sessionId={t.session_id} date={t.session_date} />
+      </>
+    ),
+  }));
 
   return (
     <div className="space-y-6">
@@ -101,13 +103,31 @@ export default async function StudentPage({ params }: { params: Promise<{ id: st
         <SectionCard title="Student profile" className="self-start">
           {!latest ? (
             <p className="text-sm text-muted">No analysis yet. Results appear here once a session has been analyzed.</p>
-          ) : latest.themes.length === 0 ? (
-            <p className="text-sm text-muted">No themes came up in the most recent session ({formatDate(latest.session_date)}).</p>
+          ) : rankedItems.length === 0 ? (
+            <p className="text-sm text-muted">No current themes. None came up in the last two sessions (latest: {formatDate(latest.session_date)}).</p>
           ) : (
             <RankedThemes
               items={rankedItems}
-              summaryLabel={`Themes in the most recent session · ${formatDate(latest.session_date)}`}
+              summaryLabel={`Current themes · latest session ${formatDate(latest.session_date)}`}
             />
+          )}
+          {latest && view.pastThemes.length > 0 && (
+            <details className="mt-5 rounded-lg border border-line p-4">
+              <summary className="cursor-pointer text-sm font-semibold">Past themes</summary>
+              <ul className="mt-3 divide-y divide-line">
+                {view.pastThemes.map((p) => (
+                  <li key={p.key} className="py-4 first:pt-0 last:pb-0">
+                    <h3 className="font-semibold">{p.theme.title}</h3>
+                    <p className="mt-1 text-xs text-muted">
+                      Raised in {p.session_count} {p.session_count === 1 ? "session" : "sessions"} · Last raised{" "}
+                      {formatDate(p.last_raised_date)}
+                    </p>
+                    <p className="mt-1.5 text-sm leading-relaxed">{p.theme.interpretation}</p>
+                    <Evidence quotes={p.theme.evidence.slice(0, 1)} sessionId={p.last_raised_session_id} date={p.last_raised_date} />
+                  </li>
+                ))}
+              </ul>
+            </details>
           )}
         </SectionCard>
 

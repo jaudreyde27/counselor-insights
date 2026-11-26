@@ -1,7 +1,11 @@
 import type { PoolClient } from "pg";
 import type { DegreeType } from "../student-options";
+import { getFlagConfig } from "../flags";
 import { audit } from "./audit";
+import { buildFlagState, type FlagCard, type FlagHistoryEntry } from "./flags";
+import { loadFlagInputs } from "./flags-db";
 import { expireStaleSessions } from "./maintenance";
+import { splitCurrentAndPast, type CurrentTheme, type PastTheme, type SessionThemes } from "./past-themes";
 
 export interface StudentInput {
   full_name: string;
@@ -108,6 +112,12 @@ export interface StudentView {
     recommendations: RecommendationView[];
     changes: string[];
   };
+  /** Current themes, most important first: the latest session's, then those still current from the session before. */
+  currentThemes: Array<CurrentTheme<ThemeView>>;
+  /** Themes not raised in the last two sessions, most recently raised first. */
+  pastThemes: Array<PastTheme<ThemeView>>;
+  /** Crisis flags: cards for the banner, and everything dismissed or faded for the history. */
+  flags: { active: FlagCard[]; history: FlagHistoryEntry[] };
   /** Status of a session that is still being processed (drives the banner text), or null. */
   processingStatus: string | null;
 }
@@ -191,11 +201,67 @@ export async function getStudentView(client: PoolClient, counselorId: string, st
     };
   }
 
+  // Every analyzed session's themes (each session's current run), newest first, to work out current and past themes.
+  const analyzed: SessionThemes<ThemeView>[] = [];
+  if (cur) {
+    const rows = (
+      await client.query(
+        `SELECT s.id AS session_id, to_char(s.session_date,'YYYY-MM-DD') AS session_date,
+                th.id, th.sub_driver_id, th.domain_id, th.other_label, th.title, th.interpretation
+           FROM sessions s JOIN themes th ON th.analysis_run_id = s.current_analysis_run_id
+          WHERE s.student_id = $1
+          ORDER BY s.session_date DESC, s.created_at DESC, th.position, th.id`,
+        [studentId],
+      )
+    ).rows;
+    const evRows = (
+      await client.query(
+        `SELECT e.theme_id, e.quote, u.idx AS utterance_idx
+           FROM sessions s JOIN themes th ON th.analysis_run_id = s.current_analysis_run_id
+           JOIN theme_evidence e ON e.theme_id = th.id JOIN utterances u ON u.id = e.utterance_id
+          WHERE s.student_id = $1 ORDER BY u.idx`,
+        [studentId],
+      )
+    ).rows;
+    const bySession = new Map<string, SessionThemes<ThemeView>>();
+    // Sessions that were analyzed but found no themes still count toward "the last two sessions".
+    const analyzedSessions = (
+      await client.query(
+        `SELECT s.id, to_char(s.session_date,'YYYY-MM-DD') AS session_date FROM sessions s
+          WHERE s.student_id = $1 AND s.current_analysis_run_id IS NOT NULL
+          ORDER BY s.session_date DESC, s.created_at DESC`,
+        [studentId],
+      )
+    ).rows;
+    for (const a of analyzedSessions) {
+      const entry = { session_id: a.id, session_date: a.session_date, themes: [] as ThemeView[] };
+      bySession.set(a.id, entry);
+      analyzed.push(entry);
+    }
+    for (const r of rows) {
+      bySession.get(r.session_id)?.themes.push({
+        id: r.id,
+        sub_driver_id: r.sub_driver_id,
+        domain_id: r.domain_id,
+        other_label: r.other_label,
+        title: r.title,
+        interpretation: r.interpretation,
+        evidence: evRows.filter((e) => e.theme_id === r.id).map((e) => ({ quote: e.quote, utterance_idx: e.utterance_idx })),
+      });
+    }
+  }
+  const { current, past } = splitCurrentAndPast(analyzed);
+  const flagInputs = await loadFlagInputs(client, studentId);
+  const flags = buildFlagState(getFlagConfig(), flagInputs.sessions, flagInputs.sightings, flagInputs.dismissals);
+
   await audit(client, counselorId, "view_student", { studentId });
   return {
     student: st.rows[0],
     sessions,
     latest,
+    currentThemes: current,
+    pastThemes: past,
+    flags,
     processingStatus: sessions.find((s) => PROCESSING.includes(s.status))?.status ?? null,
   };
 }

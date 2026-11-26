@@ -25,6 +25,16 @@ export const call1Schema = z.object({
       evidence: z.array(evidenceSchema).min(1),
     }),
   ),
+  /** Crisis flags, separate from themes. Empty when there are none (older prompt versions never send it). */
+  flags: z
+    .array(
+      z.object({
+        flag_type: z.string().min(1),
+        utterance_id: z.string(),
+        quote: z.string(),
+      }),
+    )
+    .default([]),
 });
 export type Call1Output = z.infer<typeof call1Schema>;
 
@@ -59,6 +69,14 @@ export interface VerifiedTheme {
   evidence: Evidence[];
 }
 
+/** A crisis flag whose quote is a verbatim student line. `id` is assigned by us. */
+export interface VerifiedFlag {
+  id: string;
+  flag_type: string;
+  utterance_id: string;
+  quote: string;
+}
+
 export interface VerifiedRecommendation {
   topic: string;
   open_question: string;
@@ -79,10 +97,14 @@ export interface EarlierTheme {
 export interface AnalysisResult {
   themes: VerifiedTheme[];
   recommendations: VerifiedRecommendation[];
+  /** Crisis flags that survived quote verification. Independent of themes. */
+  flags: VerifiedFlag[];
   changes_since_earlier_sessions: string[];
   /** Evidence items that failed verification. Saved on the run. */
   dropped_quote_count: number;
   /** Themes dropped for other reasons (no valid evidence, unknown sub-driver, status wording). */
   dropped_theme_count: number;
   dropped_recommendation_count: number;
+  /** Flags dropped because the quote failed verification or the type is unknown. */
+  dropped_flag_count: number;
 }

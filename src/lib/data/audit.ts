@@ -10,7 +10,8 @@ export type AuditAction =
   | "view_session"
   | "rerun_analysis"
   | "swap_speakers"
-  | "delete_student";
+  | "delete_student"
+  | "dismiss_flag";
 
 export async function audit(
   client: PoolClient,

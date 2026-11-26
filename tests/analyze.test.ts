@@ -332,8 +332,8 @@ describe("pipeline safeguards (scripted model)", () => {
 describe("analysis instructions (prompt v3)", () => {
   it("is the default prompt version, and older versions can still be selected", async () => {
     const { promptVersion, DEFAULT_PROMPT_VERSION } = await import("@/lib/analysis/prompts");
-    expect(DEFAULT_PROMPT_VERSION).toBe("v3");
-    expect(promptVersion({} as never)).toBe("v3");
+    expect(DEFAULT_PROMPT_VERSION).toBe("v5");
+    expect(promptVersion({} as never)).toBe("v5");
     expect(promptVersion({ PROMPT_VERSION: "3" } as never)).toBe("v3");
     expect(promptVersion({ PROMPT_VERSION: "2" } as never)).toBe("v2");
     expect(promptVersion({ PROMPT_VERSION: "1" } as never)).toBe("v1"); // older runs can still be reproduced

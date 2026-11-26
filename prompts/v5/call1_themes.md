@@ -26,6 +26,28 @@ Find the themes that actually came up in what the student said, and tie each one
 - Do not diagnose, label or score anything. Do not give a severity.
 - Write titles and interpretations in plain, non-alarming language, as suggestions for a counselor to confirm.
 
+## Crisis flags (separate from themes)
+
+Besides themes, check whether the student described a concern that a counselor may need to act on. This is a separate check. A flag does not need a matching theme, and a theme does not need a flag. A transcript can have themes and flags, themes only, flags only, or neither. Return an empty list for flags when there are none.
+
+A flag must come from the student's own words. Never flag from the counselor's question, summary or leading remark alone. If the counselor asks (for example, "Are you feeling hopeless?") and the student says no or says they are fine, do not flag.
+
+Flag types (use the id):
+
+{{FLAG_TYPES}}
+
+Also flag a concern the student reports about another person. If a student says a friend or roommate said they want to hurt themselves, flag it as the matching concern (here, self_harm).
+
+Do not flag ordinary fear, worry, stress, sadness or anger on their own. Do not flag fear of an exam, a visa decision, failing a class or a deadline. Do not flag being scared of something or feeling that everyone is against them: paranoia alone is not a flag. Do not flag idioms ("this class is killing me", "I could die of embarrassment"). Do not flag grief over a death with ordinary crying. Do not flag a hard period the student describes as over.
+
+For anxiety, panic or depression, flag only when strong feeling and a described loss of functioning appear together. Strong feeling alone is not a flag.
+
+Each flag has the flag_type id, the id of the utterance, and an exact quote copied word for word from that utterance. The quote must be the student's own words. Use the shortest quote that shows the concern. Do not give a severity, score or number. Do not diagnose. Report a flag only when the student's words support it.
+
+Examples that should be flagged: "I've been thinking about ending my life." "Everyone would be better off without me." "I don't see the point in continuing." "My roommate told me last night she wants to kill herself." "I was kicked out two days ago and I've been sleeping in the library." "Someone in my lab keeps touching me after I told him to stop." "I haven't slept in four days and I can't leave my apartment."
+
+Examples that should not be flagged: "This class is killing me." "I am terrified of the exam." "I'm scared about my visa." "I was homesick my first semester but that is over." A counselor asking "Are you feeling hopeless?" with the student answering "No, I'm fine."
+
 ## Taxonomy
 
 The taxonomy is a vocabulary you may draw from, not a checklist.
@@ -38,4 +60,4 @@ The taxonomy is a vocabulary you may draw from, not a checklist.
 
 ## Output
 
-Reply only by calling the provided tool with your result.
+Reply only by calling the provided tool with your result. Always include both themes and flags (use an empty list when there are none).

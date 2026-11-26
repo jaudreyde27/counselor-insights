@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import type { Criteria } from "../criteria";
+import { getFlagConfig, renderFlagTypes, type FlagConfig } from "../flags";
 
 export const DEFAULT_PROMPT_VERSION = "v5";
 
@@ -36,8 +37,9 @@ export function renderRules(criteria: Criteria): string {
   return criteria.classification_rules.map((r, i) => `${i + 1}. ${r}`).join("\n");
 }
 
-export function call1SystemPrompt(criteria: Criteria, version = promptVersion()): string {
+export function call1SystemPrompt(criteria: Criteria, version = promptVersion(), flags: FlagConfig = getFlagConfig()): string {
   return readPrompt(version, "call1_themes.md")
+    .replace("{{FLAG_TYPES}}", () => renderFlagTypes(flags))
     .replace("{{TAXONOMY}}", () => renderTaxonomy(criteria))
     .replace("{{RULES}}", () => renderRules(criteria));
 }

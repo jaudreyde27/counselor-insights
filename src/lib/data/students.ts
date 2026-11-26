@@ -1,6 +1,9 @@
 import type { PoolClient } from "pg";
 import type { DegreeType } from "../student-options";
+import { getFlagConfig } from "../flags";
 import { audit } from "./audit";
+import { buildFlagState, type FlagCard, type FlagHistoryEntry } from "./flags";
+import { loadFlagInputs } from "./flags-db";
 import { expireStaleSessions } from "./maintenance";
 import { splitCurrentAndPast, type CurrentTheme, type PastTheme, type SessionThemes } from "./past-themes";
 
@@ -113,6 +116,8 @@ export interface StudentView {
   currentThemes: Array<CurrentTheme<ThemeView>>;
   /** Themes not raised in the last two sessions, most recently raised first. */
   pastThemes: Array<PastTheme<ThemeView>>;
+  /** Crisis flags: cards for the banner, and everything dismissed or faded for the history. */
+  flags: { active: FlagCard[]; history: FlagHistoryEntry[] };
   /** Status of a session that is still being processed (drives the banner text), or null. */
   processingStatus: string | null;
 }
@@ -246,6 +251,8 @@ export async function getStudentView(client: PoolClient, counselorId: string, st
     }
   }
   const { current, past } = splitCurrentAndPast(analyzed);
+  const flagInputs = await loadFlagInputs(client, studentId);
+  const flags = buildFlagState(getFlagConfig(), flagInputs.sessions, flagInputs.sightings, flagInputs.dismissals);
 
   await audit(client, counselorId, "view_student", { studentId });
   return {
@@ -254,6 +261,7 @@ export async function getStudentView(client: PoolClient, counselorId: string, st
     latest,
     currentThemes: current,
     pastThemes: past,
+    flags,
     processingStatus: sessions.find((s) => PROCESSING.includes(s.status))?.status ?? null,
   };
 }

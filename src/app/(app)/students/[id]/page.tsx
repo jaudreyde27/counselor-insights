@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { AutoRefresh } from "@/components/AutoRefresh";
 import { ConfirmButton } from "@/components/ConfirmButton";
 import { AddSessionForm } from "@/components/forms";
+import { FlagBanner, FlagHistory } from "@/components/FlagBanner";
 import { RankedThemes, type RankedItem } from "@/components/RankedThemes";
 import {
   BackLink,
@@ -18,6 +19,8 @@ import { getCriteria } from "@/lib/criteria";
 import { withCounselor } from "@/lib/db";
 import { formatDate, processingCopy } from "@/lib/data/format";
 import { getStudentView } from "@/lib/data/students";
+import { getFlagConfig } from "@/lib/flags";
+import { pacificDate } from "@/lib/lifecycle";
 import { degreeLabel } from "@/lib/student-options";
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -57,6 +60,9 @@ export default async function StudentPage({ params }: { params: Promise<{ id: st
   return (
     <div className="space-y-6">
       <BackLink href="/students">Students</BackLink>
+
+      {/* Crisis flags: at the very top, above everything else on the page. Only when a flag is active. */}
+      <FlagBanner cards={view.flags.active} studentId={student.id} config={getFlagConfig()} today={pacificDate()} />
 
       {/* The main action on this page, right at the top. */}
       <AddSessionForm studentId={student.id} />
@@ -199,6 +205,8 @@ export default async function StudentPage({ params }: { params: Promise<{ id: st
           </ul>
         )}
       </SectionCard>
+
+      <FlagHistory entries={view.flags.history} />
 
       <div className="pt-2 text-center">
         <ConfirmButton

@@ -5,6 +5,7 @@ import { OTHER_SUB_DRIVER_ID } from "../criteria";
 import { llmTemperature, type LlmClient, type LlmRequest } from "../llm";
 import { logEvent } from "../log";
 import { call1SystemPrompt, call2SystemPrompt, promptVersion } from "./prompts";
+import { getFlagConfig, type FlagConfig } from "../flags";
 import { mentionsImmigrationStatus } from "./status-guard";
 import {
   call1Schema,
@@ -12,10 +13,11 @@ import {
   type AnalysisResult,
   type EarlierTheme,
   type Utterance,
+  type VerifiedFlag,
   type VerifiedRecommendation,
   type VerifiedTheme,
 } from "./types";
-import { verifyEvidence } from "./verify";
+import { normalizeForQuote, verifyEvidence } from "./verify";
 
 export interface AnalyzeDeps {
   llm: LlmClient;
@@ -24,6 +26,8 @@ export interface AnalyzeDeps {
   promptVersion?: string;
   /** Defaults to LLM_TEMPERATURE from the environment (low). */
   temperature?: number;
+  /** Defaults to config/flags.json. */
+  flagConfig?: FlagConfig;
 }
 
 export interface AnalyzeInput {
@@ -95,13 +99,14 @@ export async function analyzeTranscript(input: AnalyzeInput, deps: AnalyzeDeps):
   const version = deps.promptVersion ?? promptVersion();
   const temperature = deps.temperature ?? llmTemperature();
   const earlier = input.earlierThemes ?? [];
+  const flagConfig = deps.flagConfig ?? getFlagConfig();
 
   // ---- Call 1: themes. Input: utterances only. ----
   const call1 = await callValidated(
     llm,
     {
       schemaName: "report_themes",
-      system: call1SystemPrompt(criteria, version),
+      system: call1SystemPrompt(criteria, version, flagConfig),
       user: JSON.stringify({
         utterances: input.utterances.map((u) => ({ id: u.id, speaker: u.speaker, text: u.text })),
       }),
@@ -141,10 +146,29 @@ export async function analyzeTranscript(input: AnalyzeInput, deps: AnalyzeDeps):
     });
   }
 
+  // ---- Crisis flags: separate from themes. Same quote check: a verbatim student line, or the flag is dropped. ----
+  const flags: VerifiedFlag[] = [];
+  let droppedFlags = 0;
+  const seenFlags = new Set<string>();
+  for (const f of call1.flags) {
+    const check = verifyEvidence([{ utterance_id: f.utterance_id, quote: f.quote }], input.utterances);
+    if (!flagConfig.type(f.flag_type) || check.kept.length === 0) {
+      droppedFlags++;
+      continue;
+    }
+    const key = `${f.flag_type}|${f.utterance_id}|${normalizeForQuote(f.quote)}`;
+    if (seenFlags.has(key)) continue;
+    seenFlags.add(key);
+    flags.push({ id: randomUUID(), flag_type: f.flag_type, utterance_id: f.utterance_id, quote: f.quote });
+  }
+
+  // Ids and counts only. Never quotes, flag text or transcript content.
   logEvent("analysis_call1_done", {
     themes: themes.length,
     dropped_quotes: droppedQuotes,
     dropped_themes: droppedThemes,
+    flags: flags.length,
+    dropped_flags: droppedFlags,
   });
 
   // ---- Call 2: recommendations. Input: verified themes only. ----
@@ -208,9 +232,11 @@ export async function analyzeTranscript(input: AnalyzeInput, deps: AnalyzeDeps):
   return {
     themes,
     recommendations,
+    flags,
     changes_since_earlier_sessions: changes,
     dropped_quote_count: droppedQuotes,
     dropped_theme_count: droppedThemes,
     dropped_recommendation_count: droppedRecs,
+    dropped_flag_count: droppedFlags,
   };
 }

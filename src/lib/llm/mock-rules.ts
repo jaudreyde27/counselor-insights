@@ -31,3 +31,23 @@ export const KEYWORD_RULES: KeywordRule[] = [
   { sub_driver_id: "family_obligations", title: "Family responsibilities", keywords: ["my mother is sick", "send money home", "my family needs"] },
   { sub_driver_id: "living_conditions", title: "Living situation", keywords: ["unsafe", "my apartment", "my dorm"] },
 ];
+
+/**
+ * Crisis-flag phrases for the mock AI. Very specific on purpose, so ordinary fixtures never flag by accident.
+ * Obviously fake, like the rest of the mock: real flagging is Claude's job.
+ */
+export interface FlagKeywordRule {
+  flag_type: string;
+  keywords: string[];
+}
+
+export const FLAG_RULES: FlagKeywordRule[] = [
+  { flag_type: "self_harm", keywords: ["end my life", "better off without me", "kill myself", "wants to kill herself", "want to kill myself"] },
+  { flag_type: "housing_insecurity", keywords: ["kicked out", "sleeping in the library", "nowhere to sleep"] },
+  { flag_type: "sexual_misconduct", keywords: ["keeps touching me", "sexually assaulted"] },
+  { flag_type: "abuse_violence", keywords: ["hits me", "hit me when"] },
+  { flag_type: "stalking_threats", keywords: ["keeps following me", "threatened me"] },
+  { flag_type: "harm_to_others", keywords: ["want to hurt him", "want to hurt her"] },
+  { flag_type: "psychosis", keywords: ["hearing voices", "hear voices"] },
+  { flag_type: "loss_of_functioning", keywords: ["haven't slept in four days", "can't leave my apartment"] },
+];

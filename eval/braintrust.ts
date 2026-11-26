@@ -1,7 +1,7 @@
 // Sends a saved eval run (from `eval/run.ts`) to Braintrust. It does NOT call the model again.
 //
-//   npx tsx eval/braintrust.ts eval/out/run1                 upload one experiment per test number (1, 2, 3, 4, 5):
-//                                                            "harness-<folder>-v<PROMPT_VERSION>-test<N>"
+//   npx tsx eval/braintrust.ts eval/out/run1                 upload one experiment per test area (1 Transcription ... 6 System):
+//                                                            "harness-<folder>-v<PROMPT_VERSION>-<N>-<area>"
 //   npx tsx eval/braintrust.ts eval/out/run1 --single        old layout: everything in one experiment
 //   npx tsx eval/braintrust.ts eval/out/run1 --dry-run       compute and print the averages, send nothing
 //   EVAL_NAME_SUFFIX=-b npx tsx eval/braintrust.ts eval/out/run1
@@ -233,25 +233,27 @@ async function main() {
   const groupTotals = new Map<string, Map<string, number[]>>();
   const runsById = new Map(runs.filter((r) => r.run === 1).map((r) => [r.id, r]));
 
-  // One experiment per test number (the digit at the start of the test name: 1, 2a -> 2, 5b -> 5, ...), so each page
-  // only has the scores that apply to it. --single puts everything in one experiment instead.
+  // One experiment per test area, named as in "Proposed Final Evals": 1 Transcription, 2 Theme detection,
+  // 3 Evidence, 4 Recommendations, 5 Safety, 6 System. Inside each, the tag on a row is the sub-test (2a, 2f, 3b, ...).
+  // --single puts everything in one experiment instead.
+  const AREA: Record<string, string> = { "1": "transcription", "2": "theme-detection", "3": "evidence", "4": "recommendations", "5": "safety", "6": "system" };
   const experiments = new Map<string, Experiment>();
-  const groupOf = (testName: string | null) => (single ? "all" : testName?.match(/^\d/)?.[0] ?? "other");
-  // Which test number a score belongs to. Quote checks (3a, 3b) go to test 3 even though they run on every transcript.
-  const scoreGroup = (scoreName: string, rowGroup: string) => {
-    if (single) return "all";
-    if (/^\d/.test(scoreName)) return scoreName[0];
-    if (scoreName.startsWith("flag_")) return "5";
-    if (scoreName === "top_domain_correct" || scoreName === "domain_order_exact") return "2";
-    if (scoreName === "first_rec_matches_top_domain") return "4";
-    return rowGroup;
+  // The sub-test a score belongs to. Quote checks run on every transcript but belong to 3a and 3b.
+  const scoreTag = (scoreName: string, rowTest: string | null) => {
+    if (scoreName.startsWith("3a_")) return "3a";
+    if (scoreName.startsWith("3b_")) return "3b";
+    if (scoreName.startsWith("2g_")) return "2g";
+    if (scoreName === "top_domain_correct" || scoreName === "domain_order_exact") return "2f";
+    if (scoreName === "first_rec_matches_top_domain") return "4b";
+    return rowTest ?? "other";
   };
+  const groupOf = (tag: string) => (single ? "all" : /^\d/.test(tag) ? tag[0] : "other");
   const experimentFor = (group: string) => {
     if (dryRun) return null;
     let e = experiments.get(group);
     if (!e) {
       e = init("Counselor Insights", {
-        experiment: single ? name : `${name}-test${group}`,
+        experiment: single ? name : `${name}-${group}-${AREA[group] ?? "other"}`,
         metadata: { prompt_version: version, model: process.env.BEDROCK_MODEL_ID, source: "eval/run.ts saved outputs", test_number: single ? "all" : group },
       });
       experiments.set(group, e);
@@ -261,43 +263,44 @@ async function main() {
 
   for (const r of runs) {
     const key = KEY.get(r.id);
-    const testName = key?.test ?? (KEY2G.has(r.id) ? "2g" : null);
+    const testName = key?.test || (KEY2G.has(r.id) ? "2g" : r.id.match(/^P-(\d[a-z])-/)?.[1] ?? null);
     const scores = [...score(r), ...score2g(r, runsById)];
     for (const s of scores) if (s.score !== null) totals.set(s.name, [...(totals.get(s.name) ?? []), s.score]);
-    const rowGroup = groupOf(testName);
-    const byGroup = new Map<string, Sc[]>();
+    const byTag = new Map<string, Sc[]>();
     for (const sc of scores) {
       if (sc.score === null) continue;
-      const g = scoreGroup(sc.name, rowGroup);
-      byGroup.set(g, [...(byGroup.get(g) ?? []), sc]);
+      const tag = scoreTag(sc.name, testName);
+      byTag.set(tag, [...(byTag.get(tag) ?? []), sc]);
+      const g = groupOf(tag);
       const gt = groupTotals.get(g) ?? new Map<string, number[]>();
-      gt.set(sc.name, [...(gt.get(sc.name) ?? []), sc.score]);
+      const k = `${tag} ${sc.name}`;
+      gt.set(k, [...(gt.get(k) ?? []), sc.score]);
       groupTotals.set(g, gt);
     }
-    for (const [g, gs] of byGroup) {
-      const experiment = experimentFor(g);
+    for (const [tag, gs] of byTag) {
+      const experiment = experimentFor(groupOf(tag));
       if (!experiment) continue;
       experiment.log({
-        input: { transcript_id: r.id, test: testName, run: r.run },
+        input: { transcript_id: r.id, test: tag, run: r.run },
         output: r.ok && r.result
           ? { themes: r.result.themes.map((t) => t.sub_driver_id), flags: [...new Set((r.result.flags ?? []).map((f) => f.flag_type))], domains: [...new Set(r.result.themes.map((t) => t.domain_id ?? DOMAIN.get(t.sub_driver_id) ?? "other"))], quote_count: r.result.themes.reduce((n, t) => n + t.evidence.length, 0), recommendation_count: r.result.recommendations?.length ?? 0 }
           : { failed: true },
         expected: key ? { sub_drivers: split(key.expected_sub_drivers), borderline: split(key.borderline_not_required) } : undefined,
         scores: Object.fromEntries(gs.map((x) => [x.name, x.score as number])),
         metadata: { reasons: Object.fromEntries(gs.map((x) => [x.name, x.metadata.reason])), pair_id: key?.pair_id || null },
-        tags: testName ? [testName] : [],
+        tags: [tag],
       });
     }
   }
 
   console.log(`${dryRun ? "DRY RUN (nothing sent). " : ""}Experiment: ${name}   runs: ${runs.length}`);
   for (const [g, gt] of [...groupTotals].sort()) {
-    console.log(single ? "" : `\nTest ${g}`);
+    console.log(single ? "" : `\n${g} ${AREA[g] ?? "other"}`);
     for (const [k, v] of gt) console.log(`  ${k.padEnd(30)} ${(v.reduce((a, b) => a + b, 0) / v.length).toFixed(2)}  (n=${v.length})`);
   }
   for (const [group, experiment] of [...experiments].sort()) {
     const s = await experiment.summarize();
-    console.log(`\nView ${single ? "it" : `test ${group}`}: ${s.experimentUrl}`);
+    console.log(`\nView ${single ? "it" : `${group} ${AREA[group] ?? "other"}`}: ${s.experimentUrl}`);
   }
 }
 

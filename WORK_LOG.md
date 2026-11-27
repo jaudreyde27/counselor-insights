@@ -390,3 +390,7 @@ Entry format: timestamp and time zone, author, summary, affected components, ver
 
 ## 2026-11-27 — Claude (with project owner) — v8 prompt strengthening and narrower housing flag (no model run)
 - **Prompt v8 call 1:** two named mistakes (money sent to family is family_obligations only; a clear no from an office is not institutional_bureaucracy); rank by what is lost over emotional wording; the single quote keeps the words that carry the theme (cause, effect, negation). **Flags:** housing_insecurity narrowed (not livable or nowhere safe; not noise, mold alone, disputes, high rent, wanting to move). Tests: 308 pass. Unmeasured. Not pushed.
+
+## 2026-11-27 — Claude (with project owner) — prompt v8: emotion rule corrected, no invented consequences (no model run)
+- **Emotion rule (owner correction):** strong emotion shown in the session (crying, being overwhelmed) is enough evidence for the theme it is about, even if the student says they are fine now (crying about missing home is homesickness_grief). Replaces the earlier "distress from today or this week" wording, which was my misreading of the P-3e-05-A comment.
+- **Interpretation rule:** only what the student said or clearly showed; no added consequences (targets the 3e overclaims P-3e-03-B, P-3e-07-B). Tests: 308 pass. Not pushed.

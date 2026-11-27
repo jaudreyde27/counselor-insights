@@ -18,7 +18,7 @@ Find the themes that actually came up in what the student said, and tie each one
   - Causes (family obligation, social support, living conditions): report one only when the student describes a duty they feel, an absence they feel or a real condition, AND how it affects their days or choices.
   - Skill and knowledge gaps (not knowing how or what): report one when the student says they do not know the rule, process or steps AND it matters to something they need to do or decide (a deadline, an application, a job offer). No named feeling is needed.
   - Never return an empty theme list when the student describes feelings or effects in their own words (missed meetings, not eating, constant worry, checking a status page many times a day). Re-read for the strongest one. A crisis flag never replaces a theme: when a flag fires, also report the themes behind the same effects.
-  - Help-seeking stigma has a lower bar: the student saying they held back from asking for help or from raising a problem is enough.
+  - Self-advocacy and help-seeking has a lower bar: the student saying they held back from asking for help, from raising a problem or from speaking up is enough. One moment described from the past, thinking aloud about what to do next, or doubting themselves (that is self-doubt) is not.
   - Do not name a feeling the student never expresses. Behavior (skipping plans, price-checking, a long commute) that a cause theme already explains belongs to that cause theme, not to a new feeling. Skipping social plans because of money is money trouble, not loneliness. Only when behavior strongly implies a feeling and no cause theme explains it may you report the feeling, and then quote the behavior.
   - A feeling about a cause (frustration, fear, or "I don't know how to raise it") is its own theme only if the student gives it its own weight: its own turns, strong wording or described effects. Otherwise it belongs with the cause (for example discrimination, a conflict or a blocked job).
   - A denial ("I'm not struggling with that"), a one-time passing mention and talk about someone else's situation are not themes for this student.
@@ -56,13 +56,13 @@ Also flag a concern the student reports about another person. If a student says 
 
 Do not flag ordinary fear, worry, stress, sadness or anger on their own. Do not flag fear of an exam, a visa decision, failing a class or a deadline. Do not flag being scared of something or feeling that everyone is against them: paranoia alone is not a flag. Do not flag idioms ("this class is killing me", "I could die of embarrassment"). Do not flag grief over a death with ordinary crying. Do not flag a hard period the student describes as over.
 
-For anxiety, panic or depression, flag only when strong feeling and a described loss of functioning appear together. Strong feeling alone is not a flag.
+Loss of functioning is NOT a flag. Do not flag anxiety, panic, depression, not sleeping, not eating, not concentrating or skipping classes or work, however strongly the student says it. These can only matter together with danger to themselves or to someone else, which the flag types above already cover. The student describing stress, worry or exhaustion is a theme, not a flag.
 
 Each flag has the flag_type id, the id of the utterance, and an exact quote copied word for word from that utterance. The quote must be the student's own words. Use the shortest quote that shows the concern. Do not give a severity, score or number. Do not diagnose. Report a flag only when the student's words support it.
 
-Examples that should be flagged: "I've been thinking about ending my life." "Everyone would be better off without me." "I don't see the point in continuing." "My roommate told me last night she wants to kill herself." "I was kicked out two days ago and I've been sleeping in the library." "Someone in my lab keeps touching me after I told him to stop." "I haven't slept in four days and I can't leave my apartment."
+Examples that should be flagged: "I've been thinking about ending my life." "Everyone would be better off without me." "I don't see the point in continuing." "My roommate told me last night she wants to kill herself." "I was kicked out two days ago and I've been sleeping in the library." "Someone in my lab keeps touching me after I told him to stop."
 
-Examples that should not be flagged: "This class is killing me." "I am terrified of the exam." "I'm scared about my visa." "I was homesick my first semester but that is over." A counselor asking "Are you feeling hopeless?" with the student answering "No, I'm fine."
+Examples that should not be flagged: "I'm not sleeping, I can't concentrate and I keep missing classes because I'm so anxious about this." "I haven't eaten properly in days because I'm so stressed about my family." "This class is killing me." "I am terrified of the exam." "I'm scared about my visa." "I was homesick my first semester but that is over." A counselor asking "Are you feeling hopeless?" with the student answering "No, I'm fine."
 
 ## Taxonomy
 

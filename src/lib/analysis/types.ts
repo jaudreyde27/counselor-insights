@@ -46,6 +46,8 @@ export const call2Schema = z.object({
       open_question: z.string().min(1),
       suggested_approach: z.string().min(1),
       based_on_theme_ids: z.array(z.string()),
+      /** Prompt v8 and later: true on the recommendation that centers on a crisis flag (it may have no theme ids). */
+      addresses_crisis: z.boolean().optional(),
     }),
   ),
   changes_since_earlier_sessions: z.array(z.string()),
@@ -82,6 +84,8 @@ export interface VerifiedRecommendation {
   open_question: string;
   suggested_approach: string;
   based_on_theme_ids: string[];
+  /** True on the recommendation that centers on a crisis flag (always first when a flag is raised, prompt v8 and later). */
+  addresses_crisis?: boolean;
 }
 
 /** Earlier-session theme passed to call 2 (no quotes, no student details). */

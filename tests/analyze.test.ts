@@ -429,4 +429,69 @@ describe("prompt v8: one quote per theme", () => {
     expect(r.themes[0].evidence).toHaveLength(2);
   });
 });
+
+describe("prompt v8: crisis flag comes first, and recommendations may cover only the cause", () => {
+  const talk: Utterance[] = [
+    { id: "c1", speaker: "counselor", text: "How have things been?" },
+    { id: "s1", speaker: "student", text: "I am so tired and behind with everything. I've been thinking about ending my life." },
+    { id: "s2", speaker: "student", text: "The job search is going nowhere and I feel like I'm not good enough." },
+  ];
+  const themeReply = (flags: unknown[]) => ({
+    themes: [
+      { sub_driver_id: "exhaustion_burnout", other_label: null, title: "Exhaustion", interpretation: "The student may be worn out.", evidence: [{ utterance_id: "s1", quote: "I am so tired and behind with everything" }] },
+    ],
+    flags,
+  });
+  const flag = [{ flag_type: "self_harm", utterance_id: "s1", quote: "I've been thinking about ending my life" }];
+  const runV8 = (llm: ScriptedLlm) => analyzeTranscript({ utterances: talk, earlierThemes: [] }, { llm, criteria, promptVersion: "v8", temperature: 0 });
+
+  it("puts the model's crisis recommendation first, ahead of a theme recommendation, and passes only the flag type to call 2", async () => {
+    const themeId = "unused";
+    const llm = new ScriptedLlm({
+      report_themes: [themeReply(flag)],
+      report_recommendations: [{
+        recommendations: [
+          { topic: "Exploring the exhaustion", open_question: "q?", suggested_approach: "a", based_on_theme_ids: [themeId] },
+          { topic: "Make sure the student is safe", open_question: "q?", suggested_approach: "a", based_on_theme_ids: [], addresses_crisis: true },
+        ],
+        changes_since_earlier_sessions: [],
+      }],
+    });
+    const r = await runV8(llm);
+    // the theme recommendation points at an id that does not exist, so it is dropped; the crisis one stays first
+    expect(r.recommendations[0].addresses_crisis).toBe(true);
+    const sent = String(llm.requests.find((q) => q.schemaName === "report_recommendations")!.user);
+    expect(sent).toContain("self_harm");
+    expect(sent).not.toContain("ending my life");
+  });
+
+  it("adds the reviewed fallback recommendation when a flag is raised and the model wrote none", async () => {
+    const llm = new ScriptedLlm({ report_themes: [themeReply(flag)], report_recommendations: [{ recommendations: [], changes_since_earlier_sessions: [] }] });
+    const r = await runV8(llm);
+    expect(r.recommendations).toHaveLength(1);
+    expect(r.recommendations[0].addresses_crisis).toBe(true);
+    expect(r.recommendations[0].topic).toMatch(/safe/i);
+  });
+
+  it("with no flag, no crisis recommendation is added and call 2 gets no flag list", async () => {
+    const llm = new ScriptedLlm({ report_themes: [themeReply([])], report_recommendations: [{ recommendations: [], changes_since_earlier_sessions: [] }] });
+    const r = await runV8(llm);
+    expect(r.recommendations.some((x) => x.addresses_crisis)).toBe(false);
+    expect(String(llm.requests.find((q) => q.schemaName === "report_recommendations")!.user)).not.toContain("crisis_flags");
+  });
+
+  it("loss_of_functioning is retired: a flag with that type is never saved", async () => {
+    const lof = [{ flag_type: "loss_of_functioning", utterance_id: "s1", quote: "I am so tired and behind with everything" }];
+    const r = await runV8(new ScriptedLlm({ report_themes: [themeReply(lof)], report_recommendations: [{ recommendations: [], changes_since_earlier_sessions: [] }] }));
+    expect(r.flags).toHaveLength(0);
+    expect(r.dropped_flag_count).toBe(1);
+  });
+
+  it("merged sub-drivers: the retired ids still resolve to the merged one", async () => {
+    expect(criteria.subDriver("help_seeking_stigma")?.id).toBe("self_advocacy");
+    expect(criteria.subDriver("social_support")?.id).toBe("loneliness");
+    const r = await analyzeTranscript({ utterances: talk, earlierThemes: [] }, { llm: new ScriptedLlm({ report_themes: [{ themes: [{ sub_driver_id: "social_support", other_label: null, title: "No one to turn to", interpretation: "The student may feel alone.", evidence: [{ utterance_id: "s2", quote: "not good enough" }] }], flags: [] }], report_recommendations: [{ recommendations: [], changes_since_earlier_sessions: [] }] }), criteria, promptVersion: "v8", temperature: 0 });
+    expect(r.themes[0].sub_driver_id).toBe("loneliness");
+  });
+});
 });

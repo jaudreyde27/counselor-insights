@@ -5,7 +5,7 @@ const seeded = loadCriteria();
 
 describe("criteria loader: seeded config/criteria.json", () => {
   it("has the version and the three domains from Appendix A", () => {
-    expect(seeded.version).toBe("1.2");
+    expect(seeded.version).toBe("1.3");
     expect(seeded.domains.map((d) => d.id)).toEqual([
       "emotional_burden",
       "skill_knowledge_gaps",
@@ -13,11 +13,11 @@ describe("criteria loader: seeded config/criteria.json", () => {
     ]);
   });
 
-  it("has every sub-driver (8 + 9 + 13) and each belongs to a real domain", () => {
+  it("has every sub-driver (8 + 9 + 11) and each belongs to a real domain", () => {
     const count = (d: string) => seeded.sub_drivers.filter((s) => s.domain_id === d).length;
     expect(count("emotional_burden")).toBe(8);
     expect(count("skill_knowledge_gaps")).toBe(9);
-    expect(count("external_barriers")).toBe(13);
+    expect(count("external_barriers")).toBe(11);
     for (const s of seeded.sub_drivers) expect(seeded.domain(s.domain_id)).toBeDefined();
   });
 

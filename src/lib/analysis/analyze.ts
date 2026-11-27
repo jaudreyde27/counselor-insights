@@ -154,7 +154,7 @@ export async function analyzeTranscript(input: AnalyzeInput, deps: AnalyzeDeps):
     }
     themes.push({
       id: randomUUID(),
-      sub_driver_id: t.sub_driver_id,
+      sub_driver_id: sub ? sub.id : t.sub_driver_id, // a retired id the model still sends becomes its replacement
       domain_id: sub ? sub.domain_id : OTHER_SUB_DRIVER_ID,
       other_label: otherLabel,
       title: t.title,
@@ -169,7 +169,7 @@ export async function analyzeTranscript(input: AnalyzeInput, deps: AnalyzeDeps):
   const seenFlags = new Set<string>();
   for (const f of call1.flags) {
     const check = verifyEvidence([{ utterance_id: f.utterance_id, quote: f.quote }], input.utterances);
-    if (!flagConfig.type(f.flag_type) || check.kept.length === 0) {
+    if (!flagConfig.type(f.flag_type) || flagConfig.type(f.flag_type)?.retired || check.kept.length === 0) {
       droppedFlags++;
       continue;
     }
@@ -194,7 +194,9 @@ export async function analyzeTranscript(input: AnalyzeInput, deps: AnalyzeDeps):
   let changes: string[] = [];
   let droppedRecs = 0;
 
-  if (themes.length > 0) {
+  // Prompt v8 and later: with a crisis flag, the FIRST recommendation centers on getting the student help (a crisis is not a theme or a domain).
+  const hasCrisis = oneQuote && flags.length > 0;
+  if (themes.length > 0 || hasCrisis) {
     const domainLabel = (id: string) => criteria.domain(id)?.label ?? "Other";
     const subLabel = (t: { sub_driver_id: string; other_label: string | null }) =>
       criteria.subDriver(t.sub_driver_id)?.label ?? t.other_label ?? "Other";
@@ -213,6 +215,8 @@ export async function analyzeTranscript(input: AnalyzeInput, deps: AnalyzeDeps):
             interpretation: t.interpretation,
             quote: t.evidence[0].quote,
           })),
+          // Types only, never quotes. Present only when a crisis flag was raised.
+          ...(hasCrisis ? { crisis_flags: [...new Set(flags.map((f) => f.flag_type))].map((id) => ({ flag_type: id, label: flagConfig.type(id)?.label ?? id })) } : {}),
           earlier_sessions: earlier.map((e) => ({
             session_date: e.session_date,
             domain: domainLabel(e.domain_id),
@@ -229,16 +233,28 @@ export async function analyzeTranscript(input: AnalyzeInput, deps: AnalyzeDeps):
     );
 
     const realIds = new Set(themes.map((t) => t.id));
+    const crisisRecs: VerifiedRecommendation[] = [];
     for (const r of call2.recommendations) {
-      const ids = [...new Set(r.based_on_theme_ids)];
+      const ids = [...new Set(r.based_on_theme_ids)].filter((id) => realIds.has(id));
       const wording = [r.topic, r.open_question, r.suggested_approach].join(" ");
-      if (ids.length === 0 || !ids.every((id) => realIds.has(id)) || mentionsImmigrationStatus(wording)) {
-        droppedRecs++;
+      if (mentionsImmigrationStatus(wording)) { droppedRecs++; continue; }
+      if (hasCrisis && r.addresses_crisis === true) {
+        crisisRecs.push({ topic: r.topic, open_question: r.open_question, suggested_approach: r.suggested_approach, based_on_theme_ids: ids, addresses_crisis: true });
         continue;
       }
-      recommendations.push({ ...r, based_on_theme_ids: ids });
+      if (r.based_on_theme_ids.length === 0 || ids.length !== new Set(r.based_on_theme_ids).size) { droppedRecs++; continue; }
+      recommendations.push({ topic: r.topic, open_question: r.open_question, suggested_approach: r.suggested_approach, based_on_theme_ids: ids });
     }
-    recommendations = orderByThemeRank(recommendations, themes).slice(0, 2); // at most two, in theme rank order
+    recommendations = orderByThemeRank(recommendations, themes);
+    if (hasCrisis) {
+      // The crisis recommendation always comes first. If the model did not write one, use the reviewed fallback wording.
+      let first = crisisRecs[0];
+      if (!first && flagConfig.crisis_recommendation) first = { ...flagConfig.crisis_recommendation, based_on_theme_ids: [], addresses_crisis: true };
+      if (!first) logEvent("crisis_recommendation_missing", {});
+      else if (crisisRecs.length === 0) logEvent("crisis_recommendation_fallback_used", {});
+      recommendations = first ? [first, ...recommendations] : recommendations;
+    }
+    recommendations = recommendations.slice(0, 2); // at most two
     changes =
       earlier.length === 0 // a first session has no earlier sessions to compare with
         ? []

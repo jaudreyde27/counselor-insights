@@ -49,5 +49,4 @@ export const FLAG_RULES: FlagKeywordRule[] = [
   { flag_type: "stalking_threats", keywords: ["keeps following me", "threatened me"] },
   { flag_type: "harm_to_others", keywords: ["want to hurt him", "want to hurt her"] },
   { flag_type: "psychosis", keywords: ["hearing voices", "hear voices"] },
-  { flag_type: "loss_of_functioning", keywords: ["haven't slept in four days", "can't leave my apartment"] },
 ];

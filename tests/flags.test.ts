@@ -14,9 +14,9 @@ const criteria = loadCriteria();
 describe("flag config", () => {
   it("has every flag from the spec, each labelled 'Possible ...'", () => {
     const g1 = config.types.filter((t) => t.group === 1).map((t) => t.id);
-    const g2 = config.types.filter((t) => t.group === 2).map((t) => t.id);
+    const g2 = config.types.filter((t) => t.group === 2 && !t.retired).map((t) => t.id);
     expect(g1).toEqual(["sexual_misconduct", "abuse_violence", "stalking_threats", "harm_to_others"]);
-    expect(g2).toEqual(["self_harm", "housing_insecurity", "food_medication_insecurity", "substance_abuse", "psychosis", "loss_of_functioning"]);
+    expect(g2).toEqual(["self_harm", "housing_insecurity", "food_medication_insecurity", "substance_abuse", "psychosis"]);
     for (const t of config.types) expect(t.label.startsWith("Possible ")).toBe(true);
   });
 
@@ -37,7 +37,7 @@ describe("flag config", () => {
 describe("prompt v5 flag rules", () => {
   const p = call1SystemPrompt(criteria, "v5", config);
   it("lists every flag type and the must-flag and must-not-flag examples", () => {
-    for (const t of config.types) expect(p).toContain(`- ${t.id}:`);
+    for (const t of config.types.filter((x) => !x.retired)) expect(p).toContain(`- ${t.id}:`);
     expect(p).toContain("ending my life");
     expect(p).toContain("This class is killing me.");
     expect(p).not.toContain("{{FLAG_TYPES}}");

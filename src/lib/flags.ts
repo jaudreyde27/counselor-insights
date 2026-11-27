@@ -11,6 +11,8 @@ const flagTypeSchema = z.object({
   group: z.union([z.literal(1), z.literal(2)]),
   label: z.string().min(1),
   description: z.string().min(1),
+  /** A retired type is never offered to the model and never saved as a new flag; older saved flags still display. */
+  retired: z.boolean().optional(),
 });
 
 const flagsSchema = z.object({
@@ -22,6 +24,10 @@ const flagsSchema = z.object({
     legal_note: z.string().min(1),
   }),
   types: z.array(flagTypeSchema).min(1),
+  /** Fallback first recommendation, used only when a crisis flag is raised and the model did not write one (prompt v8 and later). Someone qualified must review this wording. */
+  crisis_recommendation: z
+    .object({ topic: z.string().min(1), open_question: z.string().min(1), suggested_approach: z.string().min(1) })
+    .optional(),
 });
 
 export type FlagType = z.infer<typeof flagTypeSchema>;
@@ -53,10 +59,10 @@ export function renderFlagTypes(flags: FlagConfig): string {
   const line = (t: FlagType) => `- ${t.id}: ${t.description}`;
   return [
     "Reporting concerns:",
-    ...flags.types.filter((t) => t.group === 1).map(line),
+    ...flags.types.filter((t) => t.group === 1 && !t.retired).map(line),
     "",
     "Safety and wellbeing concerns:",
-    ...flags.types.filter((t) => t.group === 2).map(line),
+    ...flags.types.filter((t) => t.group === 2 && !t.retired).map(line),
   ].join("\n");
 }
 

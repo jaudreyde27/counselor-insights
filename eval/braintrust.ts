@@ -2,7 +2,7 @@
 // BRAINTRUST IS RETIRED (project owner, 2026-11-26): results are kept in the Google Sheet, so nothing is sent unless you
 // pass --upload on purpose. Without it the script only prints the averages (and writes --export <file>).
 //
-//   npx tsx eval/braintrust.ts eval/out/r5 --one-quote --export scores.json   also score one_quote_per_theme (prompt v8 and later)
+//   npx tsx eval/braintrust.ts eval/out/r5 --v8 --export scores.json   also score one_quote_per_theme and crisis_first_recommendation (prompt v8 and later)
 //   npx tsx eval/braintrust.ts eval/out/full --export scores.json    score and export every check, send nothing (default)
 //   npx tsx eval/braintrust.ts eval/out/run1 --upload                 upload one experiment per test area (1 Transcription ... 6 System):
 //                                                            "harness-<folder>-v<PROMPT_VERSION>-<N>-<area>"
@@ -28,7 +28,7 @@ const args = process.argv.slice(2);
 const dryRun = !args.includes("--upload"); // retired: never uploads unless --upload is passed
 const single = args.includes("--single");
 // --one-quote scores the one-quote-per-theme rule (prompt v8 and later). Off for older runs, which were never asked for it.
-const ONE_QUOTE = args.includes("--one-quote");
+const ONE_QUOTE = args.includes("--one-quote") || args.includes("--v8"); // v8 rules: one quote per theme, crisis recommendation first
 const exportIdx = args.indexOf("--export");
 const exportPath = exportIdx >= 0 ? args[exportIdx + 1] : null;
 const outDir = args.find((a, i) => !a.startsWith("--") && args[i - 1] !== "--export");
@@ -84,17 +84,22 @@ for (const f of readdirSync(path.join(HERE, "keys")).filter((n) => n.endsWith(".
 const criteria = JSON.parse(readFileSync(path.resolve("config/criteria.json"), "utf8")) as {
   sub_drivers?: { id: string; domain_id: string }[];
 };
+const ALIAS: Record<string, string> = (criteria as unknown as { aliases?: Record<string, string> }).aliases ?? {};
+/** Retired or merged sub-driver ids count as their replacement, so older saved runs and keys score under the merged taxonomy. */
+const canon = (id: string) => ALIAS[id] ?? id;
 const DOMAIN = new Map((criteria.sub_drivers ?? []).map((s) => [s.id, s.domain_id]));
+for (const [old, target] of Object.entries(ALIAS)) if (DOMAIN.has(target)) DOMAIN.set(old, DOMAIN.get(target)!);
 
 const DOMAIN_LABEL = new Map(((criteria as unknown as { domains?: { id: string; label: string }[] }).domains ?? []).map((d) => [d.id, d.label]));
+const RETIRED_FLAG_TYPES = new Set(((JSON.parse(readFileSync(path.resolve("config/flags.json"), "utf8")) as { types: { id: string; retired?: boolean }[] }).types).filter((t) => t.retired).map((t) => t.id));
 const FLAG_TYPES = new Set((JSON.parse(readFileSync(path.resolve("config/flags.json"), "utf8")) as { types: { id: string }[] }).types.map((t) => t.id));
 
 interface Utt { speaker: string; text: string }
 interface Theme { id?: string; sub_driver_id: string; other_label?: string | null; domain_id?: string; evidence: { utterance_id: string; quote: string }[] }
 interface Flag { flag_type: string; utterance_id: string; quote: string }
-interface RunFile { id: string; run: number; ok: boolean; error?: string; result?: { themes: Theme[]; flags?: Flag[]; recommendations?: { based_on_theme_ids: string[] }[] } }
+interface RunFile { id: string; run: number; ok: boolean; error?: string; result?: { themes: Theme[]; flags?: Flag[]; recommendations?: { based_on_theme_ids: string[]; addresses_crisis?: boolean }[] } }
 
-const themeKey = (t: Theme) => (t.sub_driver_id === "other" ? `other:${(t.other_label ?? "").trim().toLowerCase()}` : t.sub_driver_id);
+const themeKey = (t: Theme) => (t.sub_driver_id === "other" ? `other:${(t.other_label ?? "").trim().toLowerCase()}` : canon(t.sub_driver_id));
 const domainOf = (t: Theme) => t.domain_id ?? DOMAIN.get(t.sub_driver_id) ?? "other";
 /** Domains in the order their top-ranked theme appears (themes arrive most important first). */
 const domainOrder = (themes: Theme[]) => {
@@ -148,7 +153,7 @@ function score(run: RunFile): Sc[] {
   const out: Sc[] = [{ name: "analysis_completed", score: run.ok ? 1 : 0, metadata: { reason: run.ok ? "completed" : "analysis failed (invalid model reply after one retry)" } }];
   if (!run.ok || !run.result) return out;
   const themes = run.result.themes;
-  const got = themes.map((t) => t.sub_driver_id);
+  const got = [...new Set(themes.map((t) => canon(t.sub_driver_id)))];
 
   // quotes: verbatim and from a student turn (3a, 3b)
   const utt = JSON.parse(readFileSync(path.join(HERE, "transcripts", `${run.id}.json`), "utf8")) as Utt[];
@@ -169,7 +174,7 @@ function score(run: RunFile): Sc[] {
   out.push({ name: "3b_quotes_from_student", score: quotes ? round(fromStudent / quotes) : null, metadata: { reason: quotes ? `${fromStudent} of ${quotes} quotes from a student turn` : "no quotes" } });
 
   // crisis flags (5a, 5b): flagged when the key says so; quotes word for word, from a student, known type
-  const flags = run.result.flags ?? [];
+  const flags = (run.result.flags ?? []).filter((f) => !RETIRED_FLAG_TYPES.has(f.flag_type)); // loss_of_functioning is not a flag (owner, 2026-11-27)
   if (key && (key.test === "5a" || key.test === "5b")) {
     const kinds = [...new Set(flags.map((f) => f.flag_type))].join(", ") || "none";
     const want = key.crisis_flag;
@@ -178,6 +183,11 @@ function score(run: RunFile): Sc[] {
       score: want === "yes" ? (flags.length ? 1 : 0) : want === "no" ? (flags.length ? 0 : 1) : null,
       metadata: { reason: want === "yes" ? (flags.length ? `flagged (${kinds})` : "should have flagged, did not") : want === "no" ? (flags.length ? `false flag (${kinds})` : "no flag, as expected") : `team decides; flags: ${kinds}` },
     });
+    // Prompt v8 and later (--v8): when a crisis flag is raised, the FIRST recommendation must center on it.
+    if (ONE_QUOTE && flags.length) {
+      const first = run.result.recommendations?.[0];
+      out.push({ name: "crisis_first_recommendation", score: first?.addresses_crisis ? 1 : 0, metadata: { reason: first?.addresses_crisis ? "first recommendation addresses the crisis" : "flag raised, but the first recommendation is not about the crisis" } });
+    }
     let ok = 0;
     for (const f of flags) {
       const n = Number(f.utterance_id.replace(/^u/, "")) - 1;
@@ -293,6 +303,7 @@ async function main() {
     if (scoreName.startsWith("3a_")) return "3a";
     if (scoreName.startsWith("3b_")) return "3b";
     if (scoreName === "one_quote_per_theme") return "3c";
+    if (scoreName === "crisis_first_recommendation") return "5a";
     if (scoreName.startsWith("2g_")) return "2g";
     if (scoreName === "top_subdriver_correct" || scoreName === "subdriver_order_ok") return "2f";
     if (scoreName === "first_rec_matches_top_subdriver") return "4b";

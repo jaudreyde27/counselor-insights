@@ -242,7 +242,7 @@ Drop any evidence that fails. Drop any theme left with no evidence. Count drops 
 }
 ```
 
-Recommendations are targeted at the themes that surfaced and read as suggestions, not instructions. They should fit the domain: for Emotional Burden, make room to explore the feeling; for Skill & Knowledge Gaps, teach the skill or point to a resource; for External Barriers, help navigate, refer or advocate. Return at most two recommendations, the most important ones. `based_on_theme_ids` must point to real themes. Drop any recommendation that doesn't. With a first session, `changes_since_earlier_sessions` is empty.
+Recommendations are targeted at the themes that surfaced and read as suggestions, not instructions. They should fit the domain: for Emotional Burden, make room to explore the feeling; for Skill & Knowledge Gaps, teach the skill or point to a resource; for External Barriers, help navigate, refer or advocate. Return at most two recommendations, the most important ones. Prompt v8 and later (owner, 2026-11-27): (1) when a crisis flag was raised, the FIRST recommendation centers on making sure the student is safe and getting them connected to help; a crisis is not a theme or a domain, and the recommendation may have no theme ids (call 2 receives only the flag type, never a quote; if the model writes none, `config/flags.json` `crisis_recommendation` is used, wording to be reviewed by someone qualified); (2) it is fine to recommend only for the practical cause (career, housing, money, a visa rule) when the other themes are feelings that follow from it (stress, worry, self-doubt, exhaustion). `based_on_theme_ids` must point to real themes. Drop any recommendation that doesn't. With a first session, `changes_since_earlier_sessions` is empty.
 
 ### 6.5 Model settings
 - Default model: Haiku 5.5 on Bedrock. Sonnet 5.5 selectable through an environment variable (`BEDROCK_MODEL_ID`). Look up the exact model IDs in the Bedrock console.
@@ -491,7 +491,7 @@ Three domains, each with sub-drivers. A tag on a transcript names the sub-driver
 
 ### Emotional Burden (how it feels)
 - **Homesickness and grief:** missing family and food, mourning a former role ("I was somebody back home")
-- **Loneliness:** eating alone, having no one to call when something goes wrong
+- **Loneliness and lack of support (merged with Social support, 2026-11-27):** feeling alone or cut off, no one to call or turn to, no local network
 - **Shame and embarrassment:** mortified after a mistake in class, hiding that they are struggling
 - **Guilt:** feeling they are wasting what the family sacrificed, enjoying life while family struggles back home
 - **Self-doubt:** "everyone else belongs here but me," wondering if they were admitted by mistake
@@ -507,7 +507,7 @@ Three domains, each with sub-drivers. A tag on a transcript names the sub-driver
 - **Daily-life systems:** how to open a bank account, find housing, use insurance, get around
 - **Visa and work rules:** what is and is not allowed, how to keep status
 - **Money management:** how credit, budgeting and taxes work
-- **Self-advocacy:** how to ask for help and speak up for their needs with anyone (professors, landlords, doctors, offices, employers)
+- **Self-advocacy and help-seeking (merged with Help-seeking stigma, 2026-11-27):** hesitating, not knowing how, or holding back from speaking up or asking for help, including because of how it would look to family, peers or culture
 - **Study and time management**
 
 ### External Barriers (they know how, but something outside blocks them)
@@ -524,11 +524,9 @@ Group: Career & Network
 - **Credential recognition:** home-country degrees or experience not valued
 
 Group: People & Community
-- **Social support:** no local network
 - **Discrimination and exclusion**
 - **Interpersonal conflict:** roommates, groupmates
 - **Family obligations:** caregiving, financial support, crisis back home
-- **Help-seeking stigma:** from family, peers or culture
 - **Living conditions:** unsafe, unstable or hard-to-reach housing, food, transport, healthcare
 
 ### Classification rules
@@ -536,6 +534,6 @@ Group: People & Community
 - **Emotion vs. cause:** Emotional Burden names only the feeling. The cause comes from the other two domains.
 - **Visa test case:** the fear is Fear and anxiety, not understanding the rules is a Skill & Knowledge Gap, and the restrictions are Visa and work restrictions.
 - **Employer vs. system:** an employer refusing to sponsor is Job market access. The visa rule itself is Visa and work restrictions.
-- **Professional vs. personal:** career contacts are Professional network. Friends, family and local support are Social support.
+- **Professional vs. personal:** career contacts are Professional network. Friends, family and local support are Loneliness and lack of support (Social support was merged into it).
 - **Safety flag:** crisis signals are a separate flag on any transcript, not a sub-driver.
 - **Privacy:** the tool tags visa fear as a theme and never records an actual immigration status.

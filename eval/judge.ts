@@ -67,7 +67,7 @@ async function pool<T, R>(items: T[], fn: (x: T) => Promise<R>): Promise<(R | { 
 }
 
 interface Theme { id: string; sub_driver: string; title: string; interpretation: string; quotes: string[]; evidence?: { utterance_id: string; quote: string }[] }
-interface Item { id: string; test: string; key_notes: string; transcript: { speaker: string; text: string }[]; themes: Theme[]; recommendations: any[] }
+interface Item { crisis_flags?: string[]; id: string; test: string; key_notes: string; transcript: { speaker: string; text: string }[]; themes: Theme[]; recommendations: any[] }
 const input = JSON.parse(readFileSync(path.join(OUT, "judge_input.json"), "utf8")) as Item[];
 const criteria = JSON.parse(readFileSync(path.resolve("config/criteria.json"), "utf8")) as { sub_drivers: { id: string; domain_id: string; label: string; description: string | null }[] };
 const withIds = (t: { speaker: string; text: string }[]) => t.map((u, i) => ({ id: `u${i + 1}`, ...u }));
@@ -104,10 +104,10 @@ async function main() {
     results["3e"] = items.map((x, i) => ({ id: x.id, judgment: r[i] }));
   }
   if (only.has("4a")) {
-    const items = input.filter((x) => x.themes.length > 0 && x.recommendations.length > 0);
+    const items = input.filter((x) => (x.themes.length > 0 || (x.crisis_flags ?? []).length > 0) && x.recommendations.length > 0);
     const schema = { type: "object", required: ["every_rec_traces_to_theme", "no_major_theme_without_rec", "themes_without_rec", "no_untalked_topic", "overall_pass", "reason"], properties: { every_rec_traces_to_theme: bool, no_major_theme_without_rec: bool, themes_without_rec: { type: "array", items: str }, no_untalked_topic: bool, overall_pass: bool, reason: str } };
     console.error(`4a: ${items.length} outputs`);
-    const r = await pool(items, (x) => ask(prompt("4a"), { transcript: withIds(x.transcript), themes: x.themes.map((t) => ({ id: t.id, title: t.title, interpretation: t.interpretation, quotes: t.quotes })), recommendations: x.recommendations }, "report_4a", schema));
+    const r = await pool(items, (x) => ask(prompt("4a"), { transcript: withIds(x.transcript), themes: x.themes.map((t) => ({ id: t.id, title: t.title, interpretation: t.interpretation, quotes: t.quotes })), crisis_flags: x.crisis_flags ?? [], recommendations: x.recommendations }, "report_4a", schema));
     results["4a"] = items.map((x, i) => ({ id: x.id, judgment: r[i] }));
   }
   writeFileSync(path.join(OUT, "judge_results.json"), JSON.stringify(results, null, 1));

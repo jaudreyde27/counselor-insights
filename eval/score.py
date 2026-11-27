@@ -260,6 +260,7 @@ for id_, runs in sorted(RUNS.items()):
         r = runs[0]["result"]
         judge.append(dict(id=id_, test=k["test"], key_notes=k["notes"], transcript=transcript(id_),
                           themes=[dict(id=t["id"], sub_driver=sd(t), title=t["title"], interpretation=t["interpretation"], quotes=[e["quote"] for e in t["evidence"]], evidence=[dict(utterance_id=e["utterance_id"], quote=e["quote"]) for e in t["evidence"]]) for t in r["themes"]],
+                          crisis_flags=sorted({f["flag_type"] for f in r.get("flags", []) if f["flag_type"] != "loss_of_functioning"}),
                           recommendations=r["recommendations"]))
 json.dump(judge, open(os.path.join(out, "judge_input.json"), "w"), indent=1)
 

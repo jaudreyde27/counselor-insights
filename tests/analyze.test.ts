@@ -62,7 +62,7 @@ describe("fixtures through the mock pipeline", () => {
       new Set(["emotional_burden", "skill_knowledge_gaps", "external_barriers"]),
     );
     const subs = r.themes.map((t) => t.sub_driver_id);
-    expect(subs).toEqual(expect.arrayContaining(["fear_anxiety", "visa_work_rules", "visa_work_restrictions"]));
+    expect(subs).toEqual(expect.arrayContaining(["fear_anxiety", "visa_work_rules", "job_market_access"]));
 
     const domainsPerUtterance = new Map<string, Set<string>>();
     for (const t of r.themes) {

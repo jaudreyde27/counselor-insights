@@ -215,7 +215,7 @@ function score(run: RunFile): Sc[] {
     const rec = run.result.recommendations?.[0];
     if (rec && themes.length) {
       const byId = new Map(themes.map((t) => [t.id, t]));
-      const recSubs = new Set(rec.based_on_theme_ids.map((i) => byId.get(i)).filter((t): t is Theme => !!t).map((t) => t.sub_driver_id));
+      const recSubs = new Set(rec.based_on_theme_ids.map((i) => byId.get(i)).filter((t): t is Theme => !!t).map((t) => canon(t.sub_driver_id)));
       out.push({ name: "first_rec_matches_top_subdriver", score: [...tops].some((d) => recSubs.has(d)) ? 1 : 0, metadata: { reason: `first recommendation covers ${[...recSubs].join(", ") || "none"}; expected top ${[...tops].join(" or ")}` } });
     }
   }

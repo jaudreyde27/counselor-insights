@@ -5,7 +5,7 @@ const seeded = loadCriteria();
 
 describe("criteria loader: seeded config/criteria.json", () => {
   it("has the version and the three domains from Appendix A", () => {
-    expect(seeded.version).toBe("1.3");
+    expect(seeded.version).toBe("1.4");
     expect(seeded.domains.map((d) => d.id)).toEqual([
       "emotional_burden",
       "skill_knowledge_gaps",
@@ -17,7 +17,7 @@ describe("criteria loader: seeded config/criteria.json", () => {
     const count = (d: string) => seeded.sub_drivers.filter((s) => s.domain_id === d).length;
     expect(count("emotional_burden")).toBe(8);
     expect(count("skill_knowledge_gaps")).toBe(9);
-    expect(count("external_barriers")).toBe(11);
+    expect(count("external_barriers")).toBe(10);
     for (const s of seeded.sub_drivers) expect(seeded.domain(s.domain_id)).toBeDefined();
   });
 
@@ -42,6 +42,7 @@ describe("criteria loader: seeded config/criteria.json", () => {
 
   it("looks up sub-drivers and domains by id", () => {
     expect(seeded.subDriver("homesickness_grief")?.label).toBe("Homesickness and grief");
+    expect(seeded.subDriver("visa_work_restrictions")?.id).toBe("job_market_access");
     expect(seeded.subDriver("visa_work_restrictions")?.domain_id).toBe("external_barriers");
     expect(seeded.subDriver("nope")).toBeUndefined();
   });

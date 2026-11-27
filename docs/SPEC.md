@@ -513,13 +513,12 @@ Three domains, each with sub-drivers. A tag on a transcript names the sub-driver
 ### External Barriers (they know how, but something outside blocks them)
 
 Group: Rules & Institutions
-- **Visa and work restrictions:** limits on working, earning or traveling
 - **Institutional bureaucracy:** slow or conflicting answers from offices and advisors
 - **Program and funding requirements:** GPA or enrollment minimums
 - **Financial strain:** tuition, living costs, unexpected expenses
 
 Group: Career & Network
-- **Job market access:** few roles open to international students, employers unwilling to sponsor
+- **Job market and work restrictions (merged with Visa and work restrictions, 2026-11-27):** few roles open to international students, employers unwilling to sponsor, or a work or visa rule the student understands that limits working, earning or traveling
 - **Professional network:** no contacts, mentors or alumni access
 - **Credential recognition:** home-country degrees or experience not valued
 
@@ -532,8 +531,8 @@ Group: People & Community
 ### Classification rules
 - **Which domain:** a feeling goes in Emotional Burden. "I don't know how" goes in Skill & Knowledge Gaps. "I know how, but I can't, or it isn't there" goes in External Barriers.
 - **Emotion vs. cause:** Emotional Burden names only the feeling. The cause comes from the other two domains.
-- **Visa test case:** the fear is Fear and anxiety, not understanding the rules is a Skill & Knowledge Gap, and the restrictions are Visa and work restrictions.
-- **Employer vs. system:** an employer refusing to sponsor is Job market access. The visa rule itself is Visa and work restrictions.
+- **Visa test case:** the fear is Fear and anxiety, not understanding the rules is a Skill & Knowledge Gap, and the restrictions are Job market and work restrictions.
+- **Employer vs. system:** an employer refusing to sponsor and a visa or work-hour rule the student understands are both Job market and work restrictions (one sub-driver).
 - **Professional vs. personal:** career contacts are Professional network. Friends, family and local support are Loneliness and lack of support (Social support was merged into it).
 - **Safety flag:** crisis signals are a separate flag on any transcript, not a sub-driver.
 - **Privacy:** the tool tags visa fear as a theme and never records an actual immigration status.

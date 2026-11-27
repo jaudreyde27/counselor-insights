@@ -186,6 +186,6 @@ describe("flag config: related themes", () => {
   it("housing insecurity covers unstable homes and ranks living_conditions first", () => {
     const c = getFlagConfig();
     expect(c.type("housing_insecurity")?.related_sub_drivers).toContain("living_conditions");
-    expect(c.type("housing_insecurity")?.description).toMatch(/no heat in winter/);
+    expect(c.type("housing_insecurity")?.description).toMatch(/no heat in winter for weeks/);
   });
 });

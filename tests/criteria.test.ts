@@ -5,7 +5,7 @@ const seeded = loadCriteria();
 
 describe("criteria loader: seeded config/criteria.json", () => {
   it("has the version and the three domains from Appendix A", () => {
-    expect(seeded.version).toBe("1.1");
+    expect(seeded.version).toBe("1.2");
     expect(seeded.domains.map((d) => d.id)).toEqual([
       "emotional_burden",
       "skill_knowledge_gaps",

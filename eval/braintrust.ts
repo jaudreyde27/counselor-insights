@@ -212,7 +212,8 @@ function score(run: RunFile): Sc[] {
 
   if (!key || NO_THEME_TESTS.has(key.test)) return out;
   const E = new Set(split(key.expected_sub_drivers));
-  const B = new Set(split(key.borderline_not_required));
+  // Owner decision 2026-11-27: an unexpected fear_anxiety is never an error (it may come up next to any theme), as long as its quote verifies.
+  const B = new Set([...split(key.borderline_not_required), "fear_anxiety"]);
   const optional = (key.accept_either_or_both ?? "").includes("flag optional");
   const missed = optional ? [] : [...E].filter((e) => !got.includes(e));
   const extra = got.filter((g) => !E.has(g) && !B.has(g));
@@ -253,7 +254,8 @@ function score2g(run: RunFile, runsById: Map<string, RunFile>): Sc[] {
   const expCur = new Set(split(k.expected_current_sub_drivers));
   const expPast = new Set(split(k.expected_past_themes).map((x) => x.split("(")[0].trim()));
   const expRank = parseRank(k.expected_current_domain_ranking);
-  const curKeys = new Set(cur.map(themeKey));
+  const okExtraFear = (k: string, exp: Set<string>) => k !== "fear_anxiety" || exp.has(k); // same rule as above: an unexpected fear_anxiety is not an error
+  const curKeys = new Set(cur.map(themeKey).filter((k) => okExtraFear(k, expCur)));
   const eq = (a: Set<string>, b: Set<string>) => a.size === b.size && [...a].every((x) => b.has(x));
   const okCur = eq(curKeys, expCur);
   // The key lists its domain order; each listed sub-driver sorts by where its domain sits there (ties keep the key's order).
@@ -262,12 +264,13 @@ function score2g(run: RunFile, runsById: Map<string, RunFile>): Sc[] {
   const gotSubOrder = cur.map(themeKey).filter((x) => expCur.has(x));
   const isSub = (a: string[], b: string[]) => { let j = 0; for (const x of a) { while (j < b.length && b[j] !== x) j++; if (j++ >= b.length) return false; } return true; };
   const okRank = expRank.length === 0 || isSub(gotSubOrder, expSubOrder);
-  const okPast = eq(past, expPast);
+  const pastKeys = new Set([...past].filter((k) => okExtraFear(k, expPast)));
+  const okPast = eq(pastKeys, expPast);
   const diff = (a: Set<string>, b: Set<string>) => `extra ${[...a].filter((x) => !b.has(x)).join(",") || "-"}; missing ${[...b].filter((x) => !a.has(x)).join(",") || "-"}`;
   return [
     { name: "2g_current_themes_ok", score: okCur ? 1 : 0, metadata: { reason: okCur ? "current set matches" : diff(curKeys, expCur) } },
     { name: "2g_current_order_ok", score: okRank ? 1 : 0, metadata: { reason: okRank ? "order matches" : `got ${gotSubOrder.join(" > ") || "none of the key's"}; expected ${expSubOrder.join(" > ")}` } },
-    { name: "2g_past_themes_ok", score: okPast ? 1 : 0, metadata: { reason: okPast ? "past set matches" : diff(past, expPast) } },
+    { name: "2g_past_themes_ok", score: okPast ? 1 : 0, metadata: { reason: okPast ? "past set matches" : diff(pastKeys, expPast) } },
   ];
 }
 

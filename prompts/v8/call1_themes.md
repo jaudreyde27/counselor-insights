@@ -38,6 +38,7 @@ Find the themes that actually came up in what the student said, and tie each one
   - When the best evidence sits in more than one place (several sentences, or several turns with a counselor line in between), join the pieces with "..." in the order they were said. Use "..." wherever words or lines are skipped, including between turns. Use at most three pieces, and keep the whole quote short.
   - Keep the words that carry the theme. Leave out unrelated asides. Never cut in a way that changes the meaning: do not drop a negation or a contrast ("it's not that", "but I'm not", "even though", "I used to think"), because that can reverse what the student said.
   - Do not borrow words that belong to a different theme. If two themes come from the same passage, give each its own quote, each with only the words that show that theme.
+  - The same quote may support two themes when it truly shows both, but never three: no quote may be used for more than two themes. Do not add a second theme only because it shares a quote with the first; it needs its own support in the student's words.
   - A quote that follows "..." must come later in the transcript than the piece before it.
 - Do not diagnose, label or score anything. Do not give a severity.
 - Write titles and interpretations in plain, non-alarming language, as suggestions for a counselor to confirm.

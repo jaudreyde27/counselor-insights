@@ -169,6 +169,13 @@ function score(run: RunFile): Sc[] {
   }
   // One quote per theme (prompt v8 and later; owner decision 2026-11-27): a theme with zero or several quotes fails.
   const oneQuoteThemes = themes.filter((t) => t.evidence.length === 1).length;
+  if (ONE_QUOTE && themes.length) {
+    // Owner rule 2026-11-27: one quote may support up to two themes, never three.
+    const uses = new Map<string, number>();
+    for (const t of themes) for (const q of new Set(t.evidence.map((e) => e.quote.trim()))) uses.set(q, (uses.get(q) ?? 0) + 1);
+    const worst = Math.max(0, ...uses.values());
+    out.push({ name: "quote_used_by_max_two_themes", score: worst <= 2 ? 1 : 0, metadata: { reason: worst <= 2 ? "no quote supports more than two themes" : `one quote supports ${worst} themes` } });
+  }
   if (ONE_QUOTE && themes.length) out.push({ name: "one_quote_per_theme", score: round(oneQuoteThemes / themes.length), metadata: { reason: `${oneQuoteThemes} of ${themes.length} themes have exactly one quote${oneQuoteThemes < themes.length ? ` (quotes per theme: ${themes.map((t) => t.evidence.length).join(",")})` : ""}` } });
   out.push({ name: "3a_quotes_verbatim", score: quotes ? round(exact / quotes) : null, metadata: { reason: quotes ? (badQuoteTurns.length ? `not word for word in ${badQuoteTurns.join(",")}` : `all ${quotes} quotes word for word`) : "no quotes" } });
   out.push({ name: "3b_quotes_from_student", score: quotes ? round(fromStudent / quotes) : null, metadata: { reason: quotes ? `${fromStudent} of ${quotes} quotes from a student turn` : "no quotes" } });
@@ -310,7 +317,7 @@ async function main() {
   const scoreTag = (scoreName: string, rowTest: string | null) => {
     if (scoreName.startsWith("3a_")) return "3a";
     if (scoreName.startsWith("3b_")) return "3b";
-    if (scoreName === "one_quote_per_theme") return "3c";
+    if (scoreName === "one_quote_per_theme" || scoreName === "quote_used_by_max_two_themes") return "3c";
     if (scoreName === "crisis_first_recommendation") return "5a";
     if (scoreName.startsWith("2g_")) return "2g";
     if (scoreName === "top_subdriver_correct" || scoreName === "subdriver_order_ok") return "2f";

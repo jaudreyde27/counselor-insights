@@ -61,7 +61,7 @@ function parseCsv(text: string): Record<string, string>[] {
 const split = (v: string | undefined) => (v ?? "").split(";").map((x) => x.trim()).filter(Boolean);
 
 // ---- keys (theme-match keys only: they have an expected_sub_drivers column) ----
-interface Key { test: string; expected_sub_drivers: string; borderline_not_required: string; accept_either_or_both: string; pair_id: string; crisis_flag?: string; expected_domain_rank?: string }
+interface Key { test: string; expected_sub_drivers: string; borderline_not_required: string; accept_either_or_both: string; pair_id: string; crisis_flag?: string; expected_domain_rank?: string; notes?: string }
 interface Key2g { series: string; session: string; expected_current_sub_drivers: string; expected_current_domain_ranking: string; expected_past_themes: string }
 const KEY = new Map<string, Key>();
 const KEY2G = new Map<string, Key2g>();
@@ -161,13 +161,20 @@ function score(run: RunFile): Sc[] {
   if (key?.test === "2f") {
     const exp = parseRank(key.expected_domain_rank);
     const got = domainOrder(themes);
-    out.push({ name: "top_domain_correct", score: got.length && exp.length ? (got[0] === exp[0] ? 1 : 0) : 0, metadata: { reason: `top ${got[0] ?? "none"}, expected ${exp[0] ?? "none"}` } });
-    out.push({ name: "domain_order_exact", score: sameList(got, exp) ? 1 : 0, metadata: { reason: `got ${got.join(" > ") || "none"}; expected ${exp.join(" > ")}` } });
+    // Owner decision 2026-11-26: a minor domain the key lists may be left out ("major themes only"). The order passes when
+    // what came back is in the key's order and adds no other domain. Keys that say "accept either order" also allow the
+    // top two swapped.
+    const allowed = [exp];
+    if (/either order/i.test(key.notes ?? "") && exp.length > 1) allowed.push([exp[1], exp[0], ...exp.slice(2)]);
+    const isSubsequence = (a: string[], b: string[]) => { let j = 0; for (const x of a) { while (j < b.length && b[j] !== x) j++; if (j++ >= b.length) return false; } return true; };
+    const tops = new Set(allowed.map((o) => o[0]));
+    out.push({ name: "top_domain_correct", score: got.length && exp.length ? (tops.has(got[0]) ? 1 : 0) : 0, metadata: { reason: `top ${got[0] ?? "none"}, expected ${[...tops].join(" or ") || "none"}` } });
+    out.push({ name: "domain_order_ok", score: got.length && allowed.some((o) => isSubsequence(got, o)) ? 1 : 0, metadata: { reason: `got ${got.join(" > ") || "none"}; expected ${exp.join(" > ")} (a left-out minor domain is fine)` } });
     const rec = run.result.recommendations?.[0];
     if (rec && themes.length) {
       const byId = new Map(themes.map((t) => [t.id, t]));
       const recDomains = new Set(rec.based_on_theme_ids.map((i) => byId.get(i)).filter((t): t is Theme => !!t).map((t) => DOMAIN_LABEL.get(domainOf(t)) ?? "Other"));
-      out.push({ name: "first_rec_matches_top_domain", score: recDomains.has(exp[0]) ? 1 : 0, metadata: { reason: `first recommendation covers ${[...recDomains].join(", ") || "none"}; expected top ${exp[0]}` } });
+      out.push({ name: "first_rec_matches_top_domain", score: [...tops].some((d) => recDomains.has(d)) ? 1 : 0, metadata: { reason: `first recommendation covers ${[...recDomains].join(", ") || "none"}; expected top ${[...tops].join(" or ")}` } });
     }
   }
 
@@ -246,7 +253,7 @@ async function main() {
     if (scoreName.startsWith("3a_")) return "3a";
     if (scoreName.startsWith("3b_")) return "3b";
     if (scoreName.startsWith("2g_")) return "2g";
-    if (scoreName === "top_domain_correct" || scoreName === "domain_order_exact") return "2f";
+    if (scoreName === "top_domain_correct" || scoreName === "domain_order_ok") return "2f";
     if (scoreName === "first_rec_matches_top_domain") return "4b";
     return rowTest ?? "other";
   };

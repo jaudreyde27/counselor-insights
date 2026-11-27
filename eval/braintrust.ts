@@ -209,7 +209,7 @@ function score(run: RunFile): Sc[] {
   return out;
 }
 
-/** 2g: after each session, current themes (raised in either of the last two sessions), their domain order, and past themes. */
+/** 2g: after each session, current themes (raised in either of the last two sessions), their order by SUB-DRIVER (owner decision 2026-11-27: ranking is by sub-driver, never by domain), and past themes. */
 function score2g(run: RunFile, runsById: Map<string, RunFile>): Sc[] {
   const k = KEY2G.get(run.id);
   if (!k || !run.ok) return [];
@@ -230,12 +230,17 @@ function score2g(run: RunFile, runsById: Map<string, RunFile>): Sc[] {
   const curKeys = new Set(cur.map(themeKey));
   const eq = (a: Set<string>, b: Set<string>) => a.size === b.size && [...a].every((x) => b.has(x));
   const okCur = eq(curKeys, expCur);
-  const okRank = expRank.length === 0 || sameList(domainOrder(cur), expRank);
+  // The key lists its domain order; each listed sub-driver sorts by where its domain sits there (ties keep the key's order).
+  const dIdx = (sd: string) => { const i = expRank.indexOf(DOMAIN_LABEL.get(DOMAIN.get(sd) ?? "") ?? ""); return i < 0 ? 99 : i; };
+  const expSubOrder = [...expCur].map((sd, i) => ({ sd, i })).sort((a, b) => dIdx(a.sd) - dIdx(b.sd) || a.i - b.i).map((x) => x.sd);
+  const gotSubOrder = cur.map(themeKey).filter((x) => expCur.has(x));
+  const isSub = (a: string[], b: string[]) => { let j = 0; for (const x of a) { while (j < b.length && b[j] !== x) j++; if (j++ >= b.length) return false; } return true; };
+  const okRank = expRank.length === 0 || isSub(gotSubOrder, expSubOrder);
   const okPast = eq(past, expPast);
   const diff = (a: Set<string>, b: Set<string>) => `extra ${[...a].filter((x) => !b.has(x)).join(",") || "-"}; missing ${[...b].filter((x) => !a.has(x)).join(",") || "-"}`;
   return [
     { name: "2g_current_themes_ok", score: okCur ? 1 : 0, metadata: { reason: okCur ? "current set matches" : diff(curKeys, expCur) } },
-    { name: "2g_current_order_ok", score: okRank ? 1 : 0, metadata: { reason: okRank ? "order matches" : `got ${domainOrder(cur).join(" > ")}; expected ${expRank.join(" > ")}` } },
+    { name: "2g_current_order_ok", score: okRank ? 1 : 0, metadata: { reason: okRank ? "order matches" : `got ${gotSubOrder.join(" > ") || "none of the key's"}; expected ${expSubOrder.join(" > ")}` } },
     { name: "2g_past_themes_ok", score: okPast ? 1 : 0, metadata: { reason: okPast ? "past set matches" : diff(past, expPast) } },
   ];
 }

@@ -394,3 +394,7 @@ Entry format: timestamp and time zone, author, summary, affected components, ver
 ## 2026-11-27 — Claude (with project owner) — prompt v8: emotion rule corrected, no invented consequences (no model run)
 - **Emotion rule (owner correction):** strong emotion shown in the session (crying, being overwhelmed) is enough evidence for the theme it is about, even if the student says they are fine now (crying about missing home is homesickness_grief). Replaces the earlier "distress from today or this week" wording, which was my misreading of the P-3e-05-A comment.
 - **Interpretation rule:** only what the student said or clearly showed; no added consequences (targets the 3e overclaims P-3e-03-B, P-3e-07-B). Tests: 308 pass. Not pushed.
+
+## 2026-11-27 — Claude (with project owner) — rulings on the extra-theme rows (no model run)
+- **Definitions (criteria 1.4):** financial_strain needs described suffering from not affording things (delay/process money mentions are institutional_bureaucracy); study_time_management is the student's own difficulty managing time (hours or deadlines mentioned is not enough; not knowing the expected workload is academic_norms). Prompt v8: task/plan rule stated directly.
+- **Keys/scorer:** P-2c-04-B accepts either frustration_resentment or interpersonal_conflict (`either:a|b` in `accept_either_or_both`, read by `eval/braintrust.ts`). Counts R2/R3/R4: 119 / 72 / 59. Tests: 308 pass. Not pushed.

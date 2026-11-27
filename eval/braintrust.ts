@@ -163,7 +163,12 @@ function score(run: RunFile): Sc[] {
   const out: Sc[] = [{ name: "analysis_completed", score: run.ok ? 1 : 0, metadata: { reason: run.ok ? "completed" : "analysis failed (invalid model reply after one retry)" } }];
   if (!run.ok || !run.result) return out;
   const themes = run.result.themes;
-  const got = [...new Set(themes.map((t) => canon(t.sub_driver_id)))];
+  let got = [...new Set(themes.map((t) => canon(t.sub_driver_id)))];
+  // Key cell "either:a|b": the owner accepts either theme; any member found counts as the first one.
+  for (const m of (key?.accept_either_or_both ?? "").matchAll(/either:([a-z_|]+)/g)) {
+    const group = m[1].split("|");
+    if (group.some((g) => got.includes(g))) got = [...new Set(got.map((g) => (group.includes(g) ? group[0] : g)))];
+  }
 
   // quotes: verbatim and from a student turn (3a, 3b)
   const utt = JSON.parse(readFileSync(path.join(HERE, "transcripts", `${run.id}.json`), "utf8")) as Utt[];

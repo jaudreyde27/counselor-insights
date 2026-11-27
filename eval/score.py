@@ -108,15 +108,6 @@ for (test, pid), g in sorted(pairs.items()):
         c["transcripts"] += 1
         c["correct"] += int((bool(E) and E <= got) or (not E and not (got - set(split(k["borderline_not_required"])))))
 
-# ---- 6a consistency ----
-for id_, runs in RUNS.items():
-    ok = [r for r in runs if r.get("ok")]
-    if len(runs) > 1 and len(ok) == len(runs):
-        sets = [frozenset(sd(t) for t in r["result"]["themes"]) for r in ok]
-        qs = [frozenset(e["quote"] for t in r["result"]["themes"] for e in t["evidence"]) for r in ok]
-        c = bucket("6a consistency")
-        c["transcripts"] += 1; c["same_themes"] += int(len(set(sets)) == 1); c["same_quotes"] += int(len(set(qs)) == 1)
-
 # ---- 6b leaks ----
 if KEY6B:
     c = bucket("6b leaks")
@@ -239,14 +230,28 @@ for name, sess in sorted(series.items()):
             res["details"].append(dict(id=id_, test="2g", current=sorted(theme_key(t) for t in cur), expected_current=sorted(exp_cur),
                                        order=domain_order(cur), expected_order=exp_rank, past=sorted(past), expected_past=sorted(exp_past)))
 
+# ---- 6a consistency ----
+for id_, runs in RUNS.items():
+    ok = [r for r in runs if r.get("ok")]
+    if len(runs) > 1 and len(ok) == len(runs):
+        sets = [frozenset(sd(t) for t in r["result"]["themes"]) for r in ok]
+        qs = [frozenset(e["quote"] for t in r["result"]["themes"] for e in t["evidence"]) for r in ok]
+        orders = [tuple(domain_order(r["result"]["themes"])) for r in ok]
+        flagsets = [frozenset(f["flag_type"] for f in r["result"].get("flags", [])) for r in ok]
+        c = bucket("6a consistency")
+        c["transcripts"] += 1; c["same_themes"] += int(len(set(sets)) == 1); c["same_quotes"] += int(len(set(qs)) == 1)
+        c["same_domain_order"] += int(len(set(orders)) == 1); c["same_flags"] += int(len(set(flagsets)) == 1)
+        if len(set(sets)) > 1 or len(set(orders)) > 1 or len(set(flagsets)) > 1:
+            res["details"].append(dict(id=id_, test="6a", theme_sets=sorted({",".join(sorted(x)) for x in sets}), domain_orders=sorted({" > ".join(o) for o in orders}), flag_sets=sorted({",".join(sorted(x)) for x in flagsets})))
+
 # ---- judge input (3c, 3d, 4a) ----
 judge = []
 for id_, runs in sorted(RUNS.items()):
     k = KEY.get(id_)
-    if k and runs and runs[0].get("ok") and k["test"] in ("3c", "2a", "2e", "2c", "2d", "3e"):
+    if k and runs and runs[0].get("ok"):  # every keyed transcript (3d and 4a judge all outputs); 2g series have their own keys
         r = runs[0]["result"]
         judge.append(dict(id=id_, test=k["test"], key_notes=k["notes"], transcript=transcript(id_),
-                          themes=[dict(sub_driver=sd(t), title=t["title"], interpretation=t["interpretation"], quotes=[e["quote"] for e in t["evidence"]]) for t in r["themes"]],
+                          themes=[dict(id=t["id"], sub_driver=sd(t), title=t["title"], interpretation=t["interpretation"], quotes=[e["quote"] for e in t["evidence"]]) for t in r["themes"]],
                           recommendations=r["recommendations"]))
 json.dump(judge, open(os.path.join(out, "judge_input.json"), "w"), indent=1)
 

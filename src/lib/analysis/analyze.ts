@@ -4,7 +4,7 @@ import type { Criteria } from "../criteria";
 import { OTHER_SUB_DRIVER_ID } from "../criteria";
 import { llmTemperature, type LlmClient, type LlmRequest } from "../llm";
 import { logEvent } from "../log";
-import { call1SystemPrompt, call2SystemPrompt, promptVersion } from "./prompts";
+import { call1SystemPrompt, call2SystemPrompt, oneQuotePerTheme, promptVersion } from "./prompts";
 import { getFlagConfig, type FlagConfig } from "../flags";
 import { mentionsImmigrationStatus } from "./status-guard";
 import {
@@ -49,6 +49,16 @@ export class AnalysisError extends Error {
 function jsonSchemaFor(schema: z.ZodType): Record<string, unknown> {
   const json = z.toJSONSchema(schema) as Record<string, unknown>;
   delete json.$schema; // tool input schemas don't take the draft marker
+  return json;
+}
+
+/** The call 1 tool schema. For prompt v8 and later it also tells the model to send one evidence item per theme. */
+function call1JsonSchema(oneQuote: boolean): Record<string, unknown> {
+  const json = jsonSchemaFor(call1Schema);
+  if (oneQuote) {
+    const evidence = (json as any)?.properties?.themes?.items?.properties?.evidence;
+    if (evidence) evidence.maxItems = 1;
+  }
   return json;
 }
 
@@ -100,6 +110,7 @@ export async function analyzeTranscript(input: AnalyzeInput, deps: AnalyzeDeps):
   const temperature = deps.temperature ?? llmTemperature();
   const earlier = input.earlierThemes ?? [];
   const flagConfig = deps.flagConfig ?? getFlagConfig();
+  const oneQuote = oneQuotePerTheme(version);
 
   // ---- Call 1: themes. Input: utterances only. ----
   const call1 = await callValidated(
@@ -110,7 +121,7 @@ export async function analyzeTranscript(input: AnalyzeInput, deps: AnalyzeDeps):
       user: JSON.stringify({
         utterances: input.utterances.map((u) => ({ id: u.id, speaker: u.speaker, text: u.text })),
       }),
-      jsonSchema: jsonSchemaFor(call1Schema),
+      jsonSchema: call1JsonSchema(oneQuote),
       temperature,
     },
     call1Schema,
@@ -119,12 +130,18 @@ export async function analyzeTranscript(input: AnalyzeInput, deps: AnalyzeDeps):
 
   // ---- Verification, in code (SPEC.md 6.3) ----
   let droppedQuotes = 0;
+  let extraQuotes = 0;
   let droppedThemes = 0;
   const themes: VerifiedTheme[] = [];
 
   for (const t of call1.themes) {
     const check = verifyEvidence(t.evidence, input.utterances);
     droppedQuotes += check.dropped.length;
+    if (oneQuote && check.kept.length > 1) {
+      // One quote per theme: keep the first verified one. The extras are counted, never stored.
+      extraQuotes += check.kept.length - 1;
+      check.kept = check.kept.slice(0, 1);
+    }
 
     const sub = criteria.subDriver(t.sub_driver_id);
     const isOther = t.sub_driver_id === OTHER_SUB_DRIVER_ID;
@@ -166,6 +183,7 @@ export async function analyzeTranscript(input: AnalyzeInput, deps: AnalyzeDeps):
   logEvent("analysis_call1_done", {
     themes: themes.length,
     dropped_quotes: droppedQuotes,
+    extra_quotes: extraQuotes,
     dropped_themes: droppedThemes,
     flags: flags.length,
     dropped_flags: droppedFlags,

@@ -381,4 +381,52 @@ describe("analysis instructions (prompt v3)", () => {
     expect(v2).toContain("most important sources of distress");
     expect(v2).not.toContain("severity of the student's own language");
   });
+
+describe("prompt v8: one quote per theme", () => {
+  const talk: Utterance[] = [
+    { id: "c1", speaker: "counselor", text: "What's been on your mind?" },
+    { id: "s1", speaker: "student", text: "I took something from them. They sold the van for my tuition." },
+    { id: "c2", speaker: "counselor", text: "How often?" },
+    { id: "s2", speaker: "student", text: "Most days. I feel bad for even enjoying a coffee." },
+  ];
+  const reply = (evidence: Array<{ utterance_id: string; quote: string }>) => ({
+    report_themes: [
+      { themes: [{ sub_driver_id: "guilt", other_label: null, title: "Guilt", interpretation: "The student may feel guilty.", evidence }] },
+    ],
+    report_recommendations: [{ recommendations: [], changes_since_earlier_sessions: [] }],
+  });
+  const runV8 = (llm: ScriptedLlm) =>
+    analyzeTranscript({ utterances: talk, earlierThemes: [] }, { llm, criteria, promptVersion: "v8", temperature: 0 });
+
+  it("keeps one shortened quote that spans student turns", async () => {
+    const llm = new ScriptedLlm(reply([{ utterance_id: "s1", quote: "I took something from them ... I feel bad for even enjoying a coffee" }]));
+    const r = await runV8(llm);
+    expect(r.themes[0].evidence).toHaveLength(1);
+    expect(r.dropped_quote_count).toBe(0);
+  });
+
+  it("keeps only the first verified quote when the model sends several, and tells the model one item is the limit", async () => {
+    const llm = new ScriptedLlm(
+      reply([
+        { utterance_id: "s1", quote: "I took something from them" },
+        { utterance_id: "s2", quote: "Most days" },
+      ]),
+    );
+    const r = await runV8(llm);
+    expect(r.themes[0].evidence).toEqual([{ utterance_id: "s1", quote: "I took something from them" }]);
+    const schema = JSON.stringify(llm.requests[0].jsonSchema);
+    expect(schema).toContain('"maxItems":1');
+  });
+
+  it("older prompt versions still keep several quotes", async () => {
+    const llm = new ScriptedLlm(
+      reply([
+        { utterance_id: "s1", quote: "I took something from them" },
+        { utterance_id: "s2", quote: "Most days" },
+      ]),
+    );
+    const r = await analyzeTranscript({ utterances: talk, earlierThemes: [] }, { llm, criteria, promptVersion: "v7", temperature: 0 });
+    expect(r.themes[0].evidence).toHaveLength(2);
+  });
+});
 });

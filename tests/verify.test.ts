@@ -119,4 +119,45 @@ describe("immigration status guard", () => {
       expect(mentionsImmigrationStatus(s), s).toBe(false);
     }
   });
+
+  describe("quotes shortened with cut marks (prompt v8: one quote per theme)", () => {
+    const talk: Utterance[] = [
+      { id: "c1", speaker: "counselor", text: "That sounds like a lot to carry. Can you say more?" },
+      { id: "s1", speaker: "student", text: "I feel like I, I took something from them. I'm sitting in a nice library and they're working longer days." },
+      { id: "c2", speaker: "counselor", text: "How often do those thoughts come up?" },
+      { id: "s2", speaker: "student", text: "Most days. I feel bad for even enjoying a coffee, you know." },
+    ];
+
+    it("accepts pieces cut out of one utterance, in order", () => {
+      const r = verifyEvidence([{ utterance_id: "s1", quote: "I took something from them ... they're working longer days" }], talk);
+      expect(r.kept).toHaveLength(1);
+    });
+
+    it("accepts pieces from later student turns, skipping the counselor line in between", () => {
+      const r = verifyEvidence([{ utterance_id: "s1", quote: "I took something from them... I feel bad for even enjoying a coffee" }], talk);
+      expect(r.kept).toHaveLength(1);
+      expect(r.dropped).toHaveLength(0);
+    });
+
+    it("fails when the pieces are out of order", () => {
+      const r = verifyEvidence([{ utterance_id: "s1", quote: "they're working longer days ... I took something from them" }], talk);
+      expect(r.kept).toHaveLength(0);
+      expect(r.dropped[0].reason).toBe("quote_not_found");
+    });
+
+    it("fails when a piece is not in the transcript, or is only in a counselor line", () => {
+      expect(verifyEvidence([{ utterance_id: "s1", quote: "I took something from them ... that sounds like a lot to carry" }], talk).kept).toHaveLength(0);
+      expect(verifyEvidence([{ utterance_id: "s1", quote: "I took something from them ... they gave up everything" }], talk).kept).toHaveLength(0);
+    });
+
+    it("needs the first piece in the utterance the model named", () => {
+      const r = verifyEvidence([{ utterance_id: "s2", quote: "I took something from them ... I feel bad for even enjoying a coffee" }], talk);
+      expect(r.kept).toHaveLength(0);
+    });
+
+    it("accepts the unicode ellipsis and bracketed cut marks", () => {
+      expect(verifyEvidence([{ utterance_id: "s1", quote: "I took something from them … longer days" }], talk).kept).toHaveLength(1);
+      expect(verifyEvidence([{ utterance_id: "s1", quote: "I took something from them [...] longer days" }], talk).kept).toHaveLength(1);
+    });
+  });
 });

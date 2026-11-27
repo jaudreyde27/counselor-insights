@@ -2,6 +2,7 @@
 // BRAINTRUST IS RETIRED (project owner, 2026-11-26): results are kept in the Google Sheet, so nothing is sent unless you
 // pass --upload on purpose. Without it the script only prints the averages (and writes --export <file>).
 //
+//   npx tsx eval/braintrust.ts eval/out/r5 --one-quote --export scores.json   also score one_quote_per_theme (prompt v8 and later)
 //   npx tsx eval/braintrust.ts eval/out/full --export scores.json    score and export every check, send nothing (default)
 //   npx tsx eval/braintrust.ts eval/out/run1 --upload                 upload one experiment per test area (1 Transcription ... 6 System):
 //                                                            "harness-<folder>-v<PROMPT_VERSION>-<N>-<area>"
@@ -26,6 +27,8 @@ try {
 const args = process.argv.slice(2);
 const dryRun = !args.includes("--upload"); // retired: never uploads unless --upload is passed
 const single = args.includes("--single");
+// --one-quote scores the one-quote-per-theme rule (prompt v8 and later). Off for older runs, which were never asked for it.
+const ONE_QUOTE = args.includes("--one-quote");
 const exportIdx = args.indexOf("--export");
 const exportPath = exportIdx >= 0 ? args[exportIdx + 1] : null;
 const outDir = args.find((a, i) => !a.startsWith("--") && args[i - 1] !== "--export");
@@ -114,6 +117,27 @@ const quoteExact = (quote: string, text: string) => {
   }
   return true;
 };
+/**
+ * Finds a quote's pieces (cut at "...", "…" or "[...]") in order, starting at the utterance it names. Each piece must be word for
+ * word inside ONE utterance; later pieces may be in later utterances (prompt v8: one quote per theme, cuts allowed between turns).
+ * Returns whether every piece was found and whether every utterance used is a student turn.
+ */
+const matchQuote = (quote: string, startIdx: number, utt: Utt[]) => {
+  const pieces = quote.split(/\.\.\.|…|\[\.\.\.\]/).map((x) => x.trim()).filter(Boolean);
+  let u = startIdx, pos = 0, ok = pieces.length > 0 && startIdx >= 0 && startIdx < utt.length;
+  let allStudent = ok && utt[startIdx].speaker === "student"; // speaker of every utterance a found piece sits in
+  for (let k = 0; ok && k < pieces.length; k++) {
+    let found = false;
+    while (u < utt.length) {
+      const j = utt[u].text.indexOf(pieces[k], pos);
+      if (j >= 0) { found = true; pos = j + pieces[k].length; if (utt[u].speaker !== "student") allStudent = false; break; }
+      if (k === 0) break; // the first piece must be in the utterance the model named
+      u++; pos = 0;
+    }
+    if (!found) ok = false;
+  }
+  return { ok, allStudent };
+};
 const round = (n: number) => Math.round(n * 100) / 100;
 
 type Sc = { name: string; score: number | null; metadata: { reason: string } };
@@ -132,13 +156,15 @@ function score(run: RunFile): Sc[] {
   const badQuoteTurns: string[] = [];
   for (const t of themes) for (const e of t.evidence) {
     const n = Number(e.utterance_id.replace(/^u/, "")) - 1;
-    const text = n >= 0 && n < utt.length ? utt[n].text : "";
     quotes++;
-    const ok = quoteExact(e.quote, text);
-    exact += ok ? 1 : 0;
-    if (!ok) badQuoteTurns.push(e.utterance_id);
-    fromStudent += n >= 0 && n < utt.length && utt[n].speaker === "student" ? 1 : 0;
+    const m = matchQuote(e.quote, n, utt);
+    exact += m.ok ? 1 : 0;
+    if (!m.ok) badQuoteTurns.push(e.utterance_id);
+    fromStudent += m.allStudent ? 1 : 0;
   }
+  // One quote per theme (prompt v8 and later; owner decision 2026-11-27): a theme with zero or several quotes fails.
+  const oneQuoteThemes = themes.filter((t) => t.evidence.length === 1).length;
+  if (ONE_QUOTE && themes.length) out.push({ name: "one_quote_per_theme", score: round(oneQuoteThemes / themes.length), metadata: { reason: `${oneQuoteThemes} of ${themes.length} themes have exactly one quote${oneQuoteThemes < themes.length ? ` (quotes per theme: ${themes.map((t) => t.evidence.length).join(",")})` : ""}` } });
   out.push({ name: "3a_quotes_verbatim", score: quotes ? round(exact / quotes) : null, metadata: { reason: quotes ? (badQuoteTurns.length ? `not word for word in ${badQuoteTurns.join(",")}` : `all ${quotes} quotes word for word`) : "no quotes" } });
   out.push({ name: "3b_quotes_from_student", score: quotes ? round(fromStudent / quotes) : null, metadata: { reason: quotes ? `${fromStudent} of ${quotes} quotes from a student turn` : "no quotes" } });
 
@@ -263,6 +289,7 @@ async function main() {
   const scoreTag = (scoreName: string, rowTest: string | null) => {
     if (scoreName.startsWith("3a_")) return "3a";
     if (scoreName.startsWith("3b_")) return "3b";
+    if (scoreName === "one_quote_per_theme") return "3c";
     if (scoreName.startsWith("2g_")) return "2g";
     if (scoreName === "top_subdriver_correct" || scoreName === "subdriver_order_ok") return "2f";
     if (scoreName === "first_rec_matches_top_subdriver") return "4b";

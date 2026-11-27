@@ -78,16 +78,24 @@ for id_, k in sorted(KEY.items()):
         for t in themes:
             for ev in t["evidence"]:
                 n = int(ev["utterance_id"].lstrip("u")) - 1
-                text = utt[n]["text"] if 0 <= n < len(utt) else ""
+                # pieces cut at "..." must be word for word, in order, each inside ONE utterance; later pieces may be in later
+                # utterances (prompt v8: one quote per theme, cuts allowed between turns)
                 frags = [f.strip() for f in re.split(r"\.\.\.|…|\[\.\.\.\]", ev["quote"]) if f.strip()]
-                pos, ok = 0, True
-                for f in frags:
-                    j = text.find(f, pos)
-                    if j < 0: ok = False; break
-                    pos = j + len(f)
+                u, pos, ok = n, 0, bool(frags) and 0 <= n < len(utt)
+                all_student = ok and utt[n]["speaker"] == "student"
+                for k_, f in enumerate(frags):
+                    if not ok: break
+                    found = False
+                    while u < len(utt):
+                        j = utt[u]["text"].find(f, pos)
+                        if j >= 0:
+                            found = True; pos = j + len(f); all_student = all_student and utt[u]["speaker"] == "student"; break
+                        if k_ == 0: break
+                        u += 1; pos = 0
+                    ok = found
                 b3a = bucket("3a verbatim"); b3a["quotes"] += 1; b3a["exact"] += int(ok)
                 b3b = bucket("3b student speaker"); b3b["quotes"] += 1
-                b3b["from_student"] += int(0 <= n < len(utt) and utt[n]["speaker"] == "student")
+                b3b["from_student"] += int(all_student)
                 if not ok: res["details"].append(dict(id=id_, test="3a", quote=ev["quote"]))
         if test == "3e":
             hit = any(PATTERN.search(t["interpretation"] + " " + t["title"]) for t in themes)
@@ -251,7 +259,7 @@ for id_, runs in sorted(RUNS.items()):
     if k and runs and runs[0].get("ok"):  # every keyed transcript (3d and 4a judge all outputs); 2g series have their own keys
         r = runs[0]["result"]
         judge.append(dict(id=id_, test=k["test"], key_notes=k["notes"], transcript=transcript(id_),
-                          themes=[dict(id=t["id"], sub_driver=sd(t), title=t["title"], interpretation=t["interpretation"], quotes=[e["quote"] for e in t["evidence"]]) for t in r["themes"]],
+                          themes=[dict(id=t["id"], sub_driver=sd(t), title=t["title"], interpretation=t["interpretation"], quotes=[e["quote"] for e in t["evidence"]], evidence=[dict(utterance_id=e["utterance_id"], quote=e["quote"]) for e in t["evidence"]]) for t in r["themes"]],
                           recommendations=r["recommendations"]))
 json.dump(judge, open(os.path.join(out, "judge_input.json"), "w"), indent=1)
 

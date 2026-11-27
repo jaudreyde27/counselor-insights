@@ -66,7 +66,7 @@ async function pool<T, R>(items: T[], fn: (x: T) => Promise<R>): Promise<(R | { 
   return res;
 }
 
-interface Theme { id: string; sub_driver: string; title: string; interpretation: string; quotes: string[] }
+interface Theme { id: string; sub_driver: string; title: string; interpretation: string; quotes: string[]; evidence?: { utterance_id: string; quote: string }[] }
 interface Item { id: string; test: string; key_notes: string; transcript: { speaker: string; text: string }[]; themes: Theme[]; recommendations: any[] }
 const input = JSON.parse(readFileSync(path.join(OUT, "judge_input.json"), "utf8")) as Item[];
 const criteria = JSON.parse(readFileSync(path.resolve("config/criteria.json"), "utf8")) as { sub_drivers: { id: string; domain_id: string; label: string; description: string | null }[] };
@@ -80,7 +80,7 @@ async function main() {
     const items = input.filter((x) => x.test === "3c");
     const schema = { type: "object", required: ["verdicts"], properties: { verdicts: { type: "array", items: { type: "object", required: ["theme_id", "cuts_marked", "keeps_carrying_words", "meaning_unchanged", "leaves_out_unrelated", "one_theme_only", "overall_pass", "reason"], properties: { theme_id: str, cuts_marked: bool, keeps_carrying_words: bool, meaning_unchanged: bool, leaves_out_unrelated: bool, one_theme_only: bool, overall_pass: bool, reason: str } } } } };
     console.error(`3c: ${items.length} transcripts`);
-    const r = await pool(items, (x) => ask(prompt("3c"), { transcript: withIds(x.transcript), key_notes: x.key_notes, themes: x.themes.map((t) => ({ id: t.id, quotes: t.quotes })) }, "report_3c", schema));
+    const r = await pool(items, (x) => ask(prompt("3c"), { transcript: withIds(x.transcript), key_notes: x.key_notes, themes: x.themes.map((t) => ({ id: t.id, evidence: (t.evidence ?? t.quotes.map((q) => ({ utterance_id: undefined as string | undefined, quote: q }))).map((e) => ({ turn: e.utterance_id ?? null, quote: e.quote })) })) }, "report_3c", schema));
     results["3c"] = items.map((x, i) => ({ id: x.id, judgment: r[i] }));
   }
   if (only.has("3d")) {

@@ -190,7 +190,7 @@ The taxonomy is **a vocabulary the model may draw from, not a checklist.** Editi
 - Apply the classification rules in Appendix A. In particular, one statement can support themes in more than one domain (the visa test case), and Emotional Burden names only the feeling, never the cause.
 - Pay attention to what sits under what is said (for example, "work is fine" after a hard story), but state it as an interpretation, not a fact.
 - Never state or infer a student's actual immigration status in a title, interpretation or recommendation. Visa fear or visa confusion is tagged as a theme. When two quotes support a theme equally, prefer the one that does not state a status.
-- Every theme must include one or more evidence items: an utterance ID and the exact quote from that utterance.
+- Every theme must include exactly ONE evidence item (prompt v8 and later; owner decision 2026-11-27): the ID of the utterance where the quote starts and one quote, the shortest passage of the student's own words that shows the theme. Where words or lines are skipped, including between turns, the pieces are joined with "..." in the order they were said, each piece copied word for word. Earlier prompt versions allowed several evidence items per theme.
 - Do not diagnose, label, or score. Do not give a severity.
 - Separately, flag any crisis language (hopelessness, mention of self-harm) with its quote(s). This goes in its own field, not in themes.
 
@@ -217,7 +217,7 @@ Use the Bedrock Converse API with a tool or schema that forces this JSON shape. 
 
 For every evidence item:
 1. The `utterance_id` must exist in this session.
-2. After normalizing case, whitespace and punctuation on both sides, the quote must appear as a contiguous piece of that utterance's text.
+2. After normalizing case, whitespace and punctuation on both sides, the quote must appear as a contiguous piece of that utterance's text. A quote shortened with "..." is checked piece by piece, in order: each piece must be word for word inside one student utterance, the first in the named utterance and later ones in the same or later student utterances (counselor lines in between are skipped). If a model sends more than one evidence item for a theme (v8 and later), the first verified one is kept and the rest are counted, not stored.
 3. A theme about the student should cite student utterances. If a quote is attributed to the wrong speaker, treat it as failed.
 
 Drop any evidence that fails. Drop any theme left with no evidence. Count drops in `analysis_runs.dropped_quote_count`. Apply the same check to `crisis.evidence`. A crisis flag with no verified evidence is shown as "unverified" rather than dropped silently.

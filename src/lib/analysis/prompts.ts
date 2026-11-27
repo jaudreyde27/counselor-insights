@@ -11,6 +11,15 @@ export function promptVersion(env: NodeJS.ProcessEnv = process.env): string {
   return /^\d+$/.test(v) ? `v${v}` : v;
 }
 
+/**
+ * From prompt v8 on, a theme carries exactly ONE quote (owner decision 2026-11-27): the shortest passage of the student's
+ * words that shows the theme, with "..." where words or lines are skipped. Earlier versions allowed several.
+ */
+export function oneQuotePerTheme(version = promptVersion()): boolean {
+  const m = /^v(\d+)$/.exec(version);
+  return !!m && Number(m[1]) >= 8;
+}
+
 function readPrompt(version: string, name: string): string {
   if (!/^[A-Za-z0-9._-]+$/.test(version)) throw new Error("Invalid PROMPT_VERSION.");
   return readFileSync(/* turbopackIgnore: true */ path.resolve(process.cwd(), "prompts", version, name), "utf8");

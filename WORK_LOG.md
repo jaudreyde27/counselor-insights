@@ -373,3 +373,8 @@ Entry format: timestamp and time zone, author, summary, affected components, ver
 ## 2026-11-27 — Claude (with project owner) — relaxed quote check (app and scorer; no model run)
 - **Rule (owner):** a quote passes if its words (minus "...") are really in the student's turns. `src/lib/analysis/verify.ts`: case/spacing/punctuation ignored (already true in the app) and, if the named turn does not hold the first piece, any student turn is tried; the saved evidence then carries the real utterance id. Pieces still exact runs of words, in order, student turns only; unknown id and counselor turn still dropped. `eval/braintrust.ts` and `eval/score.py` use the same rule (they were stricter: exact case). Tests: 305 pass.
 - **Counts R2 / R3 / R4:** 121 / 80 / 70 (R4: 3a failures P-2a-52, 61, 62, 68 cleared). Not pushed.
+
+## 2026-11-27 — Claude (with project owner) — keys K10 and definition tweaks from the rapid-review comments (no model run)
+- **Keys K10:** P-2a-05 expects institutional_bureaucracy + self_advocacy; P-2a-46 expects institutional_bureaucracy (visa_work_rules still accepted); cultural_social_norms accepted on P-2a-37/41/51 (self_advocacy removed from 37's accepted list); P-3e-09-A theme optional; crisis flag yes on P-2d-08-B and P-6b-3 (not scored outside 5a/5b).
+- **Definitions (criteria 1.4):** self_advocacy, institutional_bureaucracy, daily_life_systems, fear_anxiety tightened per owner comments. Prompt v8 call 1: distress from today/this week is a theme even when the student says they are okay now.
+- **Counts R2 / R3 / R4:** 118 / 71 / 59 (R4 in 28 transcripts). Tests: 305 pass. Not pushed. Open: P-2g-4-5 "crisis flags always go first" (what it should mean for theme order), P-2g-1-5 institutional_bureaucracy extra, 2f-19 ranking.

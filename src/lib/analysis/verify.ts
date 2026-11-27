@@ -20,13 +20,26 @@ export function quotePieces(quote: string): string[] {
 }
 
 /**
+ * Finds the utterance where a quote really starts. The named utterance is tried first; if the words are not there (the model
+ * gave the wrong turn number) every student utterance is tried in order, so a quote whose words are all in the student's turns
+ * still counts. Returns the index of the utterance the first piece sits in, or -1.
+ */
+function anchorOf(pieces: string[], utterances: Utterance[], named: number): number {
+  if (piecesFoundInOrder(pieces, utterances, named, true)) return named;
+  for (let i = 0; i < utterances.length; i++) {
+    if (i !== named && utterances[i].speaker === "student" && piecesFoundInOrder(pieces, utterances, i, true)) return i;
+  }
+  return -1;
+}
+
+/**
  * Finds the pieces of a quote in order, starting in the utterance the model named. Each piece must be one contiguous
  * run of whole words inside one STUDENT utterance. The first piece must be in the named utterance; later pieces come
  * later in the same utterance or in later student utterances (counselor lines in between are skipped, never quoted).
  * A quote without cut marks is one piece, so the old rule (one contiguous run in one utterance) still holds.
  * Returns true when every piece is found in order.
  */
-function piecesFoundInOrder(pieces: string[], utterances: Utterance[], startIndex: number): boolean {
+function piecesFoundInOrder(pieces: string[], utterances: Utterance[], startIndex: number, strictFirst = true): boolean {
   let u = startIndex;
   let from = 0; // word offset inside utterance u where the next piece may start
   for (const piece of pieces) {
@@ -40,7 +53,7 @@ function piecesFoundInOrder(pieces: string[], utterances: Utterance[], startInde
       if (at >= 0) {
         found = true;
         from = at + words.length + 1; // the next piece must start after this one
-      } else if (u === startIndex && piece === pieces[0]) {
+      } else if (strictFirst && u === startIndex && piece === pieces[0]) {
         return false; // the first piece must sit in the named utterance
       } else {
         u++; from = 0;
@@ -81,16 +94,21 @@ export function verifyEvidence(items: Evidence[], utterances: Utterance[]): Evid
     if (!quote) reason = "empty_quote";
     else if (!utterance) reason = "unknown_utterance";
     else if (utterance.speaker !== "student") reason = "wrong_speaker";
-    else if (!piecesFoundInOrder(quotePieces(item.quote), utterances, utterances.indexOf(utterance))) reason = "quote_not_found";
+    let anchor = -1;
+    if (!reason) {
+      anchor = anchorOf(quotePieces(item.quote), utterances, utterances.indexOf(utterance));
+      if (anchor < 0) reason = "quote_not_found";
+    }
 
     if (reason) {
       dropped.push({ evidence: item, reason });
       continue;
     }
-    const key = `${item.utterance_id}|${quote}`;
+    const where = utterances[anchor].id; // the turn the words were really said in (may differ from the one the model named)
+    const key = `${where}|${quote}`;
     if (seen.has(key)) continue; // exact repeat: keep one, not counted as a failure
     seen.add(key);
-    kept.push(item);
+    kept.push(where === item.utterance_id ? item : { ...item, utterance_id: where });
   }
   return { kept, dropped };
 }

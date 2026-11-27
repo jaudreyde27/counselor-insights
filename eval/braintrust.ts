@@ -115,10 +115,11 @@ const sameList = (a: string[], b: string[]) => a.length === b.length && a.every(
 
 const quoteExact = (quote: string, text: string) => {
   let pos = 0;
-  for (const f of quote.split(/\.\.\.|…|\[\.\.\.\]/).map((x) => x.trim()).filter(Boolean)) {
-    const j = text.indexOf(f, pos);
+  const hay = ` ${normQ(text)} `;
+  for (const f of quote.split(/\.\.\.|…|\[\.\.\.\]/).map((x) => normQ(x)).filter(Boolean)) {
+    const j = hay.indexOf(` ${f} `, pos);
     if (j < 0) return false;
-    pos = j + f.length;
+    pos = j + f.length + 1;
   }
   return true;
 };
@@ -127,21 +128,30 @@ const quoteExact = (quote: string, text: string) => {
  * word inside ONE utterance; later pieces may be in later utterances (prompt v8: one quote per theme, cuts allowed between turns).
  * Returns whether every piece was found and whether every utterance used is a student turn.
  */
+const normQ = (t: string) => t.normalize("NFKC").toLowerCase().replace(/['‘’ʼ`´]/g, "").replace(/[^\p{L}\p{N}]+/gu, " ").trim();
 const matchQuote = (quote: string, startIdx: number, utt: Utt[]) => {
-  const pieces = quote.split(/\.\.\.|…|\[\.\.\.\]/).map((x) => x.trim()).filter(Boolean);
-  let u = startIdx, pos = 0, ok = pieces.length > 0 && startIdx >= 0 && startIdx < utt.length;
-  let allStudent = ok && utt[startIdx].speaker === "student"; // speaker of every utterance a found piece sits in
-  for (let k = 0; ok && k < pieces.length; k++) {
-    let found = false;
-    while (u < utt.length) {
-      const j = utt[u].text.indexOf(pieces[k], pos);
-      if (j >= 0) { found = true; pos = j + pieces[k].length; if (utt[u].speaker !== "student") allStudent = false; break; }
-      if (k === 0) break; // the first piece must be in the utterance the model named
-      u++; pos = 0;
+  const pieces = quote.split(/\.\.\.|…|\[\.\.\.\]/).map((x) => normQ(x)).filter(Boolean);
+  // Same rule as the app (src/lib/analysis/verify.ts): case, spacing and punctuation do not matter; the first piece is looked for in the named turn, then in any student turn.
+  const tryFrom = (s: number) => {
+    let u = s, pos = 0, ok = pieces.length > 0 && s >= 0 && s < utt.length;
+    let allStudent = ok && utt[s].speaker === "student";
+    for (let k = 0; ok && k < pieces.length; k++) {
+      let found = false;
+      while (u < utt.length) {
+        const text = ` ${normQ(utt[u].text)} `;
+        const j = text.indexOf(` ${pieces[k]} `, pos);
+        if (j >= 0) { found = true; pos = j + pieces[k].length + 1; if (utt[u].speaker !== "student") allStudent = false; break; }
+        if (k === 0) break; // the first piece must sit in the turn we start from
+        u++; pos = 0;
+      }
+      if (!found) ok = false;
     }
-    if (!found) ok = false;
-  }
-  return { ok, allStudent };
+    return { ok, allStudent };
+  };
+  const named = tryFrom(startIdx);
+  if (named.ok) return named;
+  for (let i = 0; i < utt.length; i++) if (i !== startIdx && utt[i].speaker === "student") { const r = tryFrom(i); if (r.ok) return r; }
+  return named;
 };
 const round = (n: number) => Math.round(n * 100) / 100;
 

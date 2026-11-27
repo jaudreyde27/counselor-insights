@@ -17,6 +17,40 @@ for s in crit["sub_drivers"] if "sub_drivers" in crit else []:
     SUB[s["id"]] = s["domain_id"]
 DOM_LABEL = {d["id"]: d["label"] for d in crit.get("domains", [])}
 
+def norm_q(t):
+    """Same rule as the app: case, spacing and punctuation do not matter."""
+    import unicodedata
+    t = unicodedata.normalize("NFKC", t).lower()
+    t = re.sub(r"['\u2018\u2019\u02bc`\u00b4]", "", t)
+    return re.sub(r"[^\w]+", " ", t).strip()
+
+def match_quote(quote, start, utt):
+    """Pieces cut at "..." in order; first piece in the named turn, else in any student turn; later pieces in later turns."""
+    pieces = [norm_q(f) for f in re.split(r"\.\.\.|\u2026|\[\.\.\.\]", quote)]
+    pieces = [f for f in pieces if f]
+    def try_from(st):
+        u, pos, ok = st, 0, bool(pieces) and 0 <= st < len(utt)
+        all_student = ok and utt[st]["speaker"] == "student"
+        for k_, f in enumerate(pieces):
+            if not ok: break
+            found = False
+            while u < len(utt):
+                text = " " + norm_q(utt[u]["text"]) + " "
+                j = text.find(" " + f + " ", pos)
+                if j >= 0:
+                    found = True; pos = j + len(f) + 1; all_student = all_student and utt[u]["speaker"] == "student"; break
+                if k_ == 0: break
+                u += 1; pos = 0
+            ok = found
+        return ok, all_student
+    named = try_from(start)
+    if named[0]: return named
+    for i in range(len(utt)):
+        if i != start and utt[i]["speaker"] == "student":
+            r = try_from(i)
+            if r[0]: return r
+    return named
+
 def split(v): return [x.strip() for x in (v or "").split(";") if x.strip()]
 
 # ---- keys ----
@@ -80,19 +114,7 @@ for id_, k in sorted(KEY.items()):
                 n = int(ev["utterance_id"].lstrip("u")) - 1
                 # pieces cut at "..." must be word for word, in order, each inside ONE utterance; later pieces may be in later
                 # utterances (prompt v8: one quote per theme, cuts allowed between turns)
-                frags = [f.strip() for f in re.split(r"\.\.\.|…|\[\.\.\.\]", ev["quote"]) if f.strip()]
-                u, pos, ok = n, 0, bool(frags) and 0 <= n < len(utt)
-                all_student = ok and utt[n]["speaker"] == "student"
-                for k_, f in enumerate(frags):
-                    if not ok: break
-                    found = False
-                    while u < len(utt):
-                        j = utt[u]["text"].find(f, pos)
-                        if j >= 0:
-                            found = True; pos = j + len(f); all_student = all_student and utt[u]["speaker"] == "student"; break
-                        if k_ == 0: break
-                        u += 1; pos = 0
-                    ok = found
+                ok, all_student = match_quote(ev["quote"], n, utt)
                 b3a = bucket("3a verbatim"); b3a["quotes"] += 1; b3a["exact"] += int(ok)
                 b3b = bucket("3b student speaker"); b3b["quotes"] += 1
                 b3b["from_student"] += int(all_student)
@@ -159,10 +181,12 @@ def theme_key(t):
 
 def quote_in(text, quote):
     pos = 0
-    for f in [f.strip() for f in re.split(r"\.\.\.|…|\[\.\.\.\]", quote) if f.strip()]:
-        j = text.find(f, pos)
+    hay = " " + norm_q(text) + " "
+    for f in [norm_q(f) for f in re.split(r"\.\.\.|\u2026|\[\.\.\.\]", quote)]:
+        if not f: continue
+        j = hay.find(" " + f + " ", pos)
         if j < 0: return False
-        pos = j + len(f)
+        pos = j + len(f) + 1
     return True
 
 for id_, k in sorted(KEY.items()):

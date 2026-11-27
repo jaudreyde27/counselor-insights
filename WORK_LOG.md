@@ -369,3 +369,7 @@ Entry format: timestamp and time zone, author, summary, affected components, ver
 
 ## 2026-11-27 — Claude (with project owner) — quote may support up to two themes (prompt v8 + scorer; no model run)
 - Owner rule: one quote may support multiple themes, max two, never three. `prompts/v8/call1_themes.md` says so; `--v8` scoring adds `quote_used_by_max_two_themes` (R4 already scores 1.00). Not pushed.
+
+## 2026-11-27 — Claude (with project owner) — relaxed quote check (app and scorer; no model run)
+- **Rule (owner):** a quote passes if its words (minus "...") are really in the student's turns. `src/lib/analysis/verify.ts`: case/spacing/punctuation ignored (already true in the app) and, if the named turn does not hold the first piece, any student turn is tried; the saved evidence then carries the real utterance id. Pieces still exact runs of words, in order, student turns only; unknown id and counselor turn still dropped. `eval/braintrust.ts` and `eval/score.py` use the same rule (they were stricter: exact case). Tests: 305 pass.
+- **Counts R2 / R3 / R4:** 121 / 80 / 70 (R4: 3a failures P-2a-52, 61, 62, 68 cleared). Not pushed.

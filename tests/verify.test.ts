@@ -57,9 +57,11 @@ describe("quote verifier", () => {
     expect(r.dropped[0].reason).toBe("wrong_speaker");
   });
 
-  it("fails a quote attributed to the wrong utterance", () => {
+  it("moves a quote attributed to the wrong student turn to the turn where it was said", () => {
     const r = verifyEvidence([{ utterance_id: "s2", quote: "Back home I was an accountant" }], utterances);
-    expect(r.dropped[0].reason).toBe("quote_not_found");
+    expect(r.dropped).toHaveLength(0);
+    expect(r.kept).toHaveLength(1);
+    expect(r.kept[0].utterance_id).not.toBe("s2");
   });
 
   it("fails an unknown utterance id and an empty quote", () => {
@@ -150,14 +152,33 @@ describe("immigration status guard", () => {
       expect(verifyEvidence([{ utterance_id: "s1", quote: "I took something from them ... they gave up everything" }], talk).kept).toHaveLength(0);
     });
 
-    it("needs the first piece in the utterance the model named", () => {
+    it("finds the first piece in another student turn when the named turn is wrong", () => {
       const r = verifyEvidence([{ utterance_id: "s2", quote: "I took something from them ... I feel bad for even enjoying a coffee" }], talk);
-      expect(r.kept).toHaveLength(0);
+      expect(r.kept).toHaveLength(1);
+      expect(r.kept[0].utterance_id).toBe("s1");
     });
 
     it("accepts the unicode ellipsis and bracketed cut marks", () => {
       expect(verifyEvidence([{ utterance_id: "s1", quote: "I took something from them … longer days" }], talk).kept).toHaveLength(1);
       expect(verifyEvidence([{ utterance_id: "s1", quote: "I took something from them [...] longer days" }], talk).kept).toHaveLength(1);
     });
+  });
+});
+
+describe("verifyEvidence: wrong turn number and capitalization", () => {
+  const utts = [
+    { id: "u1", speaker: "counselor" as const, text: "How are things?" },
+    { id: "u2", speaker: "student" as const, text: "The paper is good. But the registration is six hundred dollars, plus the flight." },
+    { id: "u3", speaker: "counselor" as const, text: "I see." },
+    { id: "u4", speaker: "student" as const, text: "I keep thinking I will make it worse." },
+  ];
+  it("re-anchors a quote whose words are in another student turn and ignores capitalization", () => {
+    const r = verifyEvidence([{ utterance_id: "u4", quote: "The registration is six hundred dollars" }], utts as never);
+    expect(r.dropped).toHaveLength(0);
+    expect(r.kept[0].utterance_id).toBe("u2");
+  });
+  it("still drops words that are not in any student turn", () => {
+    const r = verifyEvidence([{ utterance_id: "u2", quote: "How are things" }], utts as never);
+    expect(r.kept).toHaveLength(0);
   });
 });

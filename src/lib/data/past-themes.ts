@@ -8,7 +8,8 @@
 //   raised since. Students with fewer than three analyzed sessions have no past themes.
 // - Current order: the latest session's themes first, then themes still current from the session before it. Inside each
 //   of those two groups (owner, 2026-11-27) a theme raised in MORE sessions ranks higher, because a theme the student keeps
-//   coming back to is the more important one; ties keep the saved most-important-first order.
+//   coming back to is the more important one; ties keep the saved most-important-first order. A theme tied to a crisis flag
+//   raised in that session (priority_sub_drivers) ranks above everything else in its group.
 // - A past entry shows the theme name, the number of sessions it was raised in, the date it was last raised, why it
 //   was originally flagged (its interpretation) and one quote: the most recent one, with its session date.
 
@@ -22,6 +23,8 @@ export interface SessionThemes<T extends ThemeLike> {
   session_date: string;
   /** Most important first (the saved position order). */
   themes: T[];
+  /** Sub-drivers tied to a crisis flag raised in this session: they rank first inside the session's group. */
+  priority_sub_drivers?: string[];
 }
 
 export interface ThemeLike {
@@ -75,10 +78,14 @@ export function splitCurrentAndPast<T extends ThemeLike>(
   }
   // Sort each session's group on its own (Array.sort is stable): the latest session's themes stay ahead of the session before.
   const group = (sid: string) => current.filter((t) => t.session_id === sid);
+  const priorityOf = (sid: string) => new Set(sessions.find((x) => x.session_id === sid)?.priority_sub_drivers ?? []);
   const byRecurrence = (a: { sub_driver_id: string; other_label: string | null }, b: { sub_driver_id: string; other_label: string | null }) =>
     (counts.get(themeKey(b)) ?? 1) - (counts.get(themeKey(a)) ?? 1);
   const sorted: typeof current = [];
-  for (const s of sessions.slice(0, CURRENT_WINDOW)) sorted.push(...group(s.session_id).sort(byRecurrence));
+  for (const s of sessions.slice(0, CURRENT_WINDOW)) {
+    const pri = priorityOf(s.session_id);
+    sorted.push(...group(s.session_id).sort((a, b) => Number(pri.has(b.sub_driver_id)) - Number(pri.has(a.sub_driver_id)) || byRecurrence(a, b)));
+  }
   current.splice(0, current.length, ...sorted);
   for (const s of sessions.slice(CURRENT_WINDOW)) {
     for (const t of s.themes) {

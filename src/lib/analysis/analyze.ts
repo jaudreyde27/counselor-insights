@@ -179,6 +179,10 @@ export async function analyzeTranscript(input: AnalyzeInput, deps: AnalyzeDeps):
     flags.push({ id: randomUUID(), flag_type: f.flag_type, utterance_id: f.utterance_id, quote: f.quote });
   }
 
+  // A raised crisis flag outranks everything: themes about the same situation come first (stable, so the model's order is kept otherwise).
+  const priority = new Set(flags.flatMap((f) => flagConfig.type(f.flag_type)?.related_sub_drivers ?? []));
+  if (priority.size > 0) themes.sort((a, b) => Number(priority.has(b.sub_driver_id)) - Number(priority.has(a.sub_driver_id)));
+
   // Ids and counts only. Never quotes, flag text or transcript content.
   logEvent("analysis_call1_done", {
     themes: themes.length,

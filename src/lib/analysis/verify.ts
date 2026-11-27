@@ -96,7 +96,7 @@ export function verifyEvidence(items: Evidence[], utterances: Utterance[]): Evid
     else if (utterance.speaker !== "student") reason = "wrong_speaker";
     let anchor = -1;
     if (!reason) {
-      anchor = anchorOf(quotePieces(item.quote), utterances, utterances.indexOf(utterance));
+      anchor = anchorOf(quotePieces(item.quote), utterances, utterances.indexOf(utterance as Utterance));
       if (anchor < 0) reason = "quote_not_found";
     }
 

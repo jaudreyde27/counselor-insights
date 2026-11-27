@@ -181,3 +181,11 @@ describe("dismissal rules", () => {
     expect(v(2, { reason: "escalated", note: "x", escalation_date: "2026-03-01" })).toMatch(/reason/i);
   });
 });
+
+describe("flag config: related themes", () => {
+  it("housing insecurity covers unstable homes and ranks living_conditions first", () => {
+    const c = getFlagConfig();
+    expect(c.type("housing_insecurity")?.related_sub_drivers).toContain("living_conditions");
+    expect(c.type("housing_insecurity")?.description).toMatch(/no working heat/);
+  });
+});

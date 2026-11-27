@@ -13,6 +13,8 @@ const flagTypeSchema = z.object({
   description: z.string().min(1),
   /** A retired type is never offered to the model and never saved as a new flag; older saved flags still display. */
   retired: z.boolean().optional(),
+  /** Themes about the same situation as this flag. When the flag is raised, those themes rank first (owner, 2026-11-27: anything that qualifies as a crisis flag outranks everything else). */
+  related_sub_drivers: z.array(z.string()).optional(),
 });
 
 const flagsSchema = z.object({

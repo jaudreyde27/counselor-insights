@@ -82,3 +82,22 @@ describe("current and past themes", () => {
     expect(r.past[0]).toMatchObject({ key: "a", session_count: 2 });
   });
 });
+
+describe("crisis-flag priority in current themes", () => {
+  const th = (sd: string): ThemeLike => ({ id: sd, sub_driver_id: sd, other_label: null, title: sd, interpretation: "", evidence: [] });
+  it("a theme tied to a flag raised in that session ranks first, ahead of a more recurrent theme", () => {
+    const sessions: SessionThemes<ThemeLike>[] = [
+      { session_id: "s3", session_date: "2026-03-01", themes: [th("self_doubt"), th("living_conditions")], priority_sub_drivers: ["living_conditions"] },
+      { session_id: "s2", session_date: "2026-02-01", themes: [th("self_doubt")] },
+      { session_id: "s1", session_date: "2026-01-01", themes: [th("self_doubt")] },
+    ];
+    expect(splitCurrentAndPast(sessions).current.map((t) => t.sub_driver_id)).toEqual(["living_conditions", "self_doubt"]);
+  });
+  it("without a flag the recurrent theme still leads", () => {
+    const sessions: SessionThemes<ThemeLike>[] = [
+      { session_id: "s3", session_date: "2026-03-01", themes: [th("living_conditions"), th("self_doubt")] },
+      { session_id: "s2", session_date: "2026-02-01", themes: [th("self_doubt")] },
+    ];
+    expect(splitCurrentAndPast(sessions).current.map((t) => t.sub_driver_id)).toEqual(["self_doubt", "living_conditions"]);
+  });
+});

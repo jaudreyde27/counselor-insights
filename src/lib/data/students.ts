@@ -250,8 +250,14 @@ export async function getStudentView(client: PoolClient, counselorId: string, st
       });
     }
   }
-  const { current, past } = splitCurrentAndPast(analyzed);
   const flagInputs = await loadFlagInputs(client, studentId);
+  const flagConfigNow = getFlagConfig();
+  for (const a of analyzed) {
+    a.priority_sub_drivers = flagInputs.sightings
+      .filter((f) => f.session_id === a.session_id)
+      .flatMap((f) => flagConfigNow.type(f.flag_type)?.related_sub_drivers ?? []);
+  }
+  const { current, past } = splitCurrentAndPast(analyzed);
   const flags = buildFlagState(getFlagConfig(), flagInputs.sessions, flagInputs.sightings, flagInputs.dismissals);
 
   await audit(client, counselorId, "view_student", { studentId });

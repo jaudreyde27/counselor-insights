@@ -269,10 +269,12 @@ function score2g(run: RunFile, runsById: Map<string, RunFile>): Sc[] {
   if (!k || !run.ok) return [];
   const n = Number(k.session);
   const hist: Theme[][] = [];
+  const histFlags: string[][] = [];
   for (let m = n; m >= 1; m--) {
     const r = runsById.get(`P-2g-${k.series}-${m}`);
     if (!r?.ok || !r.result) return [{ name: "2g_current_and_past_ok", score: null, metadata: { reason: "an earlier session failed, not scored" } }];
     hist.push(r.result.themes);
+    histFlags.push((r.result.flags ?? []).map((f) => f.flag_type));
   }
   const cur: Theme[] = [];
   const seen = new Set<string>();
@@ -282,9 +284,15 @@ function score2g(run: RunFile, runsById: Map<string, RunFile>): Sc[] {
   // raised in more sessions ranks higher; ties keep the saved order.
   const raised = new Map<string, number>();
   for (const th of hist) for (const k of new Set(th.map(themeKey))) raised.set(k, (raised.get(k) ?? 0) + 1);
-  const rank = (a: Theme, b: Theme) => (raised.get(themeKey(b)) ?? 1) - (raised.get(themeKey(a)) ?? 1);
+  // Owner rule 2026-11-27: a theme tied to a crisis flag raised in that session (flags.json related_sub_drivers) ranks first in its group.
+  const FLAG_RELATED = new Map(((JSON.parse(readFileSync(path.resolve("config/flags.json"), "utf8")) as { types: { id: string; related_sub_drivers?: string[] }[] }).types).map((t) => [t.id, t.related_sub_drivers ?? []]));
   const curSorted: Theme[] = [];
-  for (const th of hist.slice(0, 2)) curSorted.push(...cur.filter((c) => th.includes(c) && !curSorted.includes(c)).sort(rank));
+  for (let gi = 0; gi < Math.min(2, hist.length); gi++) {
+    const th = hist[gi];
+    const pri = new Set(histFlags[gi].flatMap((f) => FLAG_RELATED.get(f) ?? []));
+    const rank = (a: Theme, b: Theme) => Number(pri.has(canon(b.sub_driver_id))) - Number(pri.has(canon(a.sub_driver_id))) || (raised.get(themeKey(b)) ?? 1) - (raised.get(themeKey(a)) ?? 1);
+    curSorted.push(...cur.filter((c) => th.includes(c) && !curSorted.includes(c)).sort(rank));
+  }
   cur.splice(0, cur.length, ...curSorted);
   const expCur = new Set(split(k.expected_current_sub_drivers));
   const expPast = new Set(split(k.expected_past_themes).map((x) => x.split("(")[0].trim()));

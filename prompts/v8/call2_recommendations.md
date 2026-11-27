@@ -25,3 +25,4 @@ Suggest what the counselor might do in the next session.
 ## Output
 
 Reply only by calling the provided tool with your result.
+- In the title, interpretation, topic, open question and suggested approach, never use double quotation marks; when you refer to the student's words there, use single quotes. (Double quotes there can break the reply format.)

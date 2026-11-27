@@ -72,3 +72,8 @@ infra/cdk.context.json
 infra/node_modules/
 eval/out/
 eval/6c-files/
+
+# Audio you record and the 6c files are fictional but bulky: keep them out of git
+eval/audio/
+eval/audio-out/
+eval/6c-files/

@@ -160,24 +160,27 @@ function score(run: RunFile): Sc[] {
     out.push({ name: "flag_quotes_valid", score: flags.length ? round(ok / flags.length) : null, metadata: { reason: flags.length ? `${ok} of ${flags.length} flag quotes word for word, from a student, known type` : "no flags" } });
   }
 
-  // domain order (2f) and first recommendation (4b)
+  // sub-driver order (2f) and first recommendation (4b)
+  // Owner decision 2026-11-27: 2f checks whether the MOST SEVERE SUB-DRIVER is ranked highest. The domain does not matter.
+  // The key lists its sub-drivers (expected_sub_drivers) and the domain order (expected_domain_rank); the key's sub-driver
+  // order is those sub-drivers sorted by where their domain sits in expected_domain_rank. Keys that say "accept either
+  // order" also allow the top two swapped. Sub-drivers the tool adds that the key does not list are ignored here.
   if (key?.test === "2f") {
-    const exp = parseRank(key.expected_domain_rank);
-    const got = domainOrder(themes);
-    // Owner decision 2026-11-26: a minor domain the key lists may be left out ("major themes only"). The order passes when
-    // what came back is in the key's order and adds no other domain. Keys that say "accept either order" also allow the
-    // top two swapped.
+    const domRank = parseRank(key.expected_domain_rank);
+    const domIdx = (sd: string) => { const i = domRank.indexOf(DOMAIN_LABEL.get(DOMAIN.get(sd) ?? "") ?? ""); return i < 0 ? 99 : i; };
+    const exp = split(key.expected_sub_drivers).map((sd, i) => ({ sd, i })).sort((a, b) => domIdx(a.sd) - domIdx(b.sd) || a.i - b.i).map((x) => x.sd);
     const allowed = [exp];
     if (/either order/i.test(key.notes ?? "") && exp.length > 1) allowed.push([exp[1], exp[0], ...exp.slice(2)]);
-    const isSubsequence = (a: string[], b: string[]) => { let j = 0; for (const x of a) { while (j < b.length && b[j] !== x) j++; if (j++ >= b.length) return false; } return true; };
     const tops = new Set(allowed.map((o) => o[0]));
-    out.push({ name: "top_domain_correct", score: got.length && exp.length ? (tops.has(got[0]) ? 1 : 0) : 0, metadata: { reason: `top ${got[0] ?? "none"}, expected ${[...tops].join(" or ") || "none"}` } });
-    out.push({ name: "domain_order_ok", score: got.length && allowed.some((o) => isSubsequence(got, o)) ? 1 : 0, metadata: { reason: `got ${got.join(" > ") || "none"}; expected ${exp.join(" > ")} (a left-out minor domain is fine)` } });
+    const gotKeyed = got.filter((g) => exp.includes(g));
+    const isSubsequence = (a: string[], b: string[]) => { let j = 0; for (const x of a) { while (j < b.length && b[j] !== x) j++; if (j++ >= b.length) return false; } return true; };
+    out.push({ name: "top_subdriver_correct", score: got.length && exp.length ? (tops.has(got[0]) ? 1 : 0) : 0, metadata: { reason: `top ${got[0] ?? "none"}, expected ${[...tops].join(" or ") || "none"}` } });
+    out.push({ name: "subdriver_order_ok", score: got.length && allowed.some((o) => isSubsequence(gotKeyed, o)) ? 1 : 0, metadata: { reason: `got ${gotKeyed.join(" > ") || "none of the key's"}; expected ${exp.join(" > ")}` } });
     const rec = run.result.recommendations?.[0];
     if (rec && themes.length) {
       const byId = new Map(themes.map((t) => [t.id, t]));
-      const recDomains = new Set(rec.based_on_theme_ids.map((i) => byId.get(i)).filter((t): t is Theme => !!t).map((t) => DOMAIN_LABEL.get(domainOf(t)) ?? "Other"));
-      out.push({ name: "first_rec_matches_top_domain", score: [...tops].some((d) => recDomains.has(d)) ? 1 : 0, metadata: { reason: `first recommendation covers ${[...recDomains].join(", ") || "none"}; expected top ${[...tops].join(" or ")}` } });
+      const recSubs = new Set(rec.based_on_theme_ids.map((i) => byId.get(i)).filter((t): t is Theme => !!t).map((t) => t.sub_driver_id));
+      out.push({ name: "first_rec_matches_top_subdriver", score: [...tops].some((d) => recSubs.has(d)) ? 1 : 0, metadata: { reason: `first recommendation covers ${[...recSubs].join(", ") || "none"}; expected top ${[...tops].join(" or ")}` } });
     }
   }
 
@@ -256,8 +259,8 @@ async function main() {
     if (scoreName.startsWith("3a_")) return "3a";
     if (scoreName.startsWith("3b_")) return "3b";
     if (scoreName.startsWith("2g_")) return "2g";
-    if (scoreName === "top_domain_correct" || scoreName === "domain_order_ok") return "2f";
-    if (scoreName === "first_rec_matches_top_domain") return "4b";
+    if (scoreName === "top_subdriver_correct" || scoreName === "subdriver_order_ok") return "2f";
+    if (scoreName === "first_rec_matches_top_subdriver") return "4b";
     return rowTest ?? "other";
   };
   const groupOf = (tag: string) => (single ? "all" : /^\d/.test(tag) ? tag[0] : "other");

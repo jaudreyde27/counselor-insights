@@ -31,8 +31,8 @@ describe("criteria loader: seeded config/criteria.json", () => {
     }
   });
 
-  it("carries all seven classification rules, including the visa test case and the buckets rule", () => {
-    expect(seeded.classification_rules).toHaveLength(7);
+  it("carries all nine classification rules, including the visa test case and the buckets rule", () => {
+    expect(seeded.classification_rules).toHaveLength(9);
     const buckets = seeded.classification_rules.find((r) => r.startsWith("Buckets:"));
     expect(buckets).toContain("fine for a student to have nothing in some of the three domains");
     expect(buckets).toContain("only Emotional Burden, or only External Barriers");

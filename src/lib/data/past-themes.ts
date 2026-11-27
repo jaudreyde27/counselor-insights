@@ -6,8 +6,9 @@
 // - A theme is the same theme across sessions when it has the same sub-driver (for "other", the same label).
 // - Current = raised in either of the two most recent analyzed sessions. Past = anything older that has not been
 //   raised since. Students with fewer than three analyzed sessions have no past themes.
-// - Current order: the latest session's themes (already most important first), then themes still current from the
-//   session before it (most recently raised first, keeping their own order).
+// - Current order: the latest session's themes first, then themes still current from the session before it. Inside each
+//   of those two groups (owner, 2026-11-27) a theme raised in MORE sessions ranks higher, because a theme the student keeps
+//   coming back to is the more important one; ties keep the saved most-important-first order.
 // - A past entry shows the theme name, the number of sessions it was raised in, the date it was last raised, why it
 //   was originally flagged (its interpretation) and one quote: the most recent one, with its session date.
 
@@ -72,6 +73,13 @@ export function splitCurrentAndPast<T extends ThemeLike>(
   for (const s of sessions) {
     for (const k of new Set(s.themes.map(themeKey))) counts.set(k, (counts.get(k) ?? 0) + 1);
   }
+  // Sort each session's group on its own (Array.sort is stable): the latest session's themes stay ahead of the session before.
+  const group = (sid: string) => current.filter((t) => t.session_id === sid);
+  const byRecurrence = (a: { sub_driver_id: string; other_label: string | null }, b: { sub_driver_id: string; other_label: string | null }) =>
+    (counts.get(themeKey(b)) ?? 1) - (counts.get(themeKey(a)) ?? 1);
+  const sorted: typeof current = [];
+  for (const s of sessions.slice(0, CURRENT_WINDOW)) sorted.push(...group(s.session_id).sort(byRecurrence));
+  current.splice(0, current.length, ...sorted);
   for (const s of sessions.slice(CURRENT_WINDOW)) {
     for (const t of s.themes) {
       const k = themeKey(t);

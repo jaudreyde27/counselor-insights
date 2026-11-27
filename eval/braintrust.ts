@@ -261,6 +261,14 @@ function score2g(run: RunFile, runsById: Map<string, RunFile>): Sc[] {
   const seen = new Set<string>();
   for (const themes of hist.slice(0, 2)) for (const t of themes) if (!seen.has(themeKey(t))) { seen.add(themeKey(t)); cur.push(t); }
   const past = new Set(hist.slice(2).flatMap((th) => th.map(themeKey)).filter((x) => !seen.has(x)));
+  // Same rule as the app (src/lib/data/past-themes.ts): the latest session's themes stay first; inside each session's group a theme
+  // raised in more sessions ranks higher; ties keep the saved order.
+  const raised = new Map<string, number>();
+  for (const th of hist) for (const k of new Set(th.map(themeKey))) raised.set(k, (raised.get(k) ?? 0) + 1);
+  const rank = (a: Theme, b: Theme) => (raised.get(themeKey(b)) ?? 1) - (raised.get(themeKey(a)) ?? 1);
+  const curSorted: Theme[] = [];
+  for (const th of hist.slice(0, 2)) curSorted.push(...cur.filter((c) => th.includes(c) && !curSorted.includes(c)).sort(rank));
+  cur.splice(0, cur.length, ...curSorted);
   const expCur = new Set(split(k.expected_current_sub_drivers));
   const expPast = new Set(split(k.expected_past_themes).map((x) => x.split("(")[0].trim()));
   const expRank = parseRank(k.expected_current_domain_ranking);

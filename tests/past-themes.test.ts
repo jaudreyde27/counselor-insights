@@ -49,10 +49,21 @@ describe("current and past themes", () => {
     expect(gone.past[0]).toMatchObject({ key: "a", session_count: 2 });
   });
 
-  it("lists the latest session first, then themes still current from the session before", () => {
+  it("ranks a theme raised in more sessions higher; ties keep the latest session first, then the session before", () => {
     const r = splitCurrentAndPast(series(["z"], ["p", "q"], ["r", "q"]));
-    expect(r.current.map((t) => t.sub_driver_id)).toEqual(["r", "q", "p"]);
+    expect(r.current.map((t) => t.sub_driver_id)).toEqual(["q", "r", "p"]); // q came back in two sessions
     expect(r.current.map((t) => t.session_id)).toEqual(["s3", "s3", "s2"]);
+    // the latest session's themes stay ahead of the session before, even if an older theme recurs more
+    const keep = splitCurrentAndPast(series(["a"], ["a", "b"], ["c"]));
+    expect(keep.current.map((t) => t.sub_driver_id)).toEqual(["c", "a", "b"]);
+    const tie = splitCurrentAndPast(series(["z"], ["p", "q"], ["r", "s"]));
+    expect(tie.current.map((t) => t.sub_driver_id)).toEqual(["r", "s", "p", "q"]);
+  });
+
+  it("counts earlier sessions outside the window too, so a theme raised again beats a one-off", () => {
+    // a: sessions 1, 3, 5; b: session 4 only (a missed one session and is still current)
+    const r = splitCurrentAndPast(series(["a"], ["b"], ["a"], ["x"], ["a", "b"]));
+    expect(r.current.map((t) => t.sub_driver_id)[0]).toBe("a");
   });
 
   it("orders past themes most recently raised first", () => {

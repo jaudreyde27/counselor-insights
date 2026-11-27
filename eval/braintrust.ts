@@ -1,6 +1,9 @@
-// Sends a saved eval run (from `eval/run.ts`) to Braintrust. It does NOT call the model again.
+// SCORES a saved eval run (from `eval/run.ts`). It does NOT call the model again.
+// BRAINTRUST IS RETIRED (project owner, 2026-11-26): results are kept in the Google Sheet, so nothing is sent unless you
+// pass --upload on purpose. Without it the script only prints the averages (and writes --export <file>).
 //
-//   npx tsx eval/braintrust.ts eval/out/run1                 upload one experiment per test area (1 Transcription ... 6 System):
+//   npx tsx eval/braintrust.ts eval/out/full --export scores.json    score and export every check, send nothing (default)
+//   npx tsx eval/braintrust.ts eval/out/run1 --upload                 upload one experiment per test area (1 Transcription ... 6 System):
 //                                                            "harness-<folder>-v<PROMPT_VERSION>-<N>-<area>"
 //   npx tsx eval/braintrust.ts eval/out/run1 --single        old layout: everything in one experiment
 //   npx tsx eval/braintrust.ts eval/out/run1 --dry-run       compute and print the averages, send nothing
@@ -21,7 +24,7 @@ try {
 }
 
 const args = process.argv.slice(2);
-const dryRun = args.includes("--dry-run");
+const dryRun = !args.includes("--upload"); // retired: never uploads unless --upload is passed
 const single = args.includes("--single");
 const exportIdx = args.indexOf("--export");
 const exportPath = exportIdx >= 0 ? args[exportIdx + 1] : null;

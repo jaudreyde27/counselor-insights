@@ -302,7 +302,8 @@ function score2g(run: RunFile, runsById: Map<string, RunFile>): Sc[] {
   const expCur = new Set(split(k.expected_current_sub_drivers));
   const expPast = new Set(split(k.expected_past_themes).map((x) => x.split("(")[0].trim()));
   const expRank = parseRank(k.expected_current_domain_ranking);
-  const okExtraFear = (k: string, exp: Set<string>) => k !== "fear_anxiety" || exp.has(k); // same rule as above: an unexpected fear_anxiety is not an error
+  const accepted = new Set([...(KEY.get(run.id)?.borderline_not_required ?? "").split(";").map((x) => x.trim()).filter(Boolean)]); // owner-accepted extras in this session's key
+  const okExtraFear = (k: string, exp: Set<string>) => (k !== "fear_anxiety" || exp.has(k)) && (exp.has(k) || !accepted.has(k)); // an unexpected fear_anxiety, or an accepted extra, is not an error
   const curKeys = new Set(cur.map(themeKey).filter((k) => okExtraFear(k, expCur)));
   const eq = (a: Set<string>, b: Set<string>) => a.size === b.size && [...a].every((x) => b.has(x));
   const okCur = eq(curKeys, expCur);

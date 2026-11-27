@@ -405,3 +405,7 @@ Entry format: timestamp and time zone, author, summary, affected components, ver
 
 ## 2026-11-27 — Claude (with project owner) — housing flag narrowed to truly unfit housing (no model run in the app; 19 eval runs)
 - `housing_insecurity`: truly unfit to live in or nowhere safe to stay, lasting or forcing the student out; not noise, a disliked roommate, cramped shared homes, mold alone, commute, rent, landlord disputes, a single defect, a short outage. Re-run on 17 housing-related transcripts: P-2a-93/94 no longer flag; sleeping-at-the-library, no-heat-for-weeks cases and P-5a-25 still flag; P-2a-95 (no door lock, unsafe commute) still flags, borderline. Tests: 308 pass. Not pushed.
+
+## 2026-11-27 — Claude (with project owner) — cleanup run on R4's remaining failures (real model, prompt v8) and fixes
+- **Run:** v8 on the 16 transcripts still failing in R4 (P-2a-18/23/24/25/29/36/66/81/86, P-6b-2, series P-2g-1 and P-2g-2): 8 cleared at once. Remaining fixed by: two more named mistakes in the prompt (one embarrassing moment is not shame; "not yet" / thinking aloud / avoiding conflict is not self_advocacy); keys K13 (frustration_resentment or interpersonal_conflict passes on P-2a-24 and P-2a-25; P-2g-1-5 accepts the bureaucracy extra, scorer honors accepted extras in the 2g sets). Re-run of the six: all pass (P-2a-86 after a final wording fix, 2 of 2).
+- **Counts R2/R3/R4 (old outputs, current keys):** 118 / 67 / 53. Tests: 308 pass. Not pushed.

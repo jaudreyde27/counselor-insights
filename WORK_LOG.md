@@ -355,3 +355,8 @@ Entry format: timestamp and time zone, author, summary, affected components, ver
 - **2. Fewer second themes:** the two rules above plus the earlier definition rewrite and the one-quote rule (v8). Unmeasured.
 - **3. Quotes and ranking:** v8 verification accepts "..." across turns (clears the 4 verbatim failures, unmeasured); v8 call 1 has a worked ranking example (cost over loudness); current themes rank by recurrence inside each session group (`past-themes.ts`, mirrored in the 2g scorer), which clears the one remaining 2g order failure by the owner's rule (self_doubt raised in 3 sessions ranks first). Tests: 303 pass.
 - **Counts R2 / R3 / R4 (same scorer, K7, merged taxonomy):** 129 / 86 / 78 failing checks (91 for R4 before these changes; no model calls). Not pushed.
+
+## 2026-11-27 — Claude (with project owner) — key K8: series 1 visa_work_restrictions (keys only; no model run)
+- **Owner decision:** the `visa_work_restrictions` extras in series 1 sessions 3 to 5 are a key error, not a tool error. Keys now expect `financial_strain;visa_work_restrictions` (sessions 3 and 5; session 4 current themes), in `batch13_key.csv` and `batch13_key2.csv`.
+- **Counts R2 / R3 / R4 (same scorer, K8):** 125 / 82 / 74 failing checks (R4: 36 transcripts); no new failures. Sheet updated (Failures R4 now 74 rows, Run history, Change log #30).
+- **Open:** whether the `institutional_bureaucracy` extra in P-2g-1-5 is also a key error. No model run; R5 on hold. Not pushed.

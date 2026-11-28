@@ -442,3 +442,9 @@ Entry format: timestamp and time zone, author, summary, affected components, ver
 
 ## 2026-11-27 — Claude (with project owner) — eval plan document updated (3c, 3d, quote rule)
 - Updated the Drive doc "Proposed Final Evals_AD" (the original eval plan, Group Prototype folder; no file with the exact title "Final Product Evals vAD" exists): 3c criteria (sufficient on its own; a brief aside is not a failure), 3d redefined and renamed ("Quote captures the essence of the theme": purpose, test, materials with the 20-quote calibration, criteria, case types) and a Notes bullet with the quote rule (40 words, specific, no cause/effect required, no minimum). Only those parts were changed. Not pushed.
+
+## 2026-11-27 21:31 MST — Claude (with project owner) — tool prompt: quote must stand on its own (no model run)
+- `prompts/v8/call1_themes.md` (quote rules): replaced the "core of what the student said" paragraph with a stand-alone test (a counselor reading only the quote understands what is happening for this theme), the three things a quote usually needs when the student gave them (situation, effect on daily life, feeling in the student's words), a rule to join a bare feeling to the words about its cause when the student gave them, and the 40-word cap restated as a limit, not a goal. Never invent a cause the student did not state. Same standard the 3d judge uses (`eval/judge-prompts/3d.md`, unchanged).
+- Changed v8 in place (as for the earlier quote edits); no `v9` folder.
+- Verification: 308 tests pass. NOT run on any transcript: the Bedrock daily token limit is still blocking model calls.
+- Next (after the quota resets): run on the six thin-quote transcripts plus ~30 others, then the new 3d judge against the owner's 20 ratings.

@@ -234,7 +234,8 @@ function score(run: RunFile): Sc[] {
     const isSubsequence = (a: string[], b: string[]) => { let j = 0; for (const x of a) { while (j < b.length && b[j] !== x) j++; if (j++ >= b.length) return false; } return true; };
     out.push({ name: "top_subdriver_correct", score: got.length && exp.length ? (tops.has(got[0]) ? 1 : 0) : 0, metadata: { reason: `top ${got[0] ?? "none"}, expected ${[...tops].join(" or ") || "none"}` } });
     out.push({ name: "subdriver_order_ok", score: got.length && allowed.some((o) => isSubsequence(gotKeyed, o)) ? 1 : 0, metadata: { reason: `got ${gotKeyed.join(" > ") || "none of the key's"}; expected ${exp.join(" > ")}` } });
-    const rec = run.result.recommendations?.[0];
+    // With a crisis flag the first recommendation is the crisis one (prompt v8); the theme check applies to the first recommendation about a theme.
+    const rec = run.result.recommendations?.find((r) => !r.addresses_crisis);
     if (rec && themes.length) {
       const byId = new Map(themes.map((t) => [t.id, t]));
       const recSubs = new Set(rec.based_on_theme_ids.map((i) => byId.get(i)).filter((t): t is Theme => !!t).map((t) => canon(t.sub_driver_id)));

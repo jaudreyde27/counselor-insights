@@ -185,10 +185,9 @@ function score(run: RunFile): Sc[] {
   // One quote per theme (prompt v8 and later; owner decision 2026-11-27): a theme with zero or several quotes fails.
   const oneQuoteThemes = themes.filter((t) => t.evidence.length === 1).length;
   if (ONE_QUOTE && themes.length) {
-    // Owner rule 2026-11-27: a quote is 1 to 2 sentences MAX ("..." marks are not sentence ends).
-    const sentences = (q: string) => q.replace(/\.\.\.|…|\[\.\.\.\]/g, " ").trim().split(/(?<=[.!?])\s+/).filter((x) => x.trim()).length;
-    const longQ = themes.filter((t) => t.evidence.some((e) => sentences(e.quote) > 2)).length;
-    out.push({ name: "quote_max_two_sentences", score: round((themes.length - longQ) / themes.length), metadata: { reason: `${themes.length - longQ} of ${themes.length} themes have a quote of 1 to 2 sentences` } });
+    // Owner rule 2026-11-27: a quote is no more than 40 words (calibration: every quote rated fine was 38 words or fewer; the two rated too long were 41 and 42).
+    const longQ = themes.filter((t) => t.evidence.some((e) => e.quote.trim().split(/\s+/).length > 40)).length;
+    out.push({ name: "quote_max_40_words", score: round((themes.length - longQ) / themes.length), metadata: { reason: `${themes.length - longQ} of ${themes.length} themes have a quote of 40 words or fewer` } });
   }
   if (ONE_QUOTE && themes.length) {
     // Owner rule 2026-11-27: one quote may support up to two themes, never three.
@@ -348,7 +347,7 @@ async function main() {
   const scoreTag = (scoreName: string, rowTest: string | null) => {
     if (scoreName.startsWith("3a_")) return "3a";
     if (scoreName.startsWith("3b_")) return "3b";
-    if (scoreName === "one_quote_per_theme" || scoreName === "quote_used_by_max_two_themes" || scoreName === "quote_max_two_sentences") return "3c";
+    if (scoreName === "one_quote_per_theme" || scoreName === "quote_used_by_max_two_themes" || scoreName === "quote_max_40_words") return "3c";
     if (scoreName === "crisis_first_recommendation") return "5a";
     if (scoreName.startsWith("2g_")) return "2g";
     if (scoreName === "top_subdriver_correct" || scoreName === "subdriver_order_ok") return "2f";

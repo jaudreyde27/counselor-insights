@@ -420,3 +420,6 @@ Entry format: timestamp and time zone, author, summary, affected components, ver
 
 ## 2026-11-27 — Claude (with project owner) — R5 review documents and Findings R5 tab in the R4 format
 - Owner: the R5 tabs gave less information than R4's. Rebuilt the sheet tab as **Findings R5** (same layout as Findings R4: headlines, then Area/Test/Check/Scored/Failed/Fail rate/What is going wrong/Example ids/Next step) and made two Drive review docs for the 14 failing transcripts (key, tool output with quotes and interpretations, full transcript, Claude's note, "Your call"): part 1 and part 2 in the Group Prototype folder, linked from column I of the "Failures R5 (28 checks)" tab. `eval/review_doc.py` takes an optional notes file (5th argument). Not pushed.
+
+## 2026-11-27 — Claude (with project owner) — R5 review material for 3c, 3d, 3e (no model run)
+- Owner wants to work on 3c, 3d and 3e. Built: a 3c review doc (the 6 of 15 transcripts that did not fully pass: key notes, transcript, the tool's single quote, the judge's five verdicts and reason), a "Rapid review R5 (3d)" sheet tab (the 47 themes where the judge picked a different theme, grouped by pattern, with a dropdown and a rule column), and a 3e review doc (the 8 once-raised cases with no theme, plus P-3e-10-B). All in Drive/sheet; nothing changed in code. Not pushed.

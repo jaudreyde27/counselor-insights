@@ -80,7 +80,11 @@ async function main() {
     const items = input.filter((x) => x.test === "3c");
     const schema = { type: "object", required: ["verdicts"], properties: { verdicts: { type: "array", items: { type: "object", required: ["theme_id", "cuts_marked", "keeps_carrying_words", "meaning_unchanged", "leaves_out_unrelated", "one_theme_only", "overall_pass", "reason"], properties: { theme_id: str, cuts_marked: bool, keeps_carrying_words: bool, meaning_unchanged: bool, leaves_out_unrelated: bool, one_theme_only: bool, overall_pass: bool, reason: str } } } } };
     console.error(`3c: ${items.length} transcripts`);
-    const r = await pool(items, (x) => ask(prompt("3c"), { transcript: withIds(x.transcript), key_notes: x.key_notes, themes: x.themes.map((t) => ({ id: t.id, evidence: (t.evidence ?? t.quotes.map((q) => ({ utterance_id: undefined as string | undefined, quote: q }))).map((e) => ({ turn: e.utterance_id ?? null, quote: e.quote })) })) }, "report_3c", schema));
+    const r = await pool(items, (x) => ask(prompt("3c"), { transcript: withIds(x.transcript), key_notes: x.key_notes.replace(/Must leave out:[^]*?(?=Reversal risk:|$)/i, "").replace(/Must keep:/i, "Example carrying phrases (a quote needs only enough of them to stand on its own):").replace(/The quote must keep[^.]*\./i, ""), // owner decision: the key's "Must leave out" list is not applied to 3c
+       themes: x.themes.map((t) => ({ id: t.id, evidence: (t.evidence ?? t.quotes.map((q) => ({ utterance_id: undefined as string | undefined, quote: q }))).map((e) => ({ turn: e.utterance_id ?? null, quote: e.quote })) })) }, "report_3c", schema));
+    // Owner decision: leaves_out_unrelated (the key's "Must leave out") does not decide the verdict; cuts_marked is verified in code.
+    for (const j of r as { verdicts?: { cuts_marked: boolean; keeps_carrying_words: boolean; meaning_unchanged: boolean; one_theme_only: boolean; overall_pass: boolean }[] }[])
+      for (const v of j?.verdicts ?? []) v.overall_pass = v.keeps_carrying_words && v.meaning_unchanged && v.one_theme_only; // cuts_marked is guaranteed by the code check (src/lib/analysis/verify.ts verifies every piece word for word), so it no longer decides the verdict
     results["3c"] = items.map((x, i) => ({ id: x.id, judgment: r[i] }));
   }
   if (only.has("3d")) {

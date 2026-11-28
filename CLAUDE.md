@@ -45,7 +45,7 @@ The project owner changed these after the spec was written. Follow this list whe
 
 ## Workflow
 
-- Separate branches and pull requests. Substantive changes need review by another teammate (function, clarity, handling of private data and credentials).
+- Work on a branch and merge to `main` when the project owner says so. No teammate review is required (project owner decision, 2026-11-27); before merging, check function, clarity and the handling of private data and credentials yourself.
 - Do not create accounts, push to a remote or touch AWS unless the project owner asks and is present.
 - The project owner wants to give feedback early and often: stop at the agreed checkpoints and ask before moving on.
 

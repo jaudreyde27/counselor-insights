@@ -464,3 +464,6 @@ Entry format: timestamp and time zone, author, summary, affected components, ver
 ## 2026-11-27 — Claude (with project owner) — default prompt switched to v9
 - Owner approved. `DEFAULT_PROMPT_VERSION` = v9 (`src/lib/analysis/prompts.ts`), `PROMPT_VERSION=9` in `.env.example`, the local `.env` (that one line only) and `infra/lib/app.ts` (the deployed setting; takes effect only when the stack is next deployed, which was NOT done: nothing pushed, AWS not touched). Tests that asserted v5 (`analyze`, `ranking`, `pipeline`) now assert v9.
 - Verification: typecheck clean; tests below. v9 not yet run on any transcript (AWS sign-in expired). Evals keep their own override, and `r5-frozen` still reproduces R5.
+
+## 2026-11-27 — Claude (with project owner) — workflow rule changed: no teammate review required
+- Owner: no teammate review or pull request is needed; changes go to `main` when the owner says so. `CLAUDE.md` and `AGENTS.md` (Workflow) updated; the self-check on function, clarity, private data and credentials stays. Owner asked to push and deploy to production.

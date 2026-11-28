@@ -19,7 +19,7 @@ export const MAIN_VIEW_LIMIT = 3;
  * link that expands the rest in place and collapses again. No link when there are three or fewer. Domain cards
  * appear in the order their top-ranked theme appears. No scores or numbers are shown.
  */
-export function RankedThemes({ items, summaryLabel }: { items: RankedItem[]; summaryLabel: string }) {
+export function RankedThemes({ items }: { items: RankedItem[] }) {
   const [open, setOpen] = useState(false);
   const hiddenCount = Math.max(0, items.length - MAIN_VIEW_LIMIT);
   const shown = open ? items : items.slice(0, MAIN_VIEW_LIMIT);
@@ -33,15 +33,6 @@ export function RankedThemes({ items, summaryLabel }: { items: RankedItem[]; sum
 
   return (
     <div className="space-y-5">
-      <div className="rounded-lg bg-accent-soft p-5">
-        <p className="text-xs font-semibold uppercase tracking-wide text-accent-dark">{summaryLabel}</p>
-        <ul className="mt-3 list-disc space-y-1.5 pl-5 text-sm">
-          {shown.map((t) => (
-            <li key={t.id}>{t.title}</li>
-          ))}
-        </ul>
-      </div>
-
       {cards.map((c) => (
         <div key={c.key} className="rounded-lg border border-line p-5">
           <p className="text-xs font-semibold uppercase tracking-wide text-muted">{c.label}</p>

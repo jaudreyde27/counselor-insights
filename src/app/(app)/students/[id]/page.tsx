@@ -12,7 +12,6 @@ import {
   ProcessingBanner,
   SectionCard,
   SmallCaps,
-  StatusChip,
 } from "@/components/ui";
 import { requireCounselor } from "@/lib/auth";
 import { getCriteria } from "@/lib/criteria";
@@ -68,7 +67,8 @@ export default async function StudentPage({ params }: { params: Promise<{ id: st
       <AddSessionForm studentId={student.id} />
 
       <SectionCard className="@container">
-        <h1 className="text-2xl font-semibold">{student.full_name}</h1>
+        <SmallCaps>Student profile</SmallCaps>
+        <h1 className="mt-1 text-2xl font-semibold">{student.full_name}</h1>
         <dl className="mt-4 grid grid-cols-2 gap-4 text-sm @xl:grid-cols-6">
           {[
             ["School", student.school],
@@ -86,12 +86,6 @@ export default async function StudentPage({ params }: { params: Promise<{ id: st
             </div>
           ))}
         </dl>
-        {student.notes && (
-          <div className="mt-4 border-t border-line pt-3">
-            <SmallCaps>Key notes</SmallCaps>
-            <p className="mt-0.5 whitespace-pre-wrap text-sm">{student.notes}</p>
-          </div>
-        )}
       </SectionCard>
 
       {view.processingStatus && (
@@ -105,20 +99,21 @@ export default async function StudentPage({ params }: { params: Promise<{ id: st
 
       <div className="@container">
       <div className="grid gap-6 @4xl:grid-cols-[3fr_2fr]">
-        {/* ------------------------------------------------ left: student profile */}
-        <SectionCard title="Student profile" className="self-start">
+        {/* ------------------------------------------------ left: surfaced themes */}
+        <div className="space-y-4 self-start">
+          <div>
+            <h2 className="text-lg font-semibold">Surfaced themes</h2>
+            <p className="text-sm text-muted">The main sources of distress from the last two sessions.</p>
+          </div>
           {!latest ? (
             <p className="text-sm text-muted">No analysis yet. Results appear here once a session has been analyzed.</p>
           ) : rankedItems.length === 0 ? (
             <p className="text-sm text-muted">No current themes. None came up in the last two sessions (latest: {formatDate(latest.session_date)}).</p>
           ) : (
-            <RankedThemes
-              items={rankedItems}
-              summaryLabel={`Current themes · latest session ${formatDate(latest.session_date)}`}
-            />
+            <RankedThemes items={rankedItems} />
           )}
           {latest && view.pastThemes.length > 0 && (
-            <details className="mt-5 rounded-lg border border-line p-4">
+            <details className="rounded-lg border border-line p-4">
               <summary className="cursor-pointer text-sm font-semibold">Past themes</summary>
               <ul className="mt-3 divide-y divide-line">
                 {view.pastThemes.map((p) => (
@@ -135,7 +130,7 @@ export default async function StudentPage({ params }: { params: Promise<{ id: st
               </ul>
             </details>
           )}
-        </SectionCard>
+        </div>
 
         {/* ------------------------------------------------ right: recommendations + add session */}
         <div className="space-y-4 self-start">
@@ -195,7 +190,6 @@ export default async function StudentPage({ params }: { params: Promise<{ id: st
                 <span className="flex items-center gap-3">
                   <span className="font-medium">{formatDate(s.session_date)}</span>
                   <span className="text-muted">{s.source === "audio" ? "Audio" : "Pasted transcript"}</span>
-                  <StatusChip status={s.status} />
                 </span>
                 <Link href={`/sessions/${s.id}`} className="font-medium text-accent-dark hover:underline">
                   Open session

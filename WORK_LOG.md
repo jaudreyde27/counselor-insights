@@ -467,3 +467,8 @@ Entry format: timestamp and time zone, author, summary, affected components, ver
 
 ## 2026-11-27 — Claude (with project owner) — workflow rule changed: no teammate review required
 - Owner: no teammate review or pull request is needed; changes go to `main` when the owner says so. `CLAUDE.md` and `AGENTS.md` (Workflow) updated; the self-check on function, clarity, private data and credentials stays. Owner asked to push and deploy to production.
+
+## 2026-11-27 — Claude (with project owner) — pushed to main and deployed to production
+- Owner asked to push and deploy (no more tests first). Pushed `eval-features` to `main` (fast-forward `395d577..fc32f2c`; GitHub's required-check message was bypassed by the owner's permissions) and to its own branch. The Deploy workflow succeeded (image `:latest`, migration 0009, service update).
+- Then ran `cdk deploy` (settings from the live stack: alertEmail, cognitoDomainPrefix `mse203-counseling-dg`, bedrockModelId `us.anthropic.claude-sonnet-4-6`, `-c deployUser=true`; NOT `githubRepo`, which would add a GitHub OIDC role this account blocks). The `cdk diff` showed one change: `PROMPT_VERSION` 3 → 9 (the live site had been on v3, not v5). Result: task definition now has PROMPT_VERSION 9 on `:latest`, `/healthz` 200, 1 of 1 tasks running (one old deployment was still draining at the last check).
+- Not verified: the live pages in a browser, and v9 output on the live site (Bedrock limit). Log entry committed locally only (pushing would start another deploy).

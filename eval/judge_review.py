@@ -31,7 +31,7 @@ def d3c(r):
 rows = [r for r in res.get("3c", []) if r["judgment"] and "verdicts" in r["judgment"]]
 if rows: block("3c shortened quotes", "3c", rows, lambda r: all(v["overall_pass"] for v in r["judgment"]["verdicts"]), d3c)
 rows = res.get("3d", [])
-if rows: block("3d quote supports the theme", "3d", rows, lambda r: r["same_theme"], lambda r: "".join(f"<span class=q>“{e(q)}”</span><br>" for q in quotes_of(r["id"], r["theme_id"])["quotes"]) + f"tool theme: <b>{e(r['tool'])}</b> / judge picked: <b>{e(str(r['picked']))}</b><br>{e(str(r['reason']))}")
+if rows: block("3d quote gives the essence of the theme", "3d", rows, lambda r: r.get("pass"), lambda r: "".join(f"<span class=q>“{e(q)}”</span><br>" for q in quotes_of(r["id"], r["theme_id"])["quotes"]) + f"theme: <b>{e(r['tool'])}</b> / essence {r.get('captures_essence')}, specific {r.get('specific_enough')}, stands alone {r.get('stands_alone')}<br>{e(str(r['reason']))}")
 rows = [r for r in res.get("3e", []) if r["judgment"] and "verdicts" in r["judgment"] and r["judgment"]["verdicts"]]
 def d3e(r):
     return f"Key notes: {e(inp[r['id']]['key_notes'])}" + "".join(f"<p><b>{e(quotes_of(r['id'], x['theme_id'])['title'])}</b>: {e(quotes_of(r['id'], x['theme_id'])['interpretation'])}<br>strength matches {x['strength_matches']}, overclaims {x['overclaims']}: {e(x['reason'])}</p>" for x in r["judgment"]["verdicts"])

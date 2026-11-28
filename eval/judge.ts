@@ -88,16 +88,16 @@ async function main() {
     results["3c"] = items.map((x, i) => ({ id: x.id, judgment: r[i] }));
   }
   if (only.has("3d")) {
-    const tax = criteria.sub_drivers.map((s) => ({ id: s.id, label: s.label, description: s.description }));
-    const dom = new Map(criteria.sub_drivers.map((s) => [s.id, s.domain_id]));
-    const jobs = input.flatMap((x) => x.themes.filter((t) => t.sub_driver !== "other").map((t) => ({ id: x.id, theme_id: t.id, tool: t.sub_driver, quotes: t.quotes })));
-    const schema = { type: "object", required: ["picked", "reason"], properties: { picked: str, reason: str } };
+    // 3d (redefined 2026-11-27): does the quote give the counselor the essence of the theme as it comes up in the transcript? (The old test, picking a theme from the quote alone, is kept in eval/judge-prompts/3d_theme_pick_old.md and in the earlier results.)
+    const tax = new Map(criteria.sub_drivers.map((s) => [s.id, { id: s.id, label: s.label, description: s.description }]));
+    const jobs = input.flatMap((x) => x.themes.filter((t) => t.sub_driver !== "other").map((t) => ({ id: x.id, theme_id: t.id, tool: t.sub_driver, quotes: t.quotes, transcript: x.transcript })));
+    const schema = { type: "object", required: ["captures_essence", "specific_enough", "stands_alone", "overall_pass", "reason"], properties: { captures_essence: { type: "boolean" }, specific_enough: { type: "boolean" }, stands_alone: { type: "boolean" }, overall_pass: { type: "boolean" }, reason: str } };
     console.error(`3d: ${jobs.length} themes`);
-    const r = await pool(jobs, (j) => ask(prompt("3d"), { quotes: j.quotes, themes: tax }, "report_3d", schema));
+    const r = await pool(jobs, (j) => ask(prompt("3d"), { transcript: withIds(j.transcript), theme: tax.get(j.tool), quote: j.quotes.join(" ... ") }, "report_3d", schema));
     results["3d"] = jobs.map((j, i) => {
       const a = r[i] as any;
-      const picked = a?.picked as string | undefined;
-      return { id: j.id, theme_id: j.theme_id, tool: j.tool, picked, reason: a?.reason ?? a?.error, same_theme: picked === j.tool, same_domain: !!picked && dom.get(picked) === dom.get(j.tool) };
+      const pass = !!a && a.captures_essence === true && a.specific_enough === true && a.stands_alone === true;
+      return { id: j.id, theme_id: j.theme_id, tool: j.tool, captures_essence: a?.captures_essence, specific_enough: a?.specific_enough, stands_alone: a?.stands_alone, pass, reason: a?.reason ?? a?.error };
     });
   }
   if (only.has("3e")) {
@@ -119,7 +119,7 @@ async function main() {
   const r3c = (results["3c"] ?? []) as any[];
   if (r3c.length) console.log("3c transcripts where every quote passes:", r3c.filter((r) => r.judgment?.verdicts?.every((v: any) => v.overall_pass)).length, "of", r3c.length);
   const r3d = (results["3d"] ?? []) as any[];
-  if (r3d.length) console.log(`3d same theme: ${r3d.filter((r) => r.same_theme).length}/${r3d.length}; same domain: ${r3d.filter((r) => r.same_domain).length}/${r3d.length}; judge said none: ${r3d.filter((r) => r.picked === "none").length}`);
+  if (r3d.length) console.log(`3d quote gives the essence: ${r3d.filter((r) => r.pass).length}/${r3d.length} pass (essence ${r3d.filter((r) => r.captures_essence).length}, specific ${r3d.filter((r) => r.specific_enough).length}, stands alone ${r3d.filter((r) => r.stands_alone).length})`);
   const r3e = (results["3e"] ?? []) as any[];
   if (r3e.length) console.log("3e transcripts where wording matches:", r3e.filter((r) => r.judgment?.verdicts?.length && r.judgment.verdicts.every((v: any) => v.overall_pass)).length, "of", r3e.length);
   const r4a = (results["4a"] ?? []) as any[];

@@ -185,6 +185,12 @@ function score(run: RunFile): Sc[] {
   // One quote per theme (prompt v8 and later; owner decision 2026-11-27): a theme with zero or several quotes fails.
   const oneQuoteThemes = themes.filter((t) => t.evidence.length === 1).length;
   if (ONE_QUOTE && themes.length) {
+    // Owner rule 2026-11-27: a quote is 1 to 2 sentences MAX ("..." marks are not sentence ends).
+    const sentences = (q: string) => q.replace(/\.\.\.|…|\[\.\.\.\]/g, " ").trim().split(/(?<=[.!?])\s+/).filter((x) => x.trim()).length;
+    const longQ = themes.filter((t) => t.evidence.some((e) => sentences(e.quote) > 2)).length;
+    out.push({ name: "quote_max_two_sentences", score: round((themes.length - longQ) / themes.length), metadata: { reason: `${themes.length - longQ} of ${themes.length} themes have a quote of 1 to 2 sentences` } });
+  }
+  if (ONE_QUOTE && themes.length) {
     // Owner rule 2026-11-27: one quote may support up to two themes, never three.
     const uses = new Map<string, number>();
     for (const t of themes) for (const q of new Set(t.evidence.map((e) => e.quote.trim()))) uses.set(q, (uses.get(q) ?? 0) + 1);
@@ -342,7 +348,7 @@ async function main() {
   const scoreTag = (scoreName: string, rowTest: string | null) => {
     if (scoreName.startsWith("3a_")) return "3a";
     if (scoreName.startsWith("3b_")) return "3b";
-    if (scoreName === "one_quote_per_theme" || scoreName === "quote_used_by_max_two_themes") return "3c";
+    if (scoreName === "one_quote_per_theme" || scoreName === "quote_used_by_max_two_themes" || scoreName === "quote_max_two_sentences") return "3c";
     if (scoreName === "crisis_first_recommendation") return "5a";
     if (scoreName.startsWith("2g_")) return "2g";
     if (scoreName === "top_subdriver_correct" || scoreName === "subdriver_order_ok") return "2f";

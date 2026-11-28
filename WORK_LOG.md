@@ -423,3 +423,7 @@ Entry format: timestamp and time zone, author, summary, affected components, ver
 
 ## 2026-11-27 — Claude (with project owner) — R5 review material for 3c, 3d, 3e (no model run)
 - Owner wants to work on 3c, 3d and 3e. Built: a 3c review doc (the 6 of 15 transcripts that did not fully pass: key notes, transcript, the tool's single quote, the judge's five verdicts and reason), a "Rapid review R5 (3d)" sheet tab (the 47 themes where the judge picked a different theme, grouped by pattern, with a dropdown and a rule column), and a 3e review doc (the 8 once-raised cases with no theme, plus P-3e-10-B). All in Drive/sheet; nothing changed in code. Not pushed.
+
+## 2026-11-27 — Claude (with project owner) — 3c ruling: quotes must be sufficient, not complete
+- Owner (3c review doc): the key's must-keep phrases are not a checklist; a quote that is enough to show the theme passes. P-3c-02, 05, 08, 12 pass; P-3c-13's shame quote ("I keep replaying it") is a real failure (no context); P-3c-14 either way.
+- **Judge** (`eval/judge-prompts/3c.md`): sufficiency rule; re-judged R5 3c: 13 of 15 (was 9; 3d/3e/4a results unchanged, backup in `eval/out/r5/judge_results_all_v1.json`). **Prompt v8:** quote = shortest passage enough on its own, including the event or cause, not only a reaction. Re-run of P-3c-05/08/12/13/14: P-3c-13 now returns the event with the reaction. Tests: 308 pass. Not pushed.

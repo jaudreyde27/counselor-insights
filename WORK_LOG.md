@@ -417,3 +417,6 @@ Entry format: timestamp and time zone, author, summary, affected components, ver
 
 ## 2026-11-27 — Claude (with project owner) — "a crisis flag never replaces the themes" (prompt v8, after R5)
 - Added to `prompts/v8/call1_themes.md`. Checked on 15 transcripts: P-2f-18 now returns financial_strain with its food flag; flagged cases keep their themes and flags. This is a prompt change after the R5 run (tag `r5-frozen`), so R5 stays the baseline for everything else. Not pushed.
+
+## 2026-11-27 — Claude (with project owner) — R5 review documents and Findings R5 tab in the R4 format
+- Owner: the R5 tabs gave less information than R4's. Rebuilt the sheet tab as **Findings R5** (same layout as Findings R4: headlines, then Area/Test/Check/Scored/Failed/Fail rate/What is going wrong/Example ids/Next step) and made two Drive review docs for the 14 failing transcripts (key, tool output with quotes and interpretations, full transcript, Claude's note, "Your call"): part 1 and part 2 in the Group Prototype folder, linked from column I of the "Failures R5 (28 checks)" tab. `eval/review_doc.py` takes an optional notes file (5th argument). Not pushed.

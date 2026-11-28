@@ -3,6 +3,7 @@ Usage: python3 eval/review_doc.py <scores.json> <out folder> <dest.html> [title]
 Fictional data only. Output is under eval/out (git-ignored)."""
 import csv, glob, html, json, sys, collections
 scores_path, out_dir, dest = sys.argv[1:4]
+notes = json.load(open(sys.argv[5])) if len(sys.argv) > 5 else {}  # optional {transcript id: note}
 title = sys.argv[4] if len(sys.argv) > 4 else "Failed checks: expected vs actual vs transcript"
 e = lambda x: html.escape(x, quote=False)
 keys = collections.defaultdict(list)
@@ -24,6 +25,7 @@ p = [f"<html><body><h1>{e(title)}</h1><p>{len(order)} transcripts, {n_checks} fa
 for i in order:
     p.append(f"<h2>{i} (test {fails[i][0]['test']})</h2><p><b>Failed checks</b></p><ul>" +
              "".join(f"<li>{e(s['score_name'])}: {e(s['reason'])}</li>" for s in fails[i]) + "</ul>")
+    if notes.get(i): p.append(f"<p><b>Claude's note:</b> {e(notes[i])}</p>")
     p.append("<p><b>Key (expected)</b></p>")
     for k in keys.get(i, []):
         p.append("<ul>" + "".join(f"<li>{e(a)}: {e(b)}</li>" for a, b in k.items() if a != "transcript_id") + "</ul>")

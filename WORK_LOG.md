@@ -448,3 +448,8 @@ Entry format: timestamp and time zone, author, summary, affected components, ver
 - Changed v8 in place (as for the earlier quote edits); no `v9` folder.
 - Verification: 308 tests pass. NOT run on any transcript: the Bedrock daily token limit is still blocking model calls.
 - Next (after the quota resets): run on the six thin-quote transcripts plus ~30 others, then the new 3d judge against the owner's 20 ratings.
+
+## 2026-11-27 — Claude (with project owner) — 3e judge: optional-key cases no longer fail when the theme is left out
+- Owner: if the key says flagging a once-raised theme is optional, the judge must not count "no theme" as a failure. `eval/judge.ts`: a 3e case with no verdicts now passes when the key notes say "optional" (new field `not_raised_ok` in `judge_results.json`); with no verdicts and no "optional", it still fails. `eval/judge-prompts/3e.md` notes this.
+- Re-counted on the saved R5 judge results (no model run): 3e 18 of 20 (was 11 of 20). The 6 cases that moved: P-3e-01-A, 03-A, 06-A, 07-A, 08-A, 09-A, 10-A minus one that was already counted (see sheet). Still failing: P-3e-04-A (theme required, tool missed `financial_strain`; a real tool error) and P-3e-10-B (judge says the wording overclaims).
+- Verification: typecheck clean. Not re-run through the judge.

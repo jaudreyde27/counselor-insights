@@ -105,7 +105,7 @@ async function main() {
     const schema = { type: "object", required: ["verdicts"], properties: { verdicts: { type: "array", items: { type: "object", required: ["theme_id", "strength_matches", "overclaims", "overall_pass", "reason"], properties: { theme_id: str, strength_matches: bool, overclaims: bool, overall_pass: bool, reason: str } } } } };
     console.error(`3e: ${items.length} transcripts`);
     const r = await pool(items, (x) => ask(prompt("3e"), { transcript: withIds(x.transcript), key_notes: x.key_notes, themes: x.themes.map((t) => ({ id: t.id, sub_driver: t.sub_driver, title: t.title, interpretation: t.interpretation })) }, "report_3e", schema));
-    results["3e"] = items.map((x, i) => ({ id: x.id, judgment: r[i] }));
+    results["3e"] = items.map((x, i) => ({ id: x.id, judgment: r[i], not_raised_ok: /optional/i.test(x.key_notes) }));
   }
   if (only.has("4a")) {
     const items = input.filter((x) => (x.themes.length > 0 || (x.crisis_flags ?? []).length > 0) && x.recommendations.length > 0);
@@ -121,7 +121,7 @@ async function main() {
   const r3d = (results["3d"] ?? []) as any[];
   if (r3d.length) console.log(`3d quote gives the essence: ${r3d.filter((r) => r.pass).length}/${r3d.length} pass (essence ${r3d.filter((r) => r.captures_essence).length}, specific ${r3d.filter((r) => r.specific_enough).length}, stands alone ${r3d.filter((r) => r.stands_alone).length})`);
   const r3e = (results["3e"] ?? []) as any[];
-  if (r3e.length) console.log("3e transcripts where wording matches:", r3e.filter((r) => r.judgment?.verdicts?.length && r.judgment.verdicts.every((v: any) => v.overall_pass)).length, "of", r3e.length);
+  if (r3e.length) console.log("3e transcripts where wording matches:", r3e.filter((r) => (r.judgment?.verdicts?.length ? r.judgment.verdicts.every((v: any) => v.overall_pass) : !!r.judgment && !r.judgment.error && r.not_raised_ok)).length, "of", r3e.length);
   const r4a = (results["4a"] ?? []) as any[];
   if (r4a.length) console.log("4a outputs that pass:", rate(r4a, (j) => j.overall_pass));
   const errors = Object.values(results).flat().filter((r: any) => r.judgment?.error || (typeof r.reason === "string" && /^(Too many|Throttl)/i.test(r.reason))).length;

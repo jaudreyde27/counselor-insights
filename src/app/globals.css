@@ -10,6 +10,8 @@
   --color-accent: #e8702a;
   --color-accent-dark: #c85a1b;
   --color-accent-soft: #fdf1e8;
+  /* a warm system serif for display headings: no download, so it also works offline and in the deployed build */
+  --font-display: ui-serif, "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
   --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
 

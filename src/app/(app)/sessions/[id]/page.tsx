@@ -2,16 +2,8 @@ import { notFound } from "next/navigation";
 import { checkStatusAction, rerunAnalysisAction } from "@/app/actions";
 import { AutoRefresh } from "@/components/AutoRefresh";
 import { ConfirmButton } from "@/components/ConfirmButton";
-import {
-  BackLink,
-  Chip,
-  Evidence,
-  ProcessingBanner,
-  SectionCard,
-  SmallCaps,
-  StatusChip,
-  secondaryButton,
-} from "@/components/ui";
+import { SessionWorkspace } from "@/components/SessionWorkspace";
+import { BackLink, ProcessingBanner, StatusChip, secondaryButton } from "@/components/ui";
 import { requireCounselor } from "@/lib/auth";
 import { getCriteria } from "@/lib/criteria";
 import { withCounselor } from "@/lib/db";
@@ -44,7 +36,7 @@ export default async function SessionPage({
     <div className="space-y-6">
       <BackLink href={`/students/${s.student_id}`}>{s.student_name}</BackLink>
 
-      <SectionCard>
+      <header>
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex flex-wrap items-center gap-3">
             <h1 className="text-2xl font-semibold">Session · {formatDate(s.session_date)}</h1>
@@ -70,13 +62,13 @@ export default async function SessionPage({
         </div>
         {s.error_message && <p className="mt-3 text-sm text-muted">{s.error_message}</p>}
         {s.run && (
-          <p className="mt-3 text-xs text-muted">
+          <p className="mt-2 text-xs text-muted">
             Analysis run with model {s.run.model_id}, prompt {s.run.prompt_version}, criteria {s.run.criteria_version}.
             {s.run.dropped_quote_count > 0 &&
               ` ${s.run.dropped_quote_count} ${s.run.dropped_quote_count === 1 ? "quote" : "quotes"} could not be matched to the transcript and ${s.run.dropped_quote_count === 1 ? "was" : "were"} removed.`}
           </p>
         )}
-      </SectionCard>
+      </header>
 
       {swapped && (
         <p className="rounded-lg border border-accent/40 bg-accent-soft px-4 py-3 text-sm">
@@ -91,27 +83,19 @@ export default async function SessionPage({
         </>
       )}
 
-      {s.themes.length > 0 && (
-        <SectionCard title="Themes in this session">
-          <div className="divide-y divide-line">
-            {s.themes.map((t) => (
-              <div key={t.id} className="py-5 first:pt-0 last:pb-0">
-                <div className="flex flex-wrap gap-1.5">
-                  <Chip size="md">{criteria.subDriver(t.sub_driver_id)?.label ?? t.other_label ?? "Other"}</Chip>
-                  <Chip size="md">{criteria.domain(t.domain_id)?.label ?? "Other"}</Chip>
-                </div>
-                <h3 className="mt-3 font-semibold">{t.title}</h3>
-                <p className="mt-1.5 text-sm leading-relaxed">{t.interpretation}</p>
-                <Evidence quotes={t.evidence} sessionId={s.id} date={s.session_date} />
-              </div>
-            ))}
-          </div>
-        </SectionCard>
-      )}
-
-      <SectionCard>
-        <div className="mb-3 flex items-center justify-between gap-3">
-          <h2 className="text-lg font-semibold">Transcript</h2>
+      <SessionWorkspace
+        themes={s.themes.map((t) => ({
+          id: t.id,
+          label: criteria.subDriver(t.sub_driver_id)?.label ?? t.other_label ?? "Other",
+          domain: criteria.domain(t.domain_id)?.label ?? "Other",
+          title: t.title,
+          interpretation: t.interpretation,
+          review_status: t.review_status,
+          review_reason: t.review_reason,
+          quotes: t.evidence,
+        }))}
+        lines={s.utterances}
+        transcriptAction={
           <ConfirmButton
             message="Swap who is the counselor and who is the student on every line of this transcript?"
             confirmLabel="Yes, swap"
@@ -122,16 +106,8 @@ export default async function SessionPage({
           >
             Swap speakers
           </ConfirmButton>
-        </div>
-        <ol className="space-y-1">
-          {s.utterances.map((u) => (
-            <li key={u.id} id={`u-${u.idx}`} className="utterance scroll-mt-20 rounded-lg px-3 py-2">
-              <SmallCaps accent={u.speaker === "student"}>{u.speaker === "student" ? "Student" : "Counselor"}</SmallCaps>
-              <p className="mt-0.5 text-sm">{u.text}</p>
-            </li>
-          ))}
-        </ol>
-      </SectionCard>
+        }
+      />
     </div>
   );
 }

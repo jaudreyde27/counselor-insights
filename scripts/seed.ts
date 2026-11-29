@@ -9,6 +9,7 @@ import { runAnalysisForSession } from "../src/lib/analysis/run";
 import { DEV_COUNSELORS } from "../src/lib/auth/dev";
 import { loadCriteria } from "../src/lib/criteria";
 import { createPastedSession } from "../src/lib/data/sessions";
+import { createAppointment, todayPacific } from "../src/lib/data/appointments";
 import { createStudent } from "../src/lib/data/students";
 import { findOrCreateCounselor, getPool, withCounselor } from "../src/lib/db";
 import { MockLlmClient } from "../src/lib/llm/mock";
@@ -69,8 +70,22 @@ async function main() {
 
   const criteria = loadCriteria();
   const llm = new MockLlmClient();
+  // upcoming appointments, a few days out from today, so the calendar and home page have something to show
+  const upcoming = [
+    { name: "Priya Nair", days: 2, time: "11:00", note: "Intake meeting. Ask about housing." },
+    { name: "Sofia Marín", days: 1, time: "10:00", note: "" },
+    { name: "Rahim Hussain", days: 4, time: "14:30", note: "Follow up on job search." },
+    { name: "Daniel Okoye", days: 9, time: "09:00", note: "" },
+  ];
+  const dayFrom = (n: number) => {
+    const d = new Date(todayPacific() + "T12:00:00Z");
+    d.setUTCDate(d.getUTCDate() + n);
+    return d.toISOString().slice(0, 10);
+  };
+  const ids = new Map<string, string>();
   for (const d of DEMO) {
     const studentId = await withCounselor(counselorId, (c) => createStudent(c, counselorId, { ...d.student }));
+    ids.set(d.student.full_name, studentId);
     for (const s of d.sessions) {
       const sessionId = await withCounselor(counselorId, (c) =>
         createPastedSession(c, { counselorId, studentId, sessionDate: s.date, utterances: fixture(s.file) }),
@@ -78,6 +93,10 @@ async function main() {
       const out = await runAnalysisForSession(counselorId, sessionId, { llm, criteria });
       console.log(`  ${d.student.full_name} · ${s.date} · ${s.file} -> ${out.status}`);
     }
+  }
+  for (const a of upcoming) {
+    const studentId = ids.get(a.name)!;
+    await withCounselor(counselorId, (c) => createAppointment(c, counselorId, { studentId, date: dayFrom(a.days), time: a.time, note: a.note }));
   }
   console.log("Done. Start the app with: npm run dev");
 }

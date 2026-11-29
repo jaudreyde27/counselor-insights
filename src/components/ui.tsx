@@ -112,7 +112,7 @@ export function Quote({
   );
 }
 
-/** Quotes sit behind a collapsed "Evidence (N quotes)" summary. */
+/** The first quote is always visible (it is the reason to trust the theme); the rest sit behind a toggle. */
 export function Evidence({
   quotes,
   sessionId,
@@ -122,17 +122,25 @@ export function Evidence({
   sessionId: string;
   date: string;
 }) {
+  if (quotes.length === 0) return null;
+  const [first, ...rest] = quotes;
+  const link = (q: { utterance_idx: number }) => `/sessions/${sessionId}#u-${q.utterance_idx}`;
   return (
-    <details className="mt-4">
-      <summary className="cursor-pointer py-1 text-xs text-muted hover:underline">
-        Evidence ({quotes.length} {quotes.length === 1 ? "quote" : "quotes"})
-      </summary>
-      <div className="mt-3 space-y-3 pb-1">
-        {quotes.map((q, i) => (
-          <Quote key={i} text={q.quote} date={date} href={`/sessions/${sessionId}#u-${q.utterance_idx}`} />
-        ))}
-      </div>
-    </details>
+    <div className="mt-4 space-y-3">
+      <Quote text={first.quote} date={date} href={link(first)} />
+      {rest.length > 0 && (
+        <details>
+          <summary className="cursor-pointer py-1 text-xs text-muted hover:underline">
+            {rest.length} more {rest.length === 1 ? "quote" : "quotes"}
+          </summary>
+          <div className="mt-3 space-y-3 pb-1">
+            {rest.map((q, i) => (
+              <Quote key={i} text={q.quote} date={date} href={link(q)} />
+            ))}
+          </div>
+        </details>
+      )}
+    </div>
   );
 }
 

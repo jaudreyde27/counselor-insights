@@ -12,7 +12,7 @@ const ERRORS: Record<string, string> = {
 };
 
 export default async function LoginPage({ searchParams }: { searchParams: Promise<{ error?: string }> }) {
-  if (await getCurrentCounselor()) redirect("/students");
+  if (await getCurrentCounselor()) redirect("/home");
   const { error } = await searchParams;
   const mode = authMode();
 

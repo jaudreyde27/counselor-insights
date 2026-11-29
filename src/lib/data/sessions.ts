@@ -95,6 +95,8 @@ export interface SessionTheme {
   other_label: string | null;
   title: string;
   interpretation: string;
+  review_status: "accepted" | "rejected" | null;
+  review_reason: string | null;
   evidence: Array<{ quote: string; utterance_idx: number }>;
 }
 
@@ -148,7 +150,7 @@ export async function getSessionView(client: PoolClient, counselorId: string, se
     };
     const t = (
       await client.query(
-        "SELECT id, sub_driver_id, domain_id, other_label, title, interpretation FROM themes WHERE analysis_run_id = $1 ORDER BY position, id",
+        "SELECT id, sub_driver_id, domain_id, other_label, title, interpretation, review_status, review_reason FROM themes WHERE analysis_run_id = $1 ORDER BY position, id",
         [r.id],
       )
     ).rows;

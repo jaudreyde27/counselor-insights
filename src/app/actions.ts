@@ -1,5 +1,6 @@
 "use server";
 
+import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { after } from "next/server";
 import { startAnalysis } from "@/lib/analysis/start";
@@ -7,6 +8,8 @@ import { authMode, requireCounselor, signInDev, signOut } from "@/lib/auth";
 import { cognitoConfig, logoutUrl } from "@/lib/auth/cognito";
 import { withCounselor } from "@/lib/db";
 import { audit } from "@/lib/data/audit";
+import { createAppointment } from "@/lib/data/appointments";
+import { isRejectReason, reviewTheme, type ReviewStatus } from "@/lib/data/reviews";
 import { createAudioSession, createPastedSession } from "@/lib/data/sessions";
 import { createStudent, type StudentInput } from "@/lib/data/students";
 import type { FormState } from "@/lib/form-state";
@@ -72,7 +75,7 @@ const FORM_KEYS = ["full_name", "school", "degree_type", "program_of_study", "co
 
 export async function devSignInAction(formData: FormData): Promise<void> {
   const ok = await signInDev(text(formData, "sub"));
-  redirect(ok ? "/students" : "/login");
+  redirect(ok ? "/home" : "/login");
 }
 
 export async function signOutAction(): Promise<void> {
@@ -240,4 +243,41 @@ export async function rerunAnalysisAction(formData: FormData): Promise<void> {
   if (plan === "transcribe") after(() => startTranscription(c.id, sessionId, defaultAudioDeps()).then(() => undefined));
   if (plan === "analyze") after(() => startAnalysis(c.id, sessionId));
   redirect(`/sessions/${sessionId}`);
+}
+
+// ------------------------------------------------------------------ theme review
+
+/** Accept, reject (with a reason) or clear the counselor's review of one theme. */
+export async function reviewThemeAction(formData: FormData): Promise<{ ok: boolean }> {
+  const c = await requireCounselor();
+  const themeId = idOf(formData, "theme_id");
+  const choice = text(formData, "status");
+  const reason = text(formData, "reason");
+  if (!themeId || !["accepted", "rejected", "clear"].includes(choice)) return { ok: false };
+  if (choice === "rejected" && !isRejectReason(reason)) return { ok: false };
+  const status: ReviewStatus | null = choice === "clear" ? null : (choice as ReviewStatus);
+  const ok = await withCounselor(c.id, (client) => reviewTheme(client, c.id, themeId, status, status === "rejected" ? reason : null));
+  if (ok) revalidatePath("/", "layout");
+  return { ok };
+}
+
+// ------------------------------------------------------------------ appointments
+
+const TIME = /^([01]\d|2[0-3]):[0-5]\d$/;
+
+export async function createAppointmentAction(_prev: FormState, formData: FormData): Promise<FormState> {
+  const c = await requireCounselor();
+  const values = keep(formData, ["student_id", "date", "time", "note"]);
+  const studentId = idOf(formData, "student_id");
+  const date = text(formData, "date");
+  const time = text(formData, "time");
+  const note = text(formData, "note");
+  if (!studentId) return { error: "Choose a student.", values };
+  if (!validDate(date)) return { error: "Enter a valid date.", values };
+  if (!TIME.test(time)) return { error: "Enter a valid time.", values };
+  if (note.length > 500) return { error: "The note is too long (500 characters at most).", values };
+
+  const id = await withCounselor(c.id, (client) => createAppointment(client, c.id, { studentId, date, time, note }));
+  if (!id) return { error: "Student not found.", values };
+  redirect(`/calendar?m=${date.slice(0, 7)}&open=${id}`);
 }

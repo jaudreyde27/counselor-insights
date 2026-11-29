@@ -170,7 +170,7 @@ describe("finishing sign-in (against the fake provider)", () => {
     const token = mint();
     const res = await finishLogin(callback(), cfg, { verify, fetchFn: idp(token, calls), env: { NODE_ENV: "production" } as never });
 
-    expect(new URL(res.headers.get("location")!).pathname).toBe("/students");
+    expect(new URL(res.headers.get("location")!).pathname).toBe("/home");
     expect(new URL(res.headers.get("location")!).origin).toBe("https://studentcounseling.persimmon-care.com"); // not the request's own (internal) address
     expect(calls).toHaveLength(1);
     expect(calls[0].url).toBe(`${cfg.domain}/oauth2/token`);

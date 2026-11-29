@@ -1,0 +1,98 @@
+import type { PoolClient } from "pg";
+import { audit } from "./audit";
+
+export type ReviewStatus = "accepted" | "rejected";
+
+/** Why a theme was rejected. Fixed list so the answers can be counted later. */
+export const REJECT_REASONS = [
+  { value: "wrong_label", label: "Wrong label" },
+  { value: "quote_does_not_support", label: "Quote doesn't support it" },
+  { value: "too_strong", label: "Too strong or clinical" },
+  { value: "not_accurate", label: "Not what the student said" },
+  { value: "other", label: "Other" },
+] as const;
+
+export const isRejectReason = (v: string) => REJECT_REASONS.some((r) => r.value === v);
+
+/** Sets (or clears, with status null) the counselor's review of one theme. Returns false if the theme is not theirs. */
+export async function reviewTheme(
+  client: PoolClient,
+  counselorId: string,
+  themeId: string,
+  status: ReviewStatus | null,
+  reason: string | null,
+): Promise<boolean> {
+  const { rows } = await client.query<{ session_id: string; student_id: string }>(
+    `UPDATE themes t
+        SET review_status = $2,
+            review_reason = CASE WHEN $2 = 'rejected' THEN $3 ELSE NULL END,
+            reviewed_at   = CASE WHEN $2 IS NULL THEN NULL ELSE now() END
+       FROM sessions s
+      WHERE t.id = $1 AND s.id = t.session_id
+      RETURNING t.session_id, s.student_id`,
+    [themeId, status, reason],
+  );
+  if (rows.length === 0) return false;
+  await audit(client, counselorId, "review_theme", { studentId: rows[0].student_id, sessionId: rows[0].session_id });
+  return true;
+}
+
+export interface ReviewQueueItem {
+  sessionId: string;
+  sessionDate: string;
+  studentId: string;
+  studentName: string;
+  pending: number;
+  total: number;
+  themes: Array<{ title: string; review: ReviewStatus | null }>;
+}
+
+export interface ReviewQueue {
+  items: ReviewQueueItem[];
+  pendingTotal: number;
+  accepted: number;
+  rejected: number;
+}
+
+/** Sessions whose current analysis still has unreviewed themes, newest first, plus overall counts. */
+export async function getReviewQueue(client: PoolClient): Promise<ReviewQueue> {
+  const { rows } = await client.query<{
+    session_id: string;
+    session_date: string;
+    student_id: string;
+    student_name: string;
+    pending: number;
+    accepted: number;
+    rejected: number;
+    total: number;
+    themes: Array<{ title: string; review: ReviewStatus | null }>;
+  }>(
+    `SELECT s.id AS session_id, to_char(s.session_date,'YYYY-MM-DD') AS session_date, st.id AS student_id, st.full_name AS student_name,
+            count(*) FILTER (WHERE t.review_status IS NULL)::int AS pending,
+            count(*) FILTER (WHERE t.review_status = 'accepted')::int AS accepted,
+            count(*) FILTER (WHERE t.review_status = 'rejected')::int AS rejected,
+            count(*)::int AS total,
+            json_agg(json_build_object('title', t.title, 'review', t.review_status) ORDER BY t.position, t.id) AS themes
+       FROM sessions s
+       JOIN students st ON st.id = s.student_id
+       JOIN themes t ON t.analysis_run_id = s.current_analysis_run_id
+      GROUP BY s.id, st.id
+      ORDER BY s.session_date DESC, s.created_at DESC`,
+  );
+  return {
+    items: rows
+      .filter((r) => r.pending > 0)
+      .map((r) => ({ sessionId: r.session_id, sessionDate: r.session_date, studentId: r.student_id, studentName: r.student_name, pending: r.pending, total: r.total, themes: r.themes })),
+    pendingTotal: rows.reduce((n, r) => n + r.pending, 0),
+    accepted: rows.reduce((n, r) => n + r.accepted, 0),
+    rejected: rows.reduce((n, r) => n + r.rejected, 0),
+  };
+}
+
+/** Number of themes waiting for review, for the badge on the Review tab. */
+export async function countPendingReviews(client: PoolClient): Promise<number> {
+  const { rows } = await client.query<{ n: number }>(
+    `SELECT count(*)::int AS n FROM themes t JOIN sessions s ON s.current_analysis_run_id = t.analysis_run_id WHERE t.review_status IS NULL`,
+  );
+  return rows[0].n;
+}

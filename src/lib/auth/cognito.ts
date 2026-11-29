@@ -215,7 +215,7 @@ export async function finishLogin(request: NextRequest, cfg: CognitoConfig, deps
   const maxAge = exp - Math.floor(Date.now() / 1000);
   if (!session || !idToken || maxAge <= 0) return back(cfg, "failed");
 
-  const res = NextResponse.redirect(publicUrl(cfg, "/students"));
+  const res = NextResponse.redirect(publicUrl(cfg, "/home"));
   res.cookies.set(SESSION_COOKIE, idToken, {
     httpOnly: true,
     sameSite: "lax",

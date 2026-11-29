@@ -1,0 +1,26 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "How are things with money?"
+ },
+ {
+  "speaker": "student",
+  "text": "I used to think money wasn't going to be a problem. I saved for two years before I came, and I thought I was fine. But the exchange rate moved and the savings are almost gone, so now I'm really worried about next semester."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That helps me understand the situation better. That's a big change from what you planned. When did you notice it?"
+ },
+ {
+  "speaker": "student",
+  "text": "In September, when I paid the second installment."
+ },
+ {
+  "speaker": "counselor",
+  "text": "I appreciate you being open about that. Is there a number you need to reach by January?"
+ },
+ {
+  "speaker": "student",
+  "text": "About four thousand, I think."
+ }
+]

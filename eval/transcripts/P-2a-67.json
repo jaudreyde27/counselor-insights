@@ -1,0 +1,26 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "What did you do over the weekend?"
+ },
+ {
+  "speaker": "student",
+  "text": "I stayed home. Someone invited me to the movies but I said I was busy. I made a big pot of rice and beans, I eat it for three days. It's fine, it's cheap."
+ },
+ {
+  "speaker": "counselor",
+  "text": "Thank you for explaining that. How do you decide what to spend on? Take your time with it."
+ },
+ {
+  "speaker": "student",
+  "text": "I check every price, even for a coffee. I use the apps that give coupons. I walk forty minutes to campus instead of taking the bus, that's about seventy dollars a month. I counted."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That sounds like you're working hard to stretch things. What has that been like day to day?"
+ },
+ {
+  "speaker": "student",
+  "text": "I am. Last month I had eleven dollars left on the last day. I try not to think about what happens if something unexpected comes up."
+ }
+]

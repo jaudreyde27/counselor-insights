@@ -1,0 +1,26 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "How did the midterm go? You said you were worried."
+ },
+ {
+  "speaker": "student",
+  "text": "I failed it. I got a forty. I studied for two weeks and still failed. I'm terrified of failing the whole course."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That sounds really hard. What is going through your mind? What has that been like day to day?"
+ },
+ {
+  "speaker": "student",
+  "text": "That maybe I'm not smart enough for this program. Everyone else seems to get it."
+ },
+ {
+  "speaker": "counselor",
+  "text": "Okay, I'm following you. What does the next step look like?"
+ },
+ {
+  "speaker": "student",
+  "text": "I'm going to office hours tomorrow. I'm still scared, I can't stop thinking about the final."
+ }
+]

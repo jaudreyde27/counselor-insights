@@ -1,0 +1,34 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "How are you settling in after the first few weeks?"
+ },
+ {
+  "speaker": "student",
+  "text": "Honestly it's lonely. I eat alone almost every day and I don't know anyone here yet. On weekends I stay in my room and nobody messages me."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That sounds hard. Has it been like that since you arrived?"
+ },
+ {
+  "speaker": "student",
+  "text": "Since the first week, yes. I keep thinking I should join something but I never do. I feel like I'm the only one who has no one."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That makes sense, and it's useful to hear. What about the practical side, is anything weighing on you there?"
+ },
+ {
+  "speaker": "student",
+  "text": "Money, a bit. Rent is more than I expected and my scholarship doesn't cover living costs, so I count every dollar."
+ },
+ {
+  "speaker": "counselor",
+  "text": "Thank you for telling me. Is there anything else you wanted to bring up today?"
+ },
+ {
+  "speaker": "student",
+  "text": "No, that's it for now. Thanks."
+ }
+]

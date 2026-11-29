@@ -1,0 +1,34 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "How have the last two weeks been?"
+ },
+ {
+  "speaker": "student",
+  "text": "Stressful because of money. After rent I have about thirty dollars a week and I skipped buying the textbooks, I'm using the library copies."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That sounds like a hard way to manage. What else has it affected?"
+ },
+ {
+  "speaker": "student",
+  "text": "I skipped the department lunch because it costs fifteen dollars. And my tuition installment is due on the fifteenth and I don't have it."
+ },
+ {
+  "speaker": "counselor",
+  "text": "Thank you for explaining that. Have you been in touch with financial aid?"
+ },
+ {
+  "speaker": "student",
+  "text": "Once, they said there's a limit on how many hours I can work so I can't earn more. I don't know what else to do."
+ },
+ {
+  "speaker": "counselor",
+  "text": "I can see why that would be hard to work out. Let's go through your options one by one. Would that be useful?"
+ },
+ {
+  "speaker": "student",
+  "text": "Yes, okay, thank you."
+ }
+]

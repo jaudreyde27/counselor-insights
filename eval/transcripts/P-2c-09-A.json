@@ -1,0 +1,26 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "Anything new on your end this week?"
+ },
+ {
+  "speaker": "student",
+  "text": "I figured out the laundry app, it took me a couple of tries to load the card. It was confusing at first but now it works."
+ },
+ {
+  "speaker": "counselor",
+  "text": "Thank you for explaining that. Good. How is your move to the new apartment?"
+ },
+ {
+  "speaker": "student",
+  "text": "Almost done. I'm going to pick up the keys on Friday."
+ },
+ {
+  "speaker": "counselor",
+  "text": "I can see why that would be hard to work out. Do you need help with anything for the lease?"
+ },
+ {
+  "speaker": "student",
+  "text": "No, my roommate already read it with me."
+ }
+]

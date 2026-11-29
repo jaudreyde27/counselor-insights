@@ -1,0 +1,34 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "How has your week been?"
+ },
+ {
+  "speaker": "student",
+  "text": "I'm so embarrassed. I put the wrong name on a slide and everyone saw, I wanted to disappear, I can't stop thinking about it."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That sounds mortifying. What else? Tell me as much or as little as you want about it."
+ },
+ {
+  "speaker": "student",
+  "text": "I feel like I'm so stupid. I keep replaying it."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That helps me understand the situation better. Anything else? I'd like to understand what that has been like for you."
+ },
+ {
+  "speaker": "student",
+  "text": "My work permission doesn't allow the internship, so I'm going to lose the offer. Not much to do about it."
+ },
+ {
+  "speaker": "counselor",
+  "text": "I appreciate you being open about that. What does that mean for you?"
+ },
+ {
+  "speaker": "student",
+  "text": "No internship, no income this summer. That's how it is, the rule is the rule."
+ }
+]

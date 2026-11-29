@@ -1,0 +1,34 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "What are the main challenges at the moment?"
+ },
+ {
+  "speaker": "student",
+  "text": "My English. I can't speak fast enough in class and I miss what people say."
+ },
+ {
+  "speaker": "counselor",
+  "text": "I appreciate you being open about that. What else? What has that been like day to day?"
+ },
+ {
+  "speaker": "student",
+  "text": "Finding a job. Most postings say they can't sponsor, so I get filtered out. I have sent sixty applications."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That makes sense, and it's useful to hear. How does the English issue play out?"
+ },
+ {
+  "speaker": "student",
+  "text": "I stay silent in discussion, my participation grade is low and I can't network at events."
+ },
+ {
+  "speaker": "counselor",
+  "text": "Okay, I'm following you. And the applications? Tell me as much or as little as you want about it."
+ },
+ {
+  "speaker": "student",
+  "text": "Two interviews, both ended when they asked about authorization. I'm running out of time before graduation."
+ }
+]

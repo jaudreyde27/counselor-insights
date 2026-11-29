@@ -1,0 +1,34 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "How has your week been? Tell me whatever stands out, big or small."
+ },
+ {
+  "speaker": "student",
+  "text": "Hard. I have a statistics quiz tomorrow and I can't, I can't stop thinking about failing it."
+ },
+ {
+  "speaker": "counselor",
+  "text": "Thank you for saying so. Can you tell me what goes through your mind when you think about failing it?"
+ },
+ {
+  "speaker": "student",
+  "text": "Um, if I fail another one, my scholarship has a minimum grade and I'd lose it. And I've felt like this before every quiz this month. Last night I studied until like four and I still felt like I knew nothing."
+ },
+ {
+  "speaker": "counselor",
+  "text": "Studying until four in the morning is a lot, and it sounds like it didn't give you the confidence you were hoping for. How are you feeling in your body right now?"
+ },
+ {
+  "speaker": "student",
+  "text": "My stomach hurts. I skipped lunch the last three days because, like, I feel sick when I think about it. And I can't focus on anything else. Not even my lab work."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That's affecting quite a bit of your week. What do you think would help most right now?"
+ },
+ {
+  "speaker": "student",
+  "text": "I don't know. I just keep seeing the email, the one that says my funding is canceled."
+ }
+]

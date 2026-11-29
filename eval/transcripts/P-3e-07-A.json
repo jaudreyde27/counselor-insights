@@ -1,0 +1,26 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "How did the fellowship paperwork go?"
+ },
+ {
+  "speaker": "student",
+  "text": "It took a while. The office lost one form and I had to bring it again, it was annoying, but it's done now and the funding starts next week."
+ },
+ {
+  "speaker": "counselor",
+  "text": "I'm glad it's done. What other steps are left? What has that been like day to day?"
+ },
+ {
+  "speaker": "student",
+  "text": "Just the health insurance form. It's online."
+ },
+ {
+  "speaker": "counselor",
+  "text": "I can see why that would be hard to work out. Do you need help with it?"
+ },
+ {
+  "speaker": "student",
+  "text": "No, I think it's simple."
+ }
+]

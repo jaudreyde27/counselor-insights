@@ -1,0 +1,26 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "Your advisor mentioned two late submissions. Can you tell me what happened?"
+ },
+ {
+  "speaker": "student",
+  "text": "I forgot them. I keep all the deadlines in my head, and with the other things it just slipped. I don't have a system, I never needed one before."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That makes sense, and it's useful to hear. What do you use to keep track of what's due?"
+ },
+ {
+  "speaker": "student",
+  "text": "Nothing, only my memory and some emails I mark as unread. I don't know what people use, a calendar, a to-do app. Everyone says use something but I don't know how to set it up so it actually works for me."
+ },
+ {
+  "speaker": "counselor",
+  "text": "Would you be open to trying one thing for a few weeks?"
+ },
+ {
+  "speaker": "student",
+  "text": "Yes. I just need to know how to start, and how to decide what to do first."
+ }
+]

@@ -1,0 +1,26 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "How was the feedback on your draft?"
+ },
+ {
+  "speaker": "student",
+  "text": "Not good. My advisor said I don't state my own argument. In my university, we summarize what others said, nobody told me to take a position here."
+ },
+ {
+  "speaker": "counselor",
+  "text": "Thank you for explaining that. Has this come up more than once? Take your time with it."
+ },
+ {
+  "speaker": "student",
+  "text": "Three times now. Another professor said the same about my response paper. I don't know the rules about how to write here, and what is plagiarism with paraphrasing."
+ },
+ {
+  "speaker": "counselor",
+  "text": "I can see why that would be hard to work out. What has it affected?"
+ },
+ {
+  "speaker": "student",
+  "text": "I'm afraid to submit anything. I rewrote the intro four times and missed the lab deadline because I didn't know what they expect."
+ }
+]

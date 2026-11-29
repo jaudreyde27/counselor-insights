@@ -1,0 +1,26 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "How has your workload been?"
+ },
+ {
+  "speaker": "student",
+  "text": "Heavy. Three finals, a thesis chapter and two jobs, and I sleep about four hours. I'm exhausted."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That sounds like a lot to carry. How long has it been like this?"
+ },
+ {
+  "speaker": "student",
+  "text": "Since September. I fall asleep in the library every day and I forgot my own meeting last week."
+ },
+ {
+  "speaker": "counselor",
+  "text": "Okay, I'm following you. What would help? I'd like to understand what that has been like for you."
+ },
+ {
+  "speaker": "student",
+  "text": "A break, honestly. I don't know when I will get one."
+ }
+]

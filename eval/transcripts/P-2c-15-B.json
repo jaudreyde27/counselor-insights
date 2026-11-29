@@ -1,0 +1,26 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "How are the applications going?"
+ },
+ {
+  "speaker": "student",
+  "text": "Not good. I applied to sixty jobs and got two interviews. Most postings say they can't sponsor, or the system rejects me when I put my work authorization."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That makes sense, and it's useful to hear. When did that start? Tell me as much or as little as you want about it."
+ },
+ {
+  "speaker": "student",
+  "text": "Since September. Every week it's the same, the form asks if I need sponsorship and then I get an automatic rejection."
+ },
+ {
+  "speaker": "counselor",
+  "text": "Okay, I'm following you. How is it affecting you? I'd like to understand what that has been like for you."
+ },
+ {
+  "speaker": "student",
+  "text": "I spend every night on applications. I've stopped going to classes some days, and I wonder if I should apply in my home country."
+ }
+]

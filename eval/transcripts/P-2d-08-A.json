@@ -1,0 +1,26 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "How are your classmates doing, from what you hear?"
+ },
+ {
+  "speaker": "student",
+  "text": "Some of them are struggling with money, my friend Rahim said he can't pay his rent this month. I told him about the emergency fund. For me it's fine, my scholarship covers most and I save a bit."
+ },
+ {
+  "speaker": "counselor",
+  "text": "Thank you for explaining that. That's generous of you. How are you managing your own budget?"
+ },
+ {
+  "speaker": "student",
+  "text": "I have a spreadsheet and it works. I had enough left for the winter coat too."
+ },
+ {
+  "speaker": "counselor",
+  "text": "I can see why that would be hard to work out. Good. Is there anything else you want to plan?"
+ },
+ {
+  "speaker": "student",
+  "text": "Just the summer internship."
+ }
+]

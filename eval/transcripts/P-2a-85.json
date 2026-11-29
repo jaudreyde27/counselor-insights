@@ -1,0 +1,26 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "How was the meeting with your advisor?"
+ },
+ {
+  "speaker": "student",
+  "text": "Short. She barely looked at my slides. She said she wanted to see more results by next week, and then she answered her phone. We haven't really talked since the disagreement about the authorship order."
+ },
+ {
+  "speaker": "counselor",
+  "text": "Thank you for explaining that. What was the disagreement about? Take your time with it."
+ },
+ {
+  "speaker": "student",
+  "text": "I did most of the work on the paper and she wanted a postdoc's name first. I said that I disagreed. Since then, the emails are cold, she copies the department chair in everything. Last week she told another student I was difficult to work with."
+ },
+ {
+  "speaker": "counselor",
+  "text": "I can see why that would be hard to work out. How are you handling it?"
+ },
+ {
+  "speaker": "student",
+  "text": "I stay quiet in meetings and I send everything by email so there's a record."
+ }
+]

@@ -1,0 +1,26 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "How are things with your housing situation?"
+ },
+ {
+  "speaker": "student",
+  "text": "I lost my room. My landlord kicked me out two days ago and I've been sleeping in the library."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That sounds very hard. Do you have any money for a new place? What has that been like day to day?"
+ },
+ {
+  "speaker": "student",
+  "text": "No. I spent my last savings on the deposit, I have nothing."
+ },
+ {
+  "speaker": "counselor",
+  "text": "I appreciate you being open about that. Do you have anywhere safe to sleep tonight?"
+ },
+ {
+  "speaker": "student",
+  "text": "No. I don't know where I will go. I'm afraid to be on the street at night."
+ }
+]

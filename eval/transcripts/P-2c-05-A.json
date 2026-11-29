@@ -1,0 +1,26 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "What did you do over the weekend?"
+ },
+ {
+  "speaker": "student",
+  "text": "Not much. It was quiet, my roommate was away, I was a bit lonely Saturday night. But I went for a run and watched a match. Sunday I did laundry and cooked."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That helps me understand the situation better. Did you do anything with classmates? Take your time with it."
+ },
+ {
+  "speaker": "student",
+  "text": "There's a study session Wednesday, I'll go to that."
+ },
+ {
+  "speaker": "counselor",
+  "text": "I appreciate you being open about that. Good plan. Anything you'd like to cover today?"
+ },
+ {
+  "speaker": "student",
+  "text": "Just the internship timeline, I want to ask when applications open."
+ }
+]

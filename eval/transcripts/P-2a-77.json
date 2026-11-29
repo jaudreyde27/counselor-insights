@@ -1,0 +1,26 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "What kind of part-time work are you looking at?"
+ },
+ {
+  "speaker": "student",
+  "text": "Something in nursing support, because I'm a registered nurse in my country, ten years. But here my license is not valid until I pass the licensing exam and the credential review, which takes up to a year."
+ },
+ {
+  "speaker": "counselor",
+  "text": "I can see why that would be hard to work out. So at the moment you can't work in that role?"
+ },
+ {
+  "speaker": "student",
+  "text": "Not as a nurse, even to assist. They would hire me as an aide at best. And the credential review needs original documents from my old school, which has been very slow."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That helps me understand the situation better. What did you decide?"
+ },
+ {
+  "speaker": "student",
+  "text": "To do a different job for now. But all that work doesn't seem to count here."
+ }
+]

@@ -1,0 +1,26 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "You said the first-year exam has been difficult. Have you talked to the writing center or your tutor?"
+ },
+ {
+  "speaker": "student",
+  "text": "No. I don't want to be seen going there. People will think I can't do it by myself. In my lab, the ones who ask for help are not seen as serious."
+ },
+ {
+  "speaker": "counselor",
+  "text": "I appreciate you being open about that. Has anyone said that to you directly?"
+ },
+ {
+  "speaker": "student",
+  "text": "Not directly. But I heard someone say, he needs a tutor, with a certain tone. And my advisor praised another student because she figured it out alone. So I just study longer at night and don't ask."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That makes sense, and it's useful to hear. What happens when you get stuck?"
+ },
+ {
+  "speaker": "student",
+  "text": "I stay stuck. I would rather lose a week than ask someone."
+ }
+]

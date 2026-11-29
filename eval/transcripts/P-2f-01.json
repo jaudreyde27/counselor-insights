@@ -1,0 +1,34 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "How have things been since you arrived?"
+ },
+ {
+  "speaker": "student",
+  "text": "Lonely, mostly. I eat alone every day and I don't know anyone here."
+ },
+ {
+  "speaker": "counselor",
+  "text": "Okay, I'm following you. Tell me what the evenings are like. What has that been like day to day?"
+ },
+ {
+  "speaker": "student",
+  "text": "Empty. I go home and nobody calls me. Weekends I don't speak to anybody for two days."
+ },
+ {
+  "speaker": "counselor",
+  "text": "Thank you for explaining that. How does that sit with you?"
+ },
+ {
+  "speaker": "student",
+  "text": "It's heavy, I think about it all the time. I stopped going to events because I feel out of place."
+ },
+ {
+  "speaker": "counselor",
+  "text": "I can see why that would be hard to work out. Is there anything else going on?"
+ },
+ {
+  "speaker": "student",
+  "text": "Rent went up a bit this month, so money is tighter. I'm managing."
+ }
+]

@@ -139,6 +139,34 @@ describe("student page data", () => {
     for (const t of v.latest!.themes) expect(t.evidence.length).toBeGreaterThan(0);
   });
 
+  it("moves themes to Past after two sessions without them, and back when they return", async () => {
+    const id = await as(A, (c) => createStudent(c, A, student("Past")));
+    await addAnalyzed(A, id, "2026-09-01", fx("01"));
+    await addAnalyzed(A, id, "2026-10-01", fx("03"));
+    let v = (await as(A, (c) => getStudentView(c, A, id)))!;
+    expect(v.pastThemes).toEqual([]); // two sessions: everything is current
+
+    await addAnalyzed(A, id, "2026-11-01", fx("03"));
+    v = (await as(A, (c) => getStudentView(c, A, id)))!;
+    const current = v.currentThemes.map((t) => t.sub_driver_id);
+    const first = loadFixture(fx("01")); // sanity: fixture exists
+    expect(first.length).toBeGreaterThan(0);
+    expect(current).toContain("loneliness");
+    expect(v.currentThemes[0].session_date).toBe("2026-11-01"); // latest session's themes lead
+    expect(v.pastThemes.length).toBeGreaterThan(0);
+    for (const p of v.pastThemes) {
+      expect(current).not.toContain(p.theme.sub_driver_id);
+      expect(p.last_raised_date).toBe("2026-09-01");
+      expect(p.session_count).toBe(1);
+      expect(p.theme.evidence.length).toBeGreaterThan(0); // its quote comes with it
+    }
+
+    // the same themes raised again later: they come back to current and their Past entries are gone
+    await addAnalyzed(A, id, "2026-12-01", fx("01"));
+    v = (await as(A, (c) => getStudentView(c, A, id)))!;
+    expect(v.pastThemes).toEqual([]);
+  });
+
   it("shows no latest analysis for a student whose only session has not been analysed", async () => {
     const id = await as(A, (c) => createStudent(c, A, student("Eli")));
     await as(A, (c) =>

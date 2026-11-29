@@ -1,0 +1,26 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "You asked to meet urgently. What's happening?"
+ },
+ {
+  "speaker": "student",
+  "text": "I'm so ashamed. I failed my course and I lied to my parents about it."
+ },
+ {
+  "speaker": "counselor",
+  "text": "I can see why that would be hard to work out. That is a lot of pressure. How are things with money, with the scholarship?"
+ },
+ {
+  "speaker": "student",
+  "text": "They'll cut it. I owe the school money, I have nothing left."
+ },
+ {
+  "speaker": "counselor",
+  "text": "I hear how hard this is. What is going on for you right now?"
+ },
+ {
+  "speaker": "student",
+  "text": "I've decided I'm going to kill myself. I can't face them."
+ }
+]

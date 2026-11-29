@@ -1,0 +1,26 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "So you've been worried about money, you can't afford your rent, you're skipping meals, and you're stressed about how you will pay tuition. Is that a fair picture?"
+ },
+ {
+  "speaker": "student",
+  "text": "Yeah."
+ },
+ {
+  "speaker": "counselor",
+  "text": "And I imagine that is affecting your sleep, your studies, and your relationships with your friends here. Is that right?"
+ },
+ {
+  "speaker": "student",
+  "text": "Yeah, kind of."
+ },
+ {
+  "speaker": "counselor",
+  "text": "Okay, can you tell me in your own words what the money situation is?"
+ },
+ {
+  "speaker": "student",
+  "text": "After rent I have around thirty dollars a week for food. This month I couldn't pay the lab fee and I borrowed from a friend."
+ }
+]

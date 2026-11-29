@@ -1,0 +1,26 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "What's weighing on you this week?"
+ },
+ {
+  "speaker": "student",
+  "text": "The thesis deadline. If I miss it my advisor will kill me, I'm dead. I'm really panicking, my chest is tight every morning."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That sounds intense. How much is left to do? Take your time with it."
+ },
+ {
+  "speaker": "student",
+  "text": "Two chapters. I wasted last month because I didn't plan well, I always start at the last minute."
+ },
+ {
+  "speaker": "counselor",
+  "text": "Thank you for explaining that. What would help most? What has that been like day to day?"
+ },
+ {
+  "speaker": "student",
+  "text": "A schedule. I know I'll make it, but the panic is hard. I'm so scared I won't finish."
+ }
+]

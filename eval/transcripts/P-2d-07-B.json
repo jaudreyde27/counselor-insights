@@ -1,0 +1,26 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "How are you finding the classes in English?"
+ },
+ {
+  "speaker": "student",
+  "text": "I'm struggling with the language. I can't follow the lectures when people speak fast, I, I miss half, and in seminars I can't say what I think."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That sounds frustrating. How often does it happen? Take your time with it."
+ },
+ {
+  "speaker": "student",
+  "text": "Every class. Last week I understood the reading but not the discussion about it, so I stayed silent."
+ },
+ {
+  "speaker": "counselor",
+  "text": "Thank you for explaining that. How does that affect your work? What has that been like day to day?"
+ },
+ {
+  "speaker": "student",
+  "text": "My participation grade is low and I write my answers in my language first, then translate. It takes forever."
+ }
+]

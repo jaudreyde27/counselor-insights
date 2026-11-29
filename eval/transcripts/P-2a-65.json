@@ -1,0 +1,26 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "Tell me what you are planning for the summer."
+ },
+ {
+  "speaker": "student",
+  "text": "I wanted to go home for six weeks, but my fellowship says I have to do the paid research placement in the department for the whole summer, or I lose next year's award."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That makes sense, and it's useful to hear. Is that written in the fellowship terms?"
+ },
+ {
+  "speaker": "student",
+  "text": "Yes, in the second page, the placement is required. I signed it. So I can't leave for more than a week. My family is expecting me, but it's just the condition."
+ },
+ {
+  "speaker": "counselor",
+  "text": "Okay, I'm following you. Have you talked to the program office about it? Tell me as much or as little as you want about it."
+ },
+ {
+  "speaker": "student",
+  "text": "They said no changes. The rule applies to everyone."
+ }
+]

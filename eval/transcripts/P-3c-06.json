@@ -1,0 +1,26 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "What would you like to talk about today?"
+ },
+ {
+  "speaker": "student",
+  "text": "I feel pretty alone here, I eat most meals by myself and nobody texts me on weekends. And separately, my work permission only covers on-campus jobs and the lab position I really want is off campus, so I can't even apply."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That helps me understand the situation better. Let's take those one at a time. What are the weekends like?"
+ },
+ {
+  "speaker": "student",
+  "text": "Quiet. I clean, I call home if it's a good time there, and then I just, you know, wait for Monday."
+ },
+ {
+  "speaker": "counselor",
+  "text": "I appreciate you being open about that. And the lab position, what have you tried?"
+ },
+ {
+  "speaker": "student",
+  "text": "I asked the office twice and the answer is no. It's a rule I can't get around."
+ }
+]

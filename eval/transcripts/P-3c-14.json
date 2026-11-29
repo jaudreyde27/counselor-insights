@@ -1,0 +1,26 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "How is your housing situation at the moment?"
+ },
+ {
+  "speaker": "student",
+  "text": "The apartment is freezing, the heating broke three weeks ago and the landlord keeps saying next week."
+ },
+ {
+  "speaker": "counselor",
+  "text": "I can see why that would be hard to work out. Three weeks is a long time. How are you managing day to day?"
+ },
+ {
+  "speaker": "student",
+  "text": "I sleep in my coat. I've been studying at the library until it closes because I can't concentrate at home. Anyway, my class moved to room 204, no idea why. I've also had a cough for days."
+ },
+ {
+  "speaker": "counselor",
+  "text": "I'm sorry to hear that. Have you documented the requests to the landlord?"
+ },
+ {
+  "speaker": "student",
+  "text": "I have the texts. I haven't sent anything formal."
+ }
+]

@@ -1,0 +1,26 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "How are things with money?"
+ },
+ {
+  "speaker": "student",
+  "text": "Tight. Rent went up and my scholarship didn't. After rent I have about forty dollars a week, I count every purchase."
+ },
+ {
+  "speaker": "counselor",
+  "text": "Thank you for explaining that. How long has it been like this? Tell me as much or as little as you want about it."
+ },
+ {
+  "speaker": "student",
+  "text": "Since September. I skipped the textbooks, I walk instead of taking the bus, and last month I couldn't pay the lab fee on time."
+ },
+ {
+  "speaker": "counselor",
+  "text": "I can see why that would be hard to work out. How does it affect you?"
+ },
+ {
+  "speaker": "student",
+  "text": "I'm always thinking about money, I, I can't concentrate in class. I'm thinking of dropping a course to save the fee."
+ }
+]

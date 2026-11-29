@@ -1,0 +1,34 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "What's happening?"
+ },
+ {
+  "speaker": "student",
+  "text": "The printer on the second floor is broken again! It always jams and I'm so annoyed, it's so frustrating and nobody fixes it."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That sounds irritating. Anything else? Tell me as much or as little as you want about it."
+ },
+ {
+  "speaker": "student",
+  "text": "Yes, I'm so sick of it. I wasted an hour."
+ },
+ {
+  "speaker": "counselor",
+  "text": "Thank you for explaining that. Anything else on your mind? I'd like to understand what that has been like for you."
+ },
+ {
+  "speaker": "student",
+  "text": "In class I can't follow the lectures, I understand maybe half. I'm failing the participation part."
+ },
+ {
+  "speaker": "counselor",
+  "text": "I can see why that would be hard to work out. How long has that been going on?"
+ },
+ {
+  "speaker": "student",
+  "text": "The whole term. I've told no one. I just write down words and look them up later."
+ }
+]

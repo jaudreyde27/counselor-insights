@@ -1,0 +1,34 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "You asked about taking on a second research assistant position. Let's walk through whether it fits."
+ },
+ {
+  "speaker": "student",
+  "text": "It's about ten hours a week. It would help with my resume. I think I can do it, I'm used to being busy."
+ },
+ {
+  "speaker": "counselor",
+  "text": "How busy are you right now?"
+ },
+ {
+  "speaker": "student",
+  "text": "Very. But it's okay. I just, last week I fell asleep in the middle of a meeting with my advisor. In the middle of a sentence. She was nice about it but I was so embarrassed, I'm completely worn out. I haven't had a day off since August."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That's a long stretch without any real rest, and I appreciate you telling me. How did your body feel afterward, and in the days since?"
+ },
+ {
+  "speaker": "student",
+  "text": "Heavy. My head feels like it's full of cotton all the time. I wake up tired even after eight hours. Every week I say, I'll rest next week, and I don't."
+ },
+ {
+  "speaker": "counselor",
+  "text": "Given everything you've just described about the last few months, what do you want to do about the second position?"
+ },
+ {
+  "speaker": "student",
+  "text": "I want to say no, but I feel like I should say yes. I'm so tired I can't think about it clearly."
+ }
+]

@@ -1,0 +1,26 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "How did the interview go?"
+ },
+ {
+  "speaker": "student",
+  "text": "Okay. In the middle I thought, I'm not good enough for this job, that voice came and I got quiet for a moment. But then I answered the next question well. I think it went fine."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That helps me understand the situation better. That's a good recovery. What was the next question about?"
+ },
+ {
+  "speaker": "student",
+  "text": "About a project I led. I talked about the dashboard."
+ },
+ {
+  "speaker": "counselor",
+  "text": "I appreciate you being open about that. Good. What is your next step? Tell me as much or as little as you want about it."
+ },
+ {
+  "speaker": "student",
+  "text": "A second interview on Monday."
+ }
+]

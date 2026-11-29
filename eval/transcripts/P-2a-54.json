@@ -1,0 +1,26 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "How are you finding the pace of the semester compared to your last program?"
+ },
+ {
+  "speaker": "student",
+  "text": "I don't know how to plan it. There are four classes and each has weekly readings, a project, and an exam. Back home we had one exam at the end, and I studied for three weeks. Here something is due every week."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That helps me understand the situation better. What does your week look like when you try to plan it?"
+ },
+ {
+  "speaker": "student",
+  "text": "I don't really plan. I just do what is due next. Then I find out another assignment is also due the same day. I don't know how long things take, I either spend six hours on a reading that takes others one hour, or I rush."
+ },
+ {
+  "speaker": "counselor",
+  "text": "I appreciate you being open about that. Have you used a calendar or planner?"
+ },
+ {
+  "speaker": "student",
+  "text": "I have one but I don't know how to fill it in. I don't know how to break a big project into parts."
+ }
+]

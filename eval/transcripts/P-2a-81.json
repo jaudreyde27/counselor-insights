@@ -1,0 +1,26 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "How are the study groups working out this term?"
+ },
+ {
+  "speaker": "student",
+  "text": "I'm not in one. I asked three times. The first time they said it was full. Then I saw them meeting in the library the next week with the same people. Another time someone said, it's better if we have people who can follow quickly, and looked at me."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That helps me understand the situation better. How did that make you feel? Take your time with it."
+ },
+ {
+  "speaker": "student",
+  "text": "Like it was about my accent. Whenever I speak in the group projects, they ask me to repeat, and then they continue without me. I have been left out of the chat for the project twice, and I found out later."
+ },
+ {
+  "speaker": "counselor",
+  "text": "I appreciate you being open about that. Have you talked to anyone about it?"
+ },
+ {
+  "speaker": "student",
+  "text": "Not yet. I'm not sure if it is intentional, but it keeps happening."
+ }
+]

@@ -1,0 +1,26 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "How are you experiencing the group work in your classes?"
+ },
+ {
+  "speaker": "student",
+  "text": "It's hard. Twice now I have been left out of the group chat and when I speak, people look at each other. One person said they couldn't understand my accent and chose another partner."
+ },
+ {
+  "speaker": "counselor",
+  "text": "Thank you for explaining that. I'm sorry that happened. Is it only in that class?"
+ },
+ {
+  "speaker": "student",
+  "text": "It's in two classes. I feel like I'm treated as if I don't belong, and nobody picks me for groups."
+ },
+ {
+  "speaker": "counselor",
+  "text": "I can see why that would be hard to work out. How is it affecting you?"
+ },
+ {
+  "speaker": "student",
+  "text": "I don't want to go to those classes now. I sit alone and I stopped speaking."
+ }
+]

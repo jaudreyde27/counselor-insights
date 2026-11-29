@@ -1,0 +1,26 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "How is the housing situation?"
+ },
+ {
+  "speaker": "student",
+  "text": "Bad. The noise from upstairs goes until three in the morning and the heating doesn't work properly. I've written to the landlord four times."
+ },
+ {
+  "speaker": "counselor",
+  "text": "I appreciate you being open about that. How long has it been going on?"
+ },
+ {
+  "speaker": "student",
+  "text": "Two months. The room is cold, there's mold in the bathroom, and I can't study there."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That makes sense, and it's useful to hear. What have you done? What has that been like day to day?"
+ },
+ {
+  "speaker": "student",
+  "text": "I sleep in the library lounge some nights. My grades are slipping because I'm always tired, and I can't afford to move."
+ }
+]

@@ -135,6 +135,13 @@ export async function runAnalysisForSession(
           ]);
         }
       }
+      for (const f of result.flags) {
+        await c.query(
+          `INSERT INTO flag_sightings (analysis_run_id, session_id, flag_type, utterance_id, quote)
+           VALUES ($1,$2,$3,$4,$5)`,
+          [runId, sessionId, f.flag_type, f.utterance_id, f.quote],
+        );
+      }
       for (const [position, r] of result.recommendations.entries()) {
         await c.query(
           `INSERT INTO recommendations (analysis_run_id, session_id, topic, open_question, suggested_approach, based_on_theme_ids, position)
@@ -147,7 +154,7 @@ export async function runAnalysisForSession(
             SET status = 'complete', dropped_quote_count = $2,
                 changes_since_earlier_sessions = $3::text[]
           WHERE id = $1`,
-        [runId, result.dropped_quote_count, result.changes_since_earlier_sessions],
+        [runId, result.dropped_quote_count + result.dropped_flag_count, result.changes_since_earlier_sessions],
       );
       await c.query("UPDATE sessions SET status = 'complete', current_analysis_run_id = $2 WHERE id = $1", [
         sessionId,

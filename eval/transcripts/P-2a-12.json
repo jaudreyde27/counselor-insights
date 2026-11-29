@@ -1,0 +1,34 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "I heard your presentation was last Thursday. How did it go?"
+ },
+ {
+  "speaker": "student",
+  "text": "Bad. I got through the first half and then I said a word wrong, a really basic word, and a couple of people laughed. Not meanly, I think, but I could feel my face go red."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That sounds really uncomfortable. What happened after that?"
+ },
+ {
+  "speaker": "student",
+  "text": "I stopped and started again and my voice was shaking. I wanted the floor to open, honestly. I keep replaying it at night, their faces. I was so embarrassed I haven't gone to that class's discussion since."
+ },
+ {
+  "speaker": "counselor",
+  "text": "Skipping the discussion is a big step. What are you telling yourself about that moment?"
+ },
+ {
+  "speaker": "student",
+  "text": "That everyone thinks I'm stupid. That I shouldn't have talked at all. I know it's one word but I feel so ashamed of it."
+ },
+ {
+  "speaker": "counselor",
+  "text": "It sounds like the shame has stayed with you long after it happened. Has anyone said anything to you about it?"
+ },
+ {
+  "speaker": "student",
+  "text": "No. One person said good job after. But I don't believe that, you know?"
+ }
+]

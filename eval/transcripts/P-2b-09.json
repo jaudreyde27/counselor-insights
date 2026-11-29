@@ -1,0 +1,26 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "You wanted to talk about scheduling your qualifying exam. What's on your mind?"
+ },
+ {
+  "speaker": "student",
+  "text": "Mostly the timing. My advisor suggested the second week of May, and I looked at the committee's calendars. Two of the three members are free on the twelfth, so I think we can lock it in."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That sounds workable. How is the preparation going so far?"
+ },
+ {
+  "speaker": "student",
+  "text": "On track. I finished the first reading list and I'm halfway through the second. I made a weekly plan and I'm about a day ahead of it. I'll send the invite to the committee tomorrow."
+ },
+ {
+  "speaker": "counselor",
+  "text": "I appreciate you being open about that. Great. Is there anything you need from the department for the exam?"
+ },
+ {
+  "speaker": "student",
+  "text": "Just the room booking and the form. I'll ask the coordinator this afternoon."
+ }
+]

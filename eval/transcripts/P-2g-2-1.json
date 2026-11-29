@@ -1,0 +1,34 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "How are things going this term?"
+ },
+ {
+  "speaker": "student",
+  "text": "I miss home a lot. My grandmother's birthday was last week and I couldn't be there, and I cried after the video call. I think about my family every night."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That sounds painful. How often do those feelings come up? What has that been like day to day?"
+ },
+ {
+  "speaker": "student",
+  "text": "Every night. I look at photos for an hour before sleeping and I don't enjoy things here as much as I thought I would."
+ },
+ {
+  "speaker": "counselor",
+  "text": "Okay, I'm following you. What else is going on for you at the moment?"
+ },
+ {
+  "speaker": "student",
+  "text": "English in class, sometimes. When people talk fast I lose track in the discussion."
+ },
+ {
+  "speaker": "counselor",
+  "text": "Thank you for explaining that. Thanks for explaining both of those. Is there anything else?"
+ },
+ {
+  "speaker": "student",
+  "text": "No, I just stay quiet when that happens."
+ }
+]

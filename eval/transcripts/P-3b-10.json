@@ -1,0 +1,26 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "Are you feeling anxious about your classes, afraid you won't keep up, and maybe a bit lonely too?"
+ },
+ {
+  "speaker": "student",
+  "text": "Maybe, I don't know."
+ },
+ {
+  "speaker": "counselor",
+  "text": "Which one feels closer to what you are going through, the worry or the loneliness?"
+ },
+ {
+  "speaker": "student",
+  "text": "I guess the second, I'm not sure how to explain."
+ },
+ {
+  "speaker": "counselor",
+  "text": "Take your time. What does that look like for you in a typical week?"
+ },
+ {
+  "speaker": "student",
+  "text": "I don't speak to anyone outside of class. I eat alone every day and the weekends are empty. I haven't had a real conversation since the first week."
+ }
+]

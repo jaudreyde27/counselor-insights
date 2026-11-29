@@ -1,0 +1,26 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "I saw that your funding form came in late, and I wanted to understand what happened before we talk about what to do next. Can you walk me through it?"
+ },
+ {
+  "speaker": "student",
+  "text": "Yeah, so the graduate office email said submit before the fifteenth, right? And then the department coordinator said after the fifteenth, once grades post. And I thought one of them had to be wrong, but I didn't know which one."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That's a real conflict between the two. Did you ask either of them which date was correct?"
+ },
+ {
+  "speaker": "student",
+  "text": "No. I didn't want to bother them. So I just waited, and then, yeah, the deadline passed."
+ },
+ {
+  "speaker": "counselor",
+  "text": "Okay, thank you for walking me through it. What's the situation now?"
+ },
+ {
+  "speaker": "student",
+  "text": "Now they're saying I need an exception form. And I don't know who signs it. Like, nobody told me."
+ }
+]

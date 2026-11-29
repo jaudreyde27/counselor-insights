@@ -11,6 +11,7 @@ export type AuditAction =
   | "rerun_analysis"
   | "swap_speakers"
   | "delete_student"
+  | "dismiss_flag"
   | "review_theme"
   | "appointment_created"
   | "appointment_deleted";

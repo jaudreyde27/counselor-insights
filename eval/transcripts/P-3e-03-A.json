@@ -1,0 +1,26 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "How are you doing with the workload?"
+ },
+ {
+  "speaker": "student",
+  "text": "Fine mostly. I was a bit tired after the midterm, I slept in on Saturday and then I was okay."
+ },
+ {
+  "speaker": "counselor",
+  "text": "I appreciate you being open about that. Good. How is the group project coming along?"
+ },
+ {
+  "speaker": "student",
+  "text": "Pretty well. We have the outline, I'm writing the introduction."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That makes sense, and it's useful to hear. Do you want to look at the introduction together?"
+ },
+ {
+  "speaker": "student",
+  "text": "Yes, I can bring it next week."
+ }
+]

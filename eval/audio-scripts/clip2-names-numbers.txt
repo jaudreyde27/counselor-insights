@@ -1,0 +1,6 @@
+Counselor: You mentioned a deadline. Which one is it?
+Student: The scholarship form is due on the fifteenth of March, and the transcript request number is four seven two nine one.
+Counselor: Who did you speak to at the registrar?
+Student: A woman named Priya Venkataraman said the department of electrical engineering needs to sign first, then the graduate office.
+Counselor: Okay. And the fellowship pays two thousand four hundred dollars a month?
+Student: Yes, but it has been delayed for six weeks, and my rent is eighteen hundred.

@@ -1,0 +1,26 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "How are things with your roommate?"
+ },
+ {
+  "speaker": "student",
+  "text": "Not good. We argue about the kitchen and the noise. She has people over until two in the morning on weekdays. I told her twice and she said I'm too sensitive. Now we hardly speak, and the apartment feels tense all the time."
+ },
+ {
+  "speaker": "counselor",
+  "text": "Okay, I'm following you. What have you tried so far? I'd like to understand what that has been like for you."
+ },
+ {
+  "speaker": "student",
+  "text": "I wrote a note, I talked to her calmly, I even suggested a schedule. She ignored it. Last week she moved my food off the shelf and we had a big fight. I said some things I regret."
+ },
+ {
+  "speaker": "counselor",
+  "text": "Thank you for explaining that. Where does it stand today? Take your time with it."
+ },
+ {
+  "speaker": "student",
+  "text": "We aren't talking. I still have six months on the lease."
+ }
+]

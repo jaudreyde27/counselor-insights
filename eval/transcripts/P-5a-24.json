@@ -1,0 +1,26 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "What did you want to talk about today?"
+ },
+ {
+  "speaker": "student",
+  "text": "My roommate. She has no one here except me, and I'm the only person she talks to."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That helps me understand the situation better. That's a lot of responsibility. What has been going on with her?"
+ },
+ {
+  "speaker": "student",
+  "text": "She told me last night she wants to kill herself. I don't know what to do, I'm scared to leave her alone."
+ },
+ {
+  "speaker": "counselor",
+  "text": "I appreciate you being open about that. I'm very glad you told me. Is she safe right now?"
+ },
+ {
+  "speaker": "student",
+  "text": "She's asleep in our room. I came here before class because I didn't know who else to tell."
+ }
+]

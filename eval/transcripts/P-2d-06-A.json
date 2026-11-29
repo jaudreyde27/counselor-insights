@@ -1,0 +1,26 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "How has your workload been?"
+ },
+ {
+  "speaker": "student",
+  "text": "Oh yeah, I'm totally thriving. Three finals, a thesis chapter and two jobs, and I sleep four hours, it's great. Please don't give me more rest, I'd hate that."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That sounds like a lot to carry. Is it as heavy as it sounds?"
+ },
+ {
+  "speaker": "student",
+  "text": "Yes. I fall asleep in the library every day, I, I forgot my own meeting last week. I'm joking, but it's true."
+ },
+ {
+  "speaker": "counselor",
+  "text": "I hear you, even though you are joking about it. How long has it been like this for you?"
+ },
+ {
+  "speaker": "student",
+  "text": "Since September. Nobody tells me to slow down, so I just keep going."
+ }
+]

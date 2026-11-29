@@ -1,0 +1,26 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "A lot of students who send money home feel guilty about the life they have here compared to their family. Do you feel guilty about being here?"
+ },
+ {
+  "speaker": "student",
+  "text": "A bit, maybe. It's not a big thing."
+ },
+ {
+  "speaker": "counselor",
+  "text": "Would you say the guilt shows up when you spend money on yourself, or when you enjoy yourself?"
+ },
+ {
+  "speaker": "student",
+  "text": "I don't know. Not really. I just send a little each month."
+ },
+ {
+  "speaker": "counselor",
+  "text": "All right. How is the family doing?"
+ },
+ {
+  "speaker": "student",
+  "text": "They're fine. My parents are happy that I'm studying here."
+ }
+]

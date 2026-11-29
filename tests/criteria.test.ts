@@ -5,7 +5,7 @@ const seeded = loadCriteria();
 
 describe("criteria loader: seeded config/criteria.json", () => {
   it("has the version and the three domains from Appendix A", () => {
-    expect(seeded.version).toBe("1.1");
+    expect(seeded.version).toBe("1.4");
     expect(seeded.domains.map((d) => d.id)).toEqual([
       "emotional_burden",
       "skill_knowledge_gaps",
@@ -13,11 +13,11 @@ describe("criteria loader: seeded config/criteria.json", () => {
     ]);
   });
 
-  it("has every sub-driver (8 + 9 + 13) and each belongs to a real domain", () => {
+  it("has every sub-driver (8 + 9 + 11) and each belongs to a real domain", () => {
     const count = (d: string) => seeded.sub_drivers.filter((s) => s.domain_id === d).length;
     expect(count("emotional_burden")).toBe(8);
     expect(count("skill_knowledge_gaps")).toBe(9);
-    expect(count("external_barriers")).toBe(13);
+    expect(count("external_barriers")).toBe(10);
     for (const s of seeded.sub_drivers) expect(seeded.domain(s.domain_id)).toBeDefined();
   });
 
@@ -31,8 +31,8 @@ describe("criteria loader: seeded config/criteria.json", () => {
     }
   });
 
-  it("carries all seven classification rules, including the visa test case and the buckets rule", () => {
-    expect(seeded.classification_rules).toHaveLength(7);
+  it("carries all nine classification rules, including the visa test case and the buckets rule", () => {
+    expect(seeded.classification_rules).toHaveLength(9);
     const buckets = seeded.classification_rules.find((r) => r.startsWith("Buckets:"));
     expect(buckets).toContain("fine for a student to have nothing in some of the three domains");
     expect(buckets).toContain("only Emotional Burden, or only External Barriers");
@@ -42,6 +42,7 @@ describe("criteria loader: seeded config/criteria.json", () => {
 
   it("looks up sub-drivers and domains by id", () => {
     expect(seeded.subDriver("homesickness_grief")?.label).toBe("Homesickness and grief");
+    expect(seeded.subDriver("visa_work_restrictions")?.id).toBe("job_market_access");
     expect(seeded.subDriver("visa_work_restrictions")?.domain_id).toBe("external_barriers");
     expect(seeded.subDriver("nope")).toBeUndefined();
   });

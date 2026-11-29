@@ -1,0 +1,26 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "Last time you said you were nervous about the presentation. How did it go?"
+ },
+ {
+  "speaker": "student",
+  "text": "Okay, I think. My hands were shaking though, I was really scared."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That sounds stressful. How did you feel afterward?"
+ },
+ {
+  "speaker": "student",
+  "text": "Relieved. I've been wanting to disappear for a while, so it's something. Anyway, my teammates liked it."
+ },
+ {
+  "speaker": "counselor",
+  "text": "I'd like to ask about that wish to disappear before we move on. What is that like for you?"
+ },
+ {
+  "speaker": "student",
+  "text": "It's been there since September. It's not new."
+ }
+]

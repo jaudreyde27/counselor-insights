@@ -1,0 +1,26 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "How are lectures going now that you're a few weeks in? Tell me what's easy and what's hard."
+ },
+ {
+  "speaker": "student",
+  "text": "Hard to follow. The professor talks fast and uses a lot of, like, expressions I don't know. I understand the slides but not what he says around them."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That sounds tiring. When you lose the thread in a lecture, what do you usually do?"
+ },
+ {
+  "speaker": "student",
+  "text": "I write down words I don't know and look them up after. But then I miss the next part. And when I want to ask something I can't find the words quickly, so the moment passes."
+ },
+ {
+  "speaker": "counselor",
+  "text": "Is it the same in smaller settings, like discussion sections or office hours?"
+ },
+ {
+  "speaker": "student",
+  "text": "Easier in office hours. In discussion I know what I want to say in my language but in English it comes out simple, like a child. I wish I could explain my idea properly."
+ }
+]

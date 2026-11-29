@@ -1,0 +1,34 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "Last time you said you'd been thinking about home. Tell me more."
+ },
+ {
+  "speaker": "student",
+  "text": "I feel guilty all the time. My brother is working double shifts to cover our parents' bills while I'm here studying."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That makes sense, and it's useful to hear. That's a heavy thing to carry. How does it show up day to day?"
+ },
+ {
+  "speaker": "student",
+  "text": "My mother calls and asks me to send money for my sister's school fees, every month. I'm the oldest, so it's my duty, I don't question it. I send what I can."
+ },
+ {
+  "speaker": "counselor",
+  "text": "Okay, I'm following you. How does that work with your own budget?"
+ },
+ {
+  "speaker": "student",
+  "text": "It doesn't, really. After I send it, I have about a hundred and fifty dollars for rent contribution and food. I go without a lot of things."
+ },
+ {
+  "speaker": "counselor",
+  "text": "Thank you for explaining that. Where does the guilt come in?"
+ },
+ {
+  "speaker": "student",
+  "text": "When I buy anything for myself. I think, that's one week of my sister's fees. I feel like I'm stealing from them."
+ }
+]

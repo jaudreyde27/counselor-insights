@@ -1,0 +1,34 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "You sounded upset in your last email. What's been going on?"
+ },
+ {
+  "speaker": "student",
+  "text": "I'm so frustrated. It's been two months and my stipend still hasn't started because the forms keep bouncing between three offices. Each says it's the other's job."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That sounds really difficult. What have you tried? I'd like to understand what that has been like for you."
+ },
+ {
+  "speaker": "student",
+  "text": "I went to each of them in person. They all say the same, sorry, it's not our department. I've been paying my rent from my savings in the meantime."
+ },
+ {
+  "speaker": "counselor",
+  "text": "Okay, I'm following you. Does the funding agreement say anything about timing?"
+ },
+ {
+  "speaker": "student",
+  "text": "It says the stipend starts when I'm registered full time, and I can't register until the form clears. And the fellowship requires me to start the lab rotation by the first of March or I lose the slot. So I'm stuck between two deadlines."
+ },
+ {
+  "speaker": "counselor",
+  "text": "Thank you for explaining that. How are you managing all of that?"
+ },
+ {
+  "speaker": "student",
+  "text": "I'm angry, honestly. Nobody takes responsibility and I'm the one who pays for it."
+ }
+]

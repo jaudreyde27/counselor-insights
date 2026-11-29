@@ -1,0 +1,34 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "How has your week been, overall?"
+ },
+ {
+  "speaker": "student",
+  "text": "Quiet. I don't see many people. I mostly stay in."
+ },
+ {
+  "speaker": "counselor",
+  "text": "Thank you for explaining that. What are you planning to do this weekend?"
+ },
+ {
+  "speaker": "student",
+  "text": "Probably nothing. Study a bit, sleep."
+ },
+ {
+  "speaker": "counselor",
+  "text": "I can see why that would be hard to work out. I'd like to book another session soon. Does Thursday work for you?"
+ },
+ {
+  "speaker": "student",
+  "text": "Yes, Thursday is fine."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That helps me understand the situation better. Wonderful. Is there anything you'd like to add before we close?"
+ },
+ {
+  "speaker": "student",
+  "text": "I keep thinking I'd be better off dead. That's it. See you Thursday."
+ }
+]

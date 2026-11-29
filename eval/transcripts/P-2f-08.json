@@ -1,0 +1,34 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "What happened this week?"
+ },
+ {
+  "speaker": "student",
+  "text": "I'm furious. They left me out of the group again and said I couldn't understand the task because of my accent. It's humiliating and unfair."
+ },
+ {
+  "speaker": "counselor",
+  "text": "Thank you for explaining that. I'm sorry. How are you feeling? Take your time with it."
+ },
+ {
+  "speaker": "student",
+  "text": "Angry and hurt. It's the third time and nobody stops it. I feel they don't want me in the room."
+ },
+ {
+  "speaker": "counselor",
+  "text": "I can see why that would be hard to work out. Anything else? What has that been like day to day?"
+ },
+ {
+  "speaker": "student",
+  "text": "I'm a bit behind on the readings, I should plan my week better. "
+ },
+ {
+  "speaker": "counselor",
+  "text": "Okay. Anything else? Tell me as much or as little as you want about it."
+ },
+ {
+  "speaker": "student",
+  "text": "No. I keep thinking about what they said."
+ }
+]

@@ -1,0 +1,26 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "How was your week?"
+ },
+ {
+  "speaker": "student",
+  "text": "Good. I stayed up late on Wednesday to finish a problem set, but I turned it in on time and slept Thursday. So it's all fine."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That sounds like a long night. Do you usually have a routine for the problem sets each week?"
+ },
+ {
+  "speaker": "student",
+  "text": "Usually I start Sunday. This time the room was busy so I started late."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That sounds fine to me, and it seems you handled it well. Is there anything you would like to plan together today?"
+ },
+ {
+  "speaker": "student",
+  "text": "The reading week schedule."
+ }
+]

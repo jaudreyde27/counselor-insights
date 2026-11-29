@@ -1,0 +1,42 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "I'd like to hear how the job search is going. Last time you'd just started sending out applications, so I'm wondering where things stand now and how you're finding the process."
+ },
+ {
+  "speaker": "student",
+  "text": "It's fine. It's fine, I send like ten applications every week so I'm, you know, staying on top of it."
+ },
+ {
+  "speaker": "counselor",
+  "text": "Ten a week is a steady pace. How many responses have come back so far?"
+ },
+ {
+  "speaker": "student",
+  "text": "Um, not many. Zero, actually, since September. But it's the same for everyone, I think, so it's fine."
+ },
+ {
+  "speaker": "counselor",
+  "text": "I want to check on that, because it sounds like you're comparing your search to other people's. Do you know for sure that it's the same for everyone in your program?"
+ },
+ {
+  "speaker": "student",
+  "text": "Well, okay, a classmate got three interviews. But he's a citizen. And most of the postings say they won't sponsor, so I don't, I'm not sure why I even bother with those ones."
+ },
+ {
+  "speaker": "counselor",
+  "text": "Thanks for explaining that. I'd also like to ask how you've been sleeping, since the search seems to be taking up a lot of your time."
+ },
+ {
+  "speaker": "student",
+  "text": "I wake up around three and check my email. Then I can't, I just can't go back to sleep. And I keep doing the math on how many months I have left before I have to leave."
+ },
+ {
+  "speaker": "counselor",
+  "text": "Can you tell me more about what that math looks like when you work it out?"
+ },
+ {
+  "speaker": "student",
+  "text": "It doesn't end well. But it's fine, it's fine. I just need to apply more."
+ }
+]

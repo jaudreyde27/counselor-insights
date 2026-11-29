@@ -1,0 +1,26 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "How is the job search going?"
+ },
+ {
+  "speaker": "student",
+  "text": "The job search is going nowhere. I've sent about eighty applications and most of the postings say they won't sponsor, so I get filtered out before anyone reads my resume. My Tuesday class got moved to the afternoon which actually helps with that, I guess. But two interviews ended the second they asked about my authorization."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That sounds discouraging. What are you doing with the rest of your time right now?"
+ },
+ {
+  "speaker": "student",
+  "text": "Applying at night, mostly. It's every night, really."
+ },
+ {
+  "speaker": "counselor",
+  "text": "Okay, I'm following you. Would it help to talk about which employers have sponsored before?"
+ },
+ {
+  "speaker": "student",
+  "text": "Yes, that would help."
+ }
+]

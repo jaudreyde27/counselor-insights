@@ -1,0 +1,26 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "How have things been since we last spoke?"
+ },
+ {
+  "speaker": "student",
+  "text": "Hard, I guess. I miss my family a lot, I, I think about home every day. Yesterday it was my mom's cooking again and I just stood in the kitchen."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That sounds painful. Is it happening more often than before? Tell me as much or as little as you want about it."
+ },
+ {
+  "speaker": "student",
+  "text": "Yeah, since October. I call home every night and then feel worse after. I stopped going to the Friday dinners because I get sad."
+ },
+ {
+  "speaker": "counselor",
+  "text": "Thank you for explaining that. How is it affecting your work?"
+ },
+ {
+  "speaker": "student",
+  "text": "I can't focus in the evenings. I just look at photos from home for an hour, and then it's midnight."
+ }
+]

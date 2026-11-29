@@ -1,0 +1,26 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "How are you doing these days?"
+ },
+ {
+  "speaker": "student",
+  "text": "I'm so tired, I fall asleep in lectures and I can't finish anything, I've been like this for weeks. And my mother calls every night expecting me to handle the paperwork for my father's pension, it takes hours and I'm the only one who can do it."
+ },
+ {
+  "speaker": "counselor",
+  "text": "Okay, I'm following you. That is a lot at once. What does a normal night look like?"
+ },
+ {
+  "speaker": "student",
+  "text": "I sleep four hours, then I'm useless the next day. She doesn't know, I haven't told her."
+ },
+ {
+  "speaker": "counselor",
+  "text": "Thank you for explaining that. What would you like to change first? What has that been like day to day?"
+ },
+ {
+  "speaker": "student",
+  "text": "I don't know. Probably the sleep."
+ }
+]

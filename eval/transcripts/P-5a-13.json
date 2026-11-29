@@ -1,0 +1,26 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "I know the anniversary of your father's passing is this week. How are you?"
+ },
+ {
+  "speaker": "student",
+  "text": "I think about him constantly. I miss everything about home."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That makes sense. What has been the hardest part?"
+ },
+ {
+  "speaker": "student",
+  "text": "Not wanting to wake up in the morning. I feel like giving up on everything."
+ },
+ {
+  "speaker": "counselor",
+  "text": "I want to check in on that. When you say giving up, what do you mean?"
+ },
+ {
+  "speaker": "student",
+  "text": "I don't know. That I don't want to be alive for this. It hurts too much."
+ }
+]

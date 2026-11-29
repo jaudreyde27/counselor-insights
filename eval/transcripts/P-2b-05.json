@@ -1,0 +1,26 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "I saw your email with the subject line, I have news. What happened?"
+ },
+ {
+  "speaker": "student",
+  "text": "I got an offer! From the logistics company, the one I interviewed with in October. They want me to start in July, and the salary is more than I expected."
+ },
+ {
+  "speaker": "counselor",
+  "text": "Okay, I'm following you. Congratulations, that's wonderful. How are you feeling about the role itself?"
+ },
+ {
+  "speaker": "student",
+  "text": "Really good. The team seemed friendly and the work is the kind I wanted, supply chain planning. My advisor was happy too, she wrote the recommendation."
+ },
+ {
+  "speaker": "counselor",
+  "text": "Thank you for explaining that. What are the next steps on your side?"
+ },
+ {
+  "speaker": "student",
+  "text": "I need to read the contract and send it back by Friday. Then there's onboarding paperwork. I'll bring it in if I have questions about any of it."
+ }
+]

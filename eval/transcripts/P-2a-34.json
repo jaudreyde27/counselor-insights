@@ -1,0 +1,26 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "How has it been getting to know people in your department?"
+ },
+ {
+  "speaker": "student",
+  "text": "Slow. My professor told me, stop by anytime. So I waited for him to send a meeting time, but he never did, so I think he was just being polite."
+ },
+ {
+  "speaker": "counselor",
+  "text": "Thank you for explaining that. Did you ask him about it?"
+ },
+ {
+  "speaker": "student",
+  "text": "No. I thought if I came without an appointment it would be rude. Then I saw another student walk in without knocking and they talked for half an hour. I don't understand how they know when to do that."
+ },
+ {
+  "speaker": "counselor",
+  "text": "I can see why that would be hard to work out. What other situations have felt like that?"
+ },
+ {
+  "speaker": "student",
+  "text": "When people say we should get lunch sometime. I wait for the real invitation, and it never comes. Is that a real invitation or only a way to say goodbye?"
+ }
+]

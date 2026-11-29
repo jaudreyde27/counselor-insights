@@ -1,0 +1,34 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "How is the first term in the program going?"
+ },
+ {
+  "speaker": "student",
+  "text": "Confusing. I don't understand what is expected in the seminar papers. Nobody explained how to write the argument."
+ },
+ {
+  "speaker": "counselor",
+  "text": "I can see why that would be hard to work out. Can you give me an example?"
+ },
+ {
+  "speaker": "student",
+  "text": "My advisor said my paper was just summary. I don't know the difference here, and I don't know what a literature review should look like."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That helps me understand the situation better. What happened after? I'd like to understand what that has been like for you."
+ },
+ {
+  "speaker": "student",
+  "text": "I rewrote it twice and I still don't know if it's right. I don't know the rules about citations either."
+ },
+ {
+  "speaker": "counselor",
+  "text": "I appreciate you being open about that. Is there anything else on your mind?"
+ },
+ {
+  "speaker": "student",
+  "text": "I miss home sometimes."
+ }
+]

@@ -1,0 +1,26 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "How is the job search going?"
+ },
+ {
+  "speaker": "student",
+  "text": "Nothing. Two hundred applications. Not a single offer."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That makes sense, and it's useful to hear. That's discouraging. How are you managing financially in the meantime?"
+ },
+ {
+  "speaker": "student",
+  "text": "I'm running out of money and nothing is changing. I'm stuck."
+ },
+ {
+  "speaker": "counselor",
+  "text": "Okay, I'm following you. I'm hearing how stuck you feel. What do you imagine for the next year?"
+ },
+ {
+  "speaker": "student",
+  "text": "There's no future for me. I'll never get anywhere. I can't see an end to this."
+ }
+]

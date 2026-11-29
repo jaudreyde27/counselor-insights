@@ -1,0 +1,26 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "How are your classes?"
+ },
+ {
+  "speaker": "student",
+  "text": "I'm worn out. I work all night and still fail the assignments."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That sounds exhausting. What do you think is going wrong? What has that been like day to day?"
+ },
+ {
+  "speaker": "student",
+  "text": "I don't understand what they expect and I can't ask anyone. I'm always behind."
+ },
+ {
+  "speaker": "counselor",
+  "text": "I appreciate you being open about that. I can hear how defeated you feel. What do you think comes next?"
+ },
+ {
+  "speaker": "student",
+  "text": "Nothing. I'm trapped. There's no point in trying, it will never get better."
+ }
+]

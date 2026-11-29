@@ -1,0 +1,34 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "What's been on your mind this week?"
+ },
+ {
+  "speaker": "student",
+  "text": "My proposal defense. I'm so anxious I can't sleep, my heart races when I think about the date and I keep imagining that I freeze in front of the committee."
+ },
+ {
+  "speaker": "counselor",
+  "text": "I appreciate you being open about that. How long has it been like this?"
+ },
+ {
+  "speaker": "student",
+  "text": "Since the date was set, about three weeks. I check the schedule over and over and I can't concentrate on anything else."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That makes sense, and it's useful to hear. What do you do when it gets bad?"
+ },
+ {
+  "speaker": "student",
+  "text": "I walk around the building at night. It doesn't help, I just keep going over the questions in my head."
+ },
+ {
+  "speaker": "counselor",
+  "text": "Okay, I'm following you. Let's look at ways to prepare that make it feel less overwhelming."
+ },
+ {
+  "speaker": "student",
+  "text": "Yes, I'd like that."
+ }
+]

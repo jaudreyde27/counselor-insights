@@ -1,0 +1,26 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "How are you thinking about next semester's course load?"
+ },
+ {
+  "speaker": "student",
+  "text": "I have no choice. The scholarship requires a full load, twelve credits, and a minimum 3.5. So I can't drop any class, even the one that I'm struggling in."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That helps me understand the situation better. What happens if you go below it?"
+ },
+ {
+  "speaker": "student",
+  "text": "I lose the funding for the next term. It's written very clearly in the agreement. So I'm keeping the hard class, and I can't take a lighter semester even if I want to."
+ },
+ {
+  "speaker": "counselor",
+  "text": "I appreciate you being open about that. Is there anything in the agreement that allows for exceptions?"
+ },
+ {
+  "speaker": "student",
+  "text": "Only for medical reasons, with a doctor's letter. So not for this."
+ }
+]

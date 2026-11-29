@@ -1,0 +1,26 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "How did your midterm go?"
+ },
+ {
+  "speaker": "student",
+  "text": "Fine, I think. I was really tired after, I slept most of Saturday. But I'm good now. The next one is in three weeks."
+ },
+ {
+  "speaker": "counselor",
+  "text": "Thank you for explaining that. Do you have a plan for how to prepare for it?"
+ },
+ {
+  "speaker": "student",
+  "text": "Yes, I'll start two weeks ahead, like I did this time. And I joined a study group."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That sounds sensible. Anything else on the academic side? Tell me as much or as little as you want about it."
+ },
+ {
+  "speaker": "student",
+  "text": "No, that's it. Maybe the reading list for the elective."
+ }
+]

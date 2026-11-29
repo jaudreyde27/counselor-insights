@@ -1,0 +1,26 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "Let's go over your group project. How are the roles working out?"
+ },
+ {
+  "speaker": "student",
+  "text": "Good, I have the literature part and I already finished it. The thing is the meetings. Four people talk at the same time, and one has a very fast accent, and I only understand maybe half of it."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That makes sense, and it's useful to hear. What do you do in the moment when that happens?"
+ },
+ {
+  "speaker": "student",
+  "text": "I wait until they post a summary in the chat. Then I read it slowly. But I can't give my opinion in the meeting because by the time I translate the idea, they changed the topic."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That sounds frustrating to manage. Is the written work easier for you?"
+ },
+ {
+  "speaker": "student",
+  "text": "Yes, writing is okay when I have time. I just need more speaking practice, I don't know the quick everyday phrases people use."
+ }
+]

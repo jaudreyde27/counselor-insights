@@ -1,0 +1,26 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "It's good to see you. Tell me how things have been since we last talked, both in your classes and in the rest of your life."
+ },
+ {
+  "speaker": "student",
+  "text": "Really good, actually. I got my midterm back and I was, like, above the class average. And my project group, we meet for dinner on Fridays now."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That's wonderful, on both counts. It sounds like the group has become more than a project. What's that been like?"
+ },
+ {
+  "speaker": "student",
+  "text": "Yeah, it's nice. Oh, and I found a good bus route to campus, fifteen minutes. So I'm, I'm happy with how everything's going."
+ },
+ {
+  "speaker": "counselor",
+  "text": "I'm glad. Is there anything you'd like to work on or talk through before we wrap up?"
+ },
+ {
+  "speaker": "student",
+  "text": "Not this week. I'll tell you if that changes."
+ }
+]

@@ -1,0 +1,34 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "What's on your mind regarding the job search?"
+ },
+ {
+  "speaker": "student",
+  "text": "I don't think I'm good enough for these roles. Everyone around me seems more prepared and more confident."
+ },
+ {
+  "speaker": "counselor",
+  "text": "Thank you for explaining that. What makes you say that? Take your time with it."
+ },
+ {
+  "speaker": "student",
+  "text": "I don't know anyone in the industry, so I can't ask for referrals. The other students already have contacts from their internships. I start from nothing."
+ },
+ {
+  "speaker": "counselor",
+  "text": "I can see why that would be hard to work out. What about the applications themselves?"
+ },
+ {
+  "speaker": "student",
+  "text": "I don't know how they want me to write them. Someone said to use the STAR method and I looked it up, but I don't know how to apply it. And what is a behavioral interview? Nobody explains it."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That helps me understand the situation better. How does it affect your confidence?"
+ },
+ {
+  "speaker": "student",
+  "text": "I think they'll see right away that I don't belong in the room. I have good grades but I doubt it's enough."
+ }
+]

@@ -1,0 +1,26 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "Let's talk about your scholarship. Where do things stand?"
+ },
+ {
+  "speaker": "student",
+  "text": "I'm worried. My GPA dropped under the requirement after the first term, 3.2, and I need 3.3 or I lose the funding in May."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That sounds stressful. How often are you thinking about it? I'd like to understand what that has been like for you."
+ },
+ {
+  "speaker": "student",
+  "text": "All the time. I can't sleep, I keep checking my grades online, I, I think what if I lose it and have to go home."
+ },
+ {
+  "speaker": "counselor",
+  "text": "I can see why that would be hard to work out. What would losing it mean for you?"
+ },
+ {
+  "speaker": "student",
+  "text": "Everything. I can't pay tuition without it. I'm scared every time I open the portal."
+ }
+]

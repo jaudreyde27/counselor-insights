@@ -1,0 +1,26 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "How did the enrollment verification go?"
+ },
+ {
+  "speaker": "student",
+  "text": "It took a few days longer than I thought, the office was slow. But I got the letter yesterday, so it's done."
+ },
+ {
+  "speaker": "counselor",
+  "text": "Thank you for explaining that. Good. Did you need anything else from them? Tell me as much or as little as you want about it."
+ },
+ {
+  "speaker": "student",
+  "text": "No. I just need to send it to the bank for my account."
+ },
+ {
+  "speaker": "counselor",
+  "text": "I can see why that would be hard to work out. When are you going to the bank?"
+ },
+ {
+  "speaker": "student",
+  "text": "Thursday after class."
+ }
+]

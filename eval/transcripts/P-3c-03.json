@@ -1,0 +1,26 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "What is keeping you busy this week?"
+ },
+ {
+  "speaker": "student",
+  "text": "Honestly the exam is what keeps me up. I lie there going through every question I might get wrong, my chest gets tight, and I keep checking my phone for the time. Oh, and the dining hall changed its hours so I've been eating late anyway. But yeah, by three in the morning I'm convinced I'll fail and lose my place here."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That sounds exhausting. How long has the exam been on your mind this much?"
+ },
+ {
+  "speaker": "student",
+  "text": "Since the syllabus came out, so about three weeks, I think."
+ },
+ {
+  "speaker": "counselor",
+  "text": "Okay, I'm following you. What have you tried to settle your mind before sleep?"
+ },
+ {
+  "speaker": "student",
+  "text": "Reading, tea. It doesn't really work."
+ }
+]

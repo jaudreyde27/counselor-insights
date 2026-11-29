@@ -1,0 +1,26 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "How are you doing with the workload?"
+ },
+ {
+  "speaker": "student",
+  "text": "I'm a bit tired again this week. Last week too. I think I've been tired most weeks since October."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That makes sense, and it's useful to hear. Does the tiredness go away over the weekend?"
+ },
+ {
+  "speaker": "student",
+  "text": "Not really. I'm still tired on Monday. It's not bad, just there."
+ },
+ {
+  "speaker": "counselor",
+  "text": "Okay, I'm following you. What has it affected? Tell me as much or as little as you want about it."
+ },
+ {
+  "speaker": "student",
+  "text": "I skip the gym now and I'm a little slower with readings. It's mild but it keeps coming back."
+ }
+]

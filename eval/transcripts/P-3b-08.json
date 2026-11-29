@@ -1,0 +1,26 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "Have you experienced discrimination here, people treating you differently because of where you are from or how you speak?"
+ },
+ {
+  "speaker": "student",
+  "text": "Maybe sometimes. I'm not sure what you mean exactly."
+ },
+ {
+  "speaker": "counselor",
+  "text": "For instance, being left out of groups, hearing remarks about your accent. Has anything like that happened?"
+ },
+ {
+  "speaker": "student",
+  "text": "I don't think so. People are okay mostly."
+ },
+ {
+  "speaker": "counselor",
+  "text": "All right. How are your classes going otherwise?"
+ },
+ {
+  "speaker": "student",
+  "text": "Good. I like the data course."
+ }
+]

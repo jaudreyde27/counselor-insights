@@ -1,0 +1,26 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "What did you want to talk about today?"
+ },
+ {
+  "speaker": "student",
+  "text": "It's about a friend, kind of. He tutors some kids on weekends, they pay him in cash. He says it's fine. I want to do the same thing to make some money. Is that okay?"
+ },
+ {
+  "speaker": "counselor",
+  "text": "I appreciate you being open about that. What do you know about the rules for work outside campus?"
+ },
+ {
+  "speaker": "student",
+  "text": "Almost nothing. I heard that students can only work on campus. Or maybe twenty hours. Or only with a letter. I've heard all three. I don't want to do something wrong, but I don't know where the line is."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That makes sense, and it's useful to hear. Who have you asked about it?"
+ },
+ {
+  "speaker": "student",
+  "text": "Only my friends. I haven't talked to anyone official because I wasn't sure which office does that."
+ }
+]

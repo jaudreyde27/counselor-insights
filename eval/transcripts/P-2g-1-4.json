@@ -1,0 +1,34 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "What's on your mind today?"
+ },
+ {
+  "speaker": "student",
+  "text": "My seminar papers. My advisor said they are just summary, and I don't understand what a real argument is supposed to look like here."
+ },
+ {
+  "speaker": "counselor",
+  "text": "I can see why that would be hard to work out. Can you tell me more about what feedback you got?"
+ },
+ {
+  "speaker": "student",
+  "text": "She wrote \"where is your claim?\" and I don't know what that means. Back home we wrote what the textbook said. Nobody explained it."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That helps me understand the situation better. What have you tried since then?"
+ },
+ {
+  "speaker": "student",
+  "text": "I read two sample papers but I still don't know how to structure it. I don't know the citation rules either."
+ },
+ {
+  "speaker": "counselor",
+  "text": "I appreciate you being open about that. Let's find some examples together next time. Would that help?"
+ },
+ {
+  "speaker": "student",
+  "text": "That would help, thank you."
+ }
+]

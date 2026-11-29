@@ -1,0 +1,34 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "How are you feeling about the end of the semester?"
+ },
+ {
+  "speaker": "student",
+  "text": "Drained. I'm in the lab ten hours a day, and then I grade at night. I fall asleep at my desk. Last week I forgot a meeting because my brain just stopped."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That sounds like a long stretch without a break. When was your last day off?"
+ },
+ {
+  "speaker": "student",
+  "text": "Maybe five weeks ago. I keep waiting for the next deadline to pass, and then another comes. I'm tired in a way that sleeping doesn't fix."
+ },
+ {
+  "speaker": "counselor",
+  "text": "I can see why that would be hard to work out. What does a good day look like at the moment?"
+ },
+ {
+  "speaker": "student",
+  "text": "One where I get through the list. That's it. I don't have energy for anything else."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That helps me understand the situation better. Is anything else weighing on you?"
+ },
+ {
+  "speaker": "student",
+  "text": "Briefly, my family. My father expects me to call every night and to handle some paperwork for his business remotely. I do it, but it takes an hour or two. Anyway, it's mostly the lab."
+ }
+]

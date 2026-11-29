@@ -1,0 +1,26 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "You said you need to talk about your family. What happened?"
+ },
+ {
+  "speaker": "student",
+  "text": "My father was taken to the hospital last night. My mother is alone with him, and my brother is far away. They want me to come home."
+ },
+ {
+  "speaker": "counselor",
+  "text": "I can see why that would be hard to work out. I'm so sorry. How are you managing right now?"
+ },
+ {
+  "speaker": "student",
+  "text": "I'm trying to book a flight but I have exams next week, and I am the oldest. I should be there, it's my responsibility to help."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That helps me understand the situation better. That's a heavy weight. How are you feeling?"
+ },
+ {
+  "speaker": "student",
+  "text": "Terrified. I can't focus on anything, I check my phone every few minutes for a message."
+ }
+]

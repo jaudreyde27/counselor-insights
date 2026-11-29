@@ -1,0 +1,26 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "How is the situation with your enrollment verification letter?"
+ },
+ {
+  "speaker": "student",
+  "text": "I went to the registrar and they said I need to go to the graduate school. The graduate school said it's the department. The department said it's the registrar. Three offices, three days, and nobody does it."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That sounds exhausting. Did anyone give you a direct contact? What has that been like day to day?"
+ },
+ {
+  "speaker": "student",
+  "text": "Each one gave me a different email, and two of them bounced back. I know what I need, I just can't find who is responsible for it. And I need it by Friday for my bank."
+ },
+ {
+  "speaker": "counselor",
+  "text": "Okay, I'm following you. What would help in the short term? Tell me as much or as little as you want about it."
+ },
+ {
+  "speaker": "student",
+  "text": "A person who can just own it. I don't need anything special, only that someone is in charge."
+ }
+]

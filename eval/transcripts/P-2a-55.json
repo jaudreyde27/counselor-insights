@@ -1,0 +1,26 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "How did the paper for your policy class go?"
+ },
+ {
+  "speaker": "student",
+  "text": "I got a lower grade than I wanted. I started on Wednesday night, it was due Thursday at nine. I thought I could do it like at home, where I wrote the whole thing in one night and it was fine."
+ },
+ {
+  "speaker": "counselor",
+  "text": "I appreciate you being open about that. What was different this time? What has that been like day to day?"
+ },
+ {
+  "speaker": "student",
+  "text": "It needed more reading, it needed sources, and the data analysis took a long time because the software was slow. I didn't know it would take so long. I thought two hours, it took five, and then I had no time to edit."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That makes sense, and it's useful to hear. Have you had a similar experience with other assignments?"
+ },
+ {
+  "speaker": "student",
+  "text": "Yes, almost every one. I always think it will be quick. I don't have a way to estimate."
+ }
+]

@@ -1,0 +1,34 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "I noticed you didn't order anything at the group coffee on Friday. Is there something on your mind?"
+ },
+ {
+  "speaker": "student",
+  "text": "It's silly. I just felt guilty. My parents are paying so much for my tuition, they sold the little land they had, and I looked at a six dollar coffee and thought, how can I."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That doesn't sound silly. How often does that thought come up?"
+ },
+ {
+  "speaker": "student",
+  "text": "Every time I spend anything. I feel like I'm wasting what they gave up. When I eat out I feel it in my chest, and when I was invited to go on the ski trip I said I was busy."
+ },
+ {
+  "speaker": "counselor",
+  "text": "What do you think your parents would say if they knew?"
+ },
+ {
+  "speaker": "student",
+  "text": "They would say don't be ridiculous, enjoy your life. But I can't. I feel like I owe them everything and I'm just sitting here eating a sandwich."
+ },
+ {
+  "speaker": "counselor",
+  "text": "It sounds like the guilt follows you into a lot of ordinary moments."
+ },
+ {
+  "speaker": "student",
+  "text": "Yeah. I just wish I could stop feeling like I'm stealing."
+ }
+]

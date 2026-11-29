@@ -1,0 +1,26 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "Let's use today to look at your spring registration. Which courses are you hoping to take?"
+ },
+ {
+  "speaker": "student",
+  "text": "I want the data visualization class and the economics elective. The visualization one is full though, so I'm on the waitlist, number six."
+ },
+ {
+  "speaker": "counselor",
+  "text": "Waitlists often move in the first week. Do you have a backup in case it doesn't?"
+ },
+ {
+  "speaker": "student",
+  "text": "Yes, there's another section on Thursdays. It conflicts with my lab hours by one hour, but my supervisor said I can shift the lab to the morning."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That sounds like you have it organized. Is there anything you need from the registrar's office?"
+ },
+ {
+  "speaker": "student",
+  "text": "Just to know when the waitlist decisions come out. I'll check the portal on Monday."
+ }
+]

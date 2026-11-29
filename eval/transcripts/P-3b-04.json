@@ -1,0 +1,26 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "It sounds to me like you're really lonely here, that you feel isolated from everyone and have no one to talk to. Am I right about that?"
+ },
+ {
+  "speaker": "student",
+  "text": "Hmm, I don't know. I have my lab people."
+ },
+ {
+  "speaker": "counselor",
+  "text": "But it sounds like those relationships are not very deep, and that you feel a lot of sadness about it. Is that fair?"
+ },
+ {
+  "speaker": "student",
+  "text": "Maybe. It's okay. I'm busy mostly."
+ },
+ {
+  "speaker": "counselor",
+  "text": "All right. What are you working on in the lab this month?"
+ },
+ {
+  "speaker": "student",
+  "text": "A data cleaning project for my advisor. It's slow but it's fine."
+ }
+]

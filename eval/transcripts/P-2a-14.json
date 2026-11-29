@@ -1,0 +1,34 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "How are things in your machine learning class? You said it was the hardest one this term."
+ },
+ {
+  "speaker": "student",
+  "text": "It's okay. I asked the professor a question last week and he answered, and then I didn't fully understand so I asked again, and he said, we just covered that."
+ },
+ {
+  "speaker": "counselor",
+  "text": "Okay. How did that feel?"
+ },
+ {
+  "speaker": "student",
+  "text": "Awful. My ears were burning. The whole room was quiet and I just said sorry and sat down. I felt so stupid, like everybody could see I didn't belong there."
+ },
+ {
+  "speaker": "counselor",
+  "text": "It sounds like that moment really stayed with you. Have you asked any questions since then?"
+ },
+ {
+  "speaker": "student",
+  "text": "No. I stopped. I just sit at the back now and look at my notes. I'm really embarrassed, honestly, I think about it before every lecture."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That seems like a lot to carry into every class. What would make the room feel safer?"
+ },
+ {
+  "speaker": "student",
+  "text": "I don't know. Maybe if I could just undo that day."
+ }
+]

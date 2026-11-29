@@ -1,0 +1,26 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "Welcome back. I have time today to go through whatever is on your mind, so what would you like to cover?"
+ },
+ {
+  "speaker": "student",
+  "text": "Two things. I need to confirm when spring registration opens, and, um, if the career center has drop-in hours. That's pretty much it."
+ },
+ {
+  "speaker": "counselor",
+  "text": "Registration opens Monday at nine in the morning. The career center has drop-in hours on Wednesday afternoons, no appointment needed."
+ },
+ {
+  "speaker": "student",
+  "text": "Great, I'll go this week. And my class this semester is fine, I'm actually enjoying the data course, so."
+ },
+ {
+  "speaker": "counselor",
+  "text": "I'm glad to hear it. Is there anything else you'd like to go over today?"
+ },
+ {
+  "speaker": "student",
+  "text": "Just, my housing contract renewal, but I already signed it. I just wanted to say thanks for the reminder."
+ }
+]

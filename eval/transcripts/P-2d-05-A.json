@@ -1,0 +1,26 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "Do you feel lonely here?"
+ },
+ {
+  "speaker": "student",
+  "text": "No, not really. I know it might look like that because I eat lunch alone, but I like eating alone. I have friends from my lab and we talk in the evening."
+ },
+ {
+  "speaker": "counselor",
+  "text": "Okay. Who do you see most? What has that been like day to day?"
+ },
+ {
+  "speaker": "student",
+  "text": "Two labmates, we have dinner on Thursdays. And I video call my sister on Sundays."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That sounds like a good routine. Anything you want help with? Tell me as much or as little as you want about it."
+ },
+ {
+  "speaker": "student",
+  "text": "Not really. Just the course plan for next term."
+ }
+]

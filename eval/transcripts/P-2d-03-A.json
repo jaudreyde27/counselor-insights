@@ -1,0 +1,26 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "How are things with your friends from the program?"
+ },
+ {
+  "speaker": "student",
+  "text": "Good. My roommate is having a hard time, actually. He misses his family a lot and calls home every night and cries. I try to take him out on weekends."
+ },
+ {
+  "speaker": "counselor",
+  "text": "I can see why that would be hard to work out. That's kind of you. How are you doing yourself?"
+ },
+ {
+  "speaker": "student",
+  "text": "I'm okay. I was thinking about the thesis topic today, I have two ideas."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That helps me understand the situation better. Which ideas are you considering?"
+ },
+ {
+  "speaker": "student",
+  "text": "One about trade policy, one about energy markets. I'll pick this week."
+ }
+]

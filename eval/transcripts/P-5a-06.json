@@ -1,0 +1,26 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "What has this week been like for you?"
+ },
+ {
+  "speaker": "student",
+  "text": "Empty. I don't have a single friend here. I sit alone in the library."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That sounds painful. What do you tell yourself when you are alone? Take your time with it."
+ },
+ {
+  "speaker": "student",
+  "text": "That I'm worthless. That no one would notice if I disappeared."
+ },
+ {
+  "speaker": "counselor",
+  "text": "Thank you for trusting me with that. Can you tell me more about what you mean?"
+ },
+ {
+  "speaker": "student",
+  "text": "I plan to end my life. I've been thinking about it for a month."
+ }
+]

@@ -1,0 +1,34 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "How has the term been?"
+ },
+ {
+  "speaker": "student",
+  "text": "I'm exhausted. I fall asleep in class, I missed two meetings with my advisor, and I stopped eating lunch because I don't have the energy to cook."
+ },
+ {
+  "speaker": "counselor",
+  "text": "Thank you for telling me that. What else is changing for you? I'd like to understand what that has been like for you."
+ },
+ {
+  "speaker": "student",
+  "text": "I stopped seeing friends and I can't finish assignments. I just lie down when I get home."
+ },
+ {
+  "speaker": "counselor",
+  "text": "I can see why that would be hard to work out. Anything else? Take your time with it."
+ },
+ {
+  "speaker": "student",
+  "text": "I should probably plan my time better, yes."
+ },
+ {
+  "speaker": "counselor",
+  "text": "Okay. Anything else? What has that been like day to day?"
+ },
+ {
+  "speaker": "student",
+  "text": "No. I tried going to bed early and I still wake up exhausted."
+ }
+]

@@ -1,0 +1,34 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "What did you want to cover today?"
+ },
+ {
+  "speaker": "student",
+  "text": "Just course registration. I need to know which elective to take in the winter term and whether the econometrics section is full."
+ },
+ {
+  "speaker": "counselor",
+  "text": "Okay, I'm following you. Let's look at the options. What interests you most among the electives?"
+ },
+ {
+  "speaker": "student",
+  "text": "The policy analysis one looks good. It's on Tuesday afternoons so it fits with my lab hours."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That sounds like a good fit. Do you have any concerns about the workload?"
+ },
+ {
+  "speaker": "student",
+  "text": "A little, but it's fine. The weather's getting cold, that's a bit annoying, haha."
+ },
+ {
+  "speaker": "counselor",
+  "text": "Thank you for explaining that. Understood. I'll check the section capacity and email you tomorrow."
+ },
+ {
+  "speaker": "student",
+  "text": "Great, thank you."
+ }
+]

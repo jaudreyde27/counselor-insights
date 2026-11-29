@@ -1,0 +1,34 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "How are things going?"
+ },
+ {
+  "speaker": "student",
+  "text": "Still the money system. I got another late fee because I didn't know the credit card statement date is different from the due date. I'm confused about how any of this works."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That makes sense, and it's useful to hear. What happened with the collections bill from last time?"
+ },
+ {
+  "speaker": "student",
+  "text": "I paid half but I don't know how to dispute the rest, or what it does to my credit. I don't know what credit score even means here."
+ },
+ {
+  "speaker": "counselor",
+  "text": "Okay, I'm following you. What would help you most right now? Tell me as much or as little as you want about it."
+ },
+ {
+  "speaker": "student",
+  "text": "Someone to show me how to set up autopay and how to read the statement, step by step."
+ },
+ {
+  "speaker": "counselor",
+  "text": "Thank you for explaining that. Let's go through it together, starting with the account you already have."
+ },
+ {
+  "speaker": "student",
+  "text": "Yes, please."
+ }
+]

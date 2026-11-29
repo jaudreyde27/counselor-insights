@@ -1,0 +1,34 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "Thanks for coming in today. I know the last few weeks have involved some news from home, so I wanted to check in on how you're doing, whenever you're ready."
+ },
+ {
+  "speaker": "student",
+  "text": "Yeah. My grandmother passed away on the ninth. Um, I found out from a voice message my cousin sent at like four in the morning."
+ },
+ {
+  "speaker": "counselor",
+  "text": "I'm so sorry. That's a lot to take in, especially hearing it that way. How have you been since then?"
+ },
+ {
+  "speaker": "student",
+  "text": "I didn't go back for the funeral. The flight was too much and I have midterms and, it's what she would have said, to stay and finish. But I keep thinking I should be standing there with everyone."
+ },
+ {
+  "speaker": "counselor",
+  "text": "It sounds like being apart from your family during this has been very painful. What have the days been like?"
+ },
+ {
+  "speaker": "student",
+  "text": "I watched the funeral on a video call, on my phone, sitting on my bed. My aunt held the phone up so I could see. Then it ended and it was just a regular Tuesday here."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That sounds incredibly hard. Is there anyone you've been able to lean on here?"
+ },
+ {
+  "speaker": "student",
+  "text": "My roommate made me tea, that was nice. But she didn't know my grandmother, so. It's not the same."
+ }
+]

@@ -1,0 +1,26 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "You wanted to use today to go over your to-do list. What's on it?"
+ },
+ {
+  "speaker": "student",
+  "text": "A phone plan, a bus pass, and a package that I think went to the wrong place. I don't know how any of them work. At home you buy a SIM card at a small shop and that's it."
+ },
+ {
+  "speaker": "counselor",
+  "text": "I can see why that would be hard to work out. Let's take them one at a time. What's the issue with the phone plan?"
+ },
+ {
+  "speaker": "student",
+  "text": "There are so many options, prepaid, postpaid, a contract. They ask for a credit check, and I don't have any credit history here, I didn't even know that was a thing."
+ },
+ {
+  "speaker": "counselor",
+  "text": "And the package?"
+ },
+ {
+  "speaker": "student",
+  "text": "The notice says redeliver or pickup, but there's no one to call. I also don't know how to mail something myself. I keep standing in lines at the wrong counter."
+ }
+]

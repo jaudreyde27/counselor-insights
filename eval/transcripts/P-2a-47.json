@@ -1,0 +1,26 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "Let's plan around the winter break. You said you want to go home?"
+ },
+ {
+  "speaker": "student",
+  "text": "Yes, in December, for three weeks. I booked the ticket already. Then someone told me I need a signature on a document before I leave, and I don't know what it is, or if I need it, or if it expires."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That's a good thing to sort out before the ticket date gets closer. What else have you heard about traveling and coming back?"
+ },
+ {
+  "speaker": "student",
+  "text": "That I should carry some papers when I come back, but I don't know which. I'm not sure if my program has to send something. I don't know whether I'm supposed to do something before or after the trip."
+ },
+ {
+  "speaker": "counselor",
+  "text": "It sounds like you'd like a checklist."
+ },
+ {
+  "speaker": "student",
+  "text": "Yes, please. I only want to know what to prepare."
+ }
+]

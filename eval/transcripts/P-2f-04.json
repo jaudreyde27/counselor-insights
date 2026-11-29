@@ -1,0 +1,34 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "What has been on your mind this week?"
+ },
+ {
+  "speaker": "student",
+  "text": "The thesis defense. I'm so anxious I can't focus, my heart races when I think about the date."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That helps me understand the situation better. How often does that happen? Take your time with it."
+ },
+ {
+  "speaker": "student",
+  "text": "Every day. I check the schedule over and over, I'm afraid I will freeze."
+ },
+ {
+  "speaker": "counselor",
+  "text": "I appreciate you being open about that. Anything else weighing on you? What has that been like day to day?"
+ },
+ {
+  "speaker": "student",
+  "text": "The registrar lost my form so there's a delay, but it's being fixed."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That makes sense, and it's useful to hear. Anything else?"
+ },
+ {
+  "speaker": "student",
+  "text": "I don't always know when to speak up in social things here."
+ }
+]

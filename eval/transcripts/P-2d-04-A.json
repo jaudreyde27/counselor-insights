@@ -1,0 +1,26 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "How have you been settling in this term compared with last year?"
+ },
+ {
+  "speaker": "student",
+  "text": "Much better. My first semester I was really homesick, I cried a lot. But that's over now. I have my routine, my friends, I go home in the summer and I'm fine with it."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That helps me understand the situation better. That's a big change. What helped you?"
+ },
+ {
+  "speaker": "student",
+  "text": "Time, I think. And joining the student association."
+ },
+ {
+  "speaker": "counselor",
+  "text": "I appreciate you being open about that. Are there activities this term? Take your time with it."
+ },
+ {
+  "speaker": "student",
+  "text": "Yes, they have a trip to the mountains in November. I signed up."
+ }
+]

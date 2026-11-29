@@ -1,0 +1,26 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "How are you preparing for the midterms?"
+ },
+ {
+  "speaker": "student",
+  "text": "Studying alone mostly. The others have study groups and families who send care packages and friends to call. I'm the only one from my country in the program, so there isn't anyone who understands what it's like."
+ },
+ {
+  "speaker": "counselor",
+  "text": "I can see why that would be hard to work out. What would a group do for you right now?"
+ },
+ {
+  "speaker": "student",
+  "text": "Share notes, quiz each other, tell me what the professor focuses on. But I'm not in any group, nobody invited me and I don't have a network to ask through. If I get stuck, there's no one to message."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That helps me understand the situation better. Are there people in your program you could approach?"
+ },
+ {
+  "speaker": "student",
+  "text": "Maybe, but without a connection it's hard to start."
+ }
+]

@@ -1,0 +1,26 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "Let's talk about your scholarship. Where do things stand?"
+ },
+ {
+  "speaker": "student",
+  "text": "It's fine. My GPA is above the requirement and the renewal is automatic. Honestly if I lost my funding I'd be stressed, but that is not going to happen, so I don't think about it."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That sounds reassuring. When is the next review of the scholarship? Tell me as much or as little as you want about it."
+ },
+ {
+  "speaker": "student",
+  "text": "In May. I just have to submit the transcript."
+ },
+ {
+  "speaker": "counselor",
+  "text": "Thank you for explaining that. Do you want to go over the renewal form together?"
+ },
+ {
+  "speaker": "student",
+  "text": "Sure, maybe next week. It's only one page."
+ }
+]

@@ -1,0 +1,42 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "How have things been?"
+ },
+ {
+  "speaker": "student",
+  "text": "Presentations. I have to present in two weeks and I'm afraid I can't explain my analysis in English quickly, I keep losing words when I speak."
+ },
+ {
+  "speaker": "counselor",
+  "text": "I appreciate you being open about that. What have you been doing to prepare?"
+ },
+ {
+  "speaker": "student",
+  "text": "Writing a script and translating it. But in the Q&A I freeze because I can't find the words in time."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That makes sense, and it's useful to hear. What happens after a presentation like that?"
+ },
+ {
+  "speaker": "student",
+  "text": "I leave feeling like I couldn't show what I know. The professors ask me to repeat things a lot."
+ },
+ {
+  "speaker": "counselor",
+  "text": "Okay, I'm following you. Is there anything else you wanted to mention today? What has that been like day to day?"
+ },
+ {
+  "speaker": "student",
+  "text": "Yes, I've been missing home again. My grandmother is sick and I can't go, and I cry sometimes at night."
+ },
+ {
+  "speaker": "counselor",
+  "text": "I'm sorry, that sounds really hard to carry. Have you told your family how you feel?"
+ },
+ {
+  "speaker": "student",
+  "text": "No, I haven't told them how bad it is."
+ }
+]

@@ -1,0 +1,26 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "You sounded furious in your email. What happened?"
+ },
+ {
+  "speaker": "student",
+  "text": "My landlord let a contractor into my apartment without telling me, and the heating was off for three days. I'm so angry I could scream at him."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That sounds infuriating. What did you do? Tell me as much or as little as you want about it."
+ },
+ {
+  "speaker": "student",
+  "text": "I called him and he hung up. I'm so sick of being ignored, I want to tell everyone what a terrible person he is."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That makes sense, and it's useful to hear. What would feel like a good outcome?"
+ },
+ {
+  "speaker": "student",
+  "text": "To get a refund and a written apology. I'm filing a complaint, I am furious."
+ }
+]

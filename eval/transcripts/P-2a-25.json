@@ -1,0 +1,34 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "How did the meeting with your advisor go on Friday?"
+ },
+ {
+  "speaker": "student",
+  "text": "Great, as usual. He said it was interesting, but needed more depth. I always love to hear that. Very helpful."
+ },
+ {
+  "speaker": "counselor",
+  "text": "It sounds like the feedback didn't give you much to work with. Can you tell me what you were hoping to hear from him?"
+ },
+ {
+  "speaker": "student",
+  "text": "Something I can actually do. Which section? What kind of depth? I asked and he said, you'll figure it out. I've been figuring it out for three months. I'm basically guessing what he wants and then he says no again."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That sounds like it's been a long stretch of guessing."
+ },
+ {
+  "speaker": "student",
+  "text": "It has. And I see other students whose advisors give them a list of what to fix. I do not understand why I'm the one who gets riddles. I'm tired of acting like it's fine."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That seems like a reasonable thing to want from a meeting like that. What would feel fair to you going forward?"
+ },
+ {
+  "speaker": "student",
+  "text": "A clear answer. Is that too much? I don't think that's too much."
+ }
+]

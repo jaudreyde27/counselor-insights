@@ -1,0 +1,42 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "What is on your mind?"
+ },
+ {
+  "speaker": "student",
+  "text": "I'm so frustrated. My group never does their part and I end up redoing everything."
+ },
+ {
+  "speaker": "counselor",
+  "text": "I can see why that would be hard to work out. What else? I'd like to understand what that has been like for you."
+ },
+ {
+  "speaker": "student",
+  "text": "I can't manage my time. I start everything the night before and I'm always late."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That helps me understand the situation better. How does the group issue play out?"
+ },
+ {
+  "speaker": "student",
+  "text": "It happens every week. I'm angry and I feel I do the work of three people."
+ },
+ {
+  "speaker": "counselor",
+  "text": "I appreciate you being open about that. And the time? Take your time with it."
+ },
+ {
+  "speaker": "student",
+  "text": "I pull all-nighters and miss deadlines. I don't know how to break big tasks into steps."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That makes sense, and it's useful to hear. Anything else?"
+ },
+ {
+  "speaker": "student",
+  "text": "The apartment is cold."
+ }
+]

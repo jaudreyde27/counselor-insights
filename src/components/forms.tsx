@@ -10,7 +10,7 @@ import { Field, inputClass, primaryButton, SmallCaps } from "./ui";
 
 const today = () => new Date().toISOString().slice(0, 10);
 
-type Mode = "audio" | "transcript" | "paste";
+type Mode = "audio" | "transcript";
 
 const AUDIO_ACCEPT = "audio/mpeg,audio/mp4,audio/x-m4a,audio/wav,.mp3,.m4a,.wav";
 const TRANSCRIPT_ACCEPT = ".txt,.json,text/plain,application/json";
@@ -20,7 +20,7 @@ const fileClass =
 const smallFileClass =
   "block w-full text-xs text-muted file:mr-2 file:cursor-pointer file:rounded-md file:border-0 file:bg-accent file:px-3 file:py-1.5 file:text-xs file:font-medium file:text-white hover:file:bg-accent-dark";
 
-/** Audio / Transcript file / Paste switch. Audio is first, and the default. */
+/** Audio / Transcript switch. Audio is first, and the default. */
 function ModeTabs({ mode, setMode, small = false }: { mode: Mode; setMode: (m: Mode) => void; small?: boolean }) {
   const tab = (m: Mode, label: string) => (
     <button
@@ -39,15 +39,8 @@ function ModeTabs({ mode, setMode, small = false }: { mode: Mode; setMode: (m: M
     <div role="tablist" className="inline-flex gap-1 rounded-lg border border-line bg-canvas p-0.5">
       {tab("audio", small ? "Audio" : "Audio recording")}
       {tab("transcript", small ? "Transcript" : "Transcript file")}
-      {tab("paste", small ? "Paste" : "Paste text")}
     </div>
   );
-}
-
-const PASTE_HELP = 'Each line starts with "Counselor:" or "Student:".';
-
-function consentText(mode: Mode) {
-  return mode === "audio" ? "The student has consented to this recording" : "The student has consented to this transcript being analyzed";
 }
 
 /**
@@ -64,6 +57,12 @@ function UploadSection({ mode, setMode, optional = false }: { mode: Mode; setMod
           <Field label="Session recording" required={!optional} help="MP3, M4A or WAV. Recordings are about 10 to 15 minutes.">
             <input type="file" name="audio_file" accept={AUDIO_ACCEPT} required={!optional && mode === "audio"} className={fileClass} />
           </Field>
+          <label className="flex items-start gap-2 text-sm">
+            <input type="checkbox" name="consent" required={!optional && mode === "audio"} className="mt-0.5 h-4 w-4 accent-accent" />
+            <span>
+              The student has consented to this recording{!optional && <span className="ml-0.5 text-red-600">*</span>}
+            </span>
+          </label>
         </div>
         <div className={mode === "transcript" ? "block" : "hidden"}>
           <Field
@@ -80,15 +79,6 @@ function UploadSection({ mode, setMode, optional = false }: { mode: Mode; setMod
             />
           </Field>
         </div>
-        <div className={mode === "paste" ? "block" : "hidden"}>
-          <Field label="Pasted transcript" help={PASTE_HELP}>
-            <textarea name="pasted_text" rows={8} className={`${inputClass} font-mono text-xs`} placeholder={"Counselor: How has the week been?\nStudent: ..."} />
-          </Field>
-        </div>
-        <label className="mt-3 flex items-start gap-2 text-sm">
-          <input type="checkbox" name="consent" className="mt-0.5 h-4 w-4 accent-accent" />
-          <span>{consentText(mode)}</span>
-        </label>
       </div>
     </div>
   );
@@ -179,24 +169,6 @@ function useSessionSubmit(action: (fd: FormData) => void, mode: Mode, optional: 
       return;
     }
     data.delete("audio_file"); // never send a recording through a form action
-
-    // pasted text goes through the same path as a transcript file
-    const pasted = String(data.get("pasted_text") ?? "").trim();
-    data.delete("pasted_text");
-    if (mode === "paste") {
-      data.delete("transcript_file");
-      if (pasted) data.set("transcript_file", new File([pasted], "pasted.txt", { type: "text/plain" }));
-      else if (!optional) {
-        setError("Paste the transcript first.");
-        return;
-      }
-    }
-    const tf = data.get("transcript_file");
-    const hasTranscript = tf instanceof File && tf.size > 0;
-    if (hasTranscript && data.get("consent") !== "on") {
-      setError("Please confirm the student consented to this transcript being analyzed.");
-      return;
-    }
     startTransition(() => action(data));
   };
   return { onSubmit, error, progress, busy };
@@ -381,24 +353,16 @@ export function AddSessionForm({ studentId }: { studentId: string }) {
           Date
           <input name="session_date" type="date" required defaultValue={v.session_date || today()} className={smallInput} />
         </label>
-        <label className="flex items-center gap-1.5 text-xs">
-          <input type="checkbox" name="consent" required className="h-3.5 w-3.5 accent-accent" />
-          {mode === "audio" ? "Student consented to this recording" : "Student consented to this transcript being analyzed"}
-        </label>
+        {mode === "audio" && (
+          <label className="flex items-center gap-1.5 text-xs">
+            <input type="checkbox" name="consent" required className="h-3.5 w-3.5 accent-accent" />
+            Student consented to this recording
+          </label>
+        )}
         <button className={`${primaryButton} px-3 py-1.5`} disabled={pending || busy}>
           {pending || busy ? "Adding…" : "Add session"}
         </button>
       </div>
-      {mode === "paste" && (
-        <textarea
-          name="pasted_text"
-          rows={7}
-          required
-          aria-label="Pasted transcript"
-          placeholder={"Counselor: How has the week been?\nStudent: ..."}
-          className={`${inputClass} mt-3 font-mono text-xs`}
-        />
-      )}
       {progress !== null && (
         <div className="mt-2">
           <UploadProgress percent={progress} />

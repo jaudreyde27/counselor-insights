@@ -1,0 +1,34 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "How are you doing?"
+ },
+ {
+  "speaker": "student",
+  "text": "I feel guilty. My brother is working double shifts so I can study here, and I enjoy myself and feel terrible."
+ },
+ {
+  "speaker": "counselor",
+  "text": "I can see why that would be hard to work out. What else? What has that been like day to day?"
+ },
+ {
+  "speaker": "student",
+  "text": "My mother calls and asks me to send money for my sister's fees every month, and I'm the oldest, so I do it."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That helps me understand the situation better. How does the guilt show up? Tell me as much or as little as you want about it."
+ },
+ {
+  "speaker": "student",
+  "text": "I can't buy anything for myself without thinking of them, I can't enjoy a meal."
+ },
+ {
+  "speaker": "counselor",
+  "text": "I appreciate you being open about that. And the requests?"
+ },
+ {
+  "speaker": "student",
+  "text": "They come every month, and I have to handle some paperwork for my father too. It takes hours."
+ }
+]

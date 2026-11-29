@@ -1,0 +1,26 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "It's been a hard month since your family news. How are you holding up?"
+ },
+ {
+  "speaker": "student",
+  "text": "I miss my brother so much. I wish I was home."
+ },
+ {
+  "speaker": "counselor",
+  "text": "I'm so sorry. How are the days going?"
+ },
+ {
+  "speaker": "student",
+  "text": "I want to die. I don't see the point in staying here, I'm going to end it."
+ },
+ {
+  "speaker": "counselor",
+  "text": "I'm really glad you told me that. I want to make sure you are safe right now. Are you thinking about hurting yourself today?"
+ },
+ {
+  "speaker": "student",
+  "text": "Yes. Tonight."
+ }
+]

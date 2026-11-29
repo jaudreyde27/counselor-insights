@@ -1,0 +1,34 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "You mentioned an email you sent to your advisor last week. Would you like to talk about it?"
+ },
+ {
+  "speaker": "student",
+  "text": "Oh, it was nothing. I replied-all to the whole department with something that was meant for my advisor only. It had my draft complaint about the lab schedule in it."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That sounds like a stressful moment. What happened when you realized?"
+ },
+ {
+  "speaker": "student",
+  "text": "I looked at my screen for like a full minute. I wanted to disappear. I walked to the bathroom and I just stood there. And then I avoided the lab for two days, I did everything from home so nobody would look at me."
+ },
+ {
+  "speaker": "counselor",
+  "text": "Two days is a long time to stay away. What did you imagine they would think?"
+ },
+ {
+  "speaker": "student",
+  "text": "That I'm careless and unprofessional. My advisor wrote back something nice and short, but I still can't look at her. I keep going over it at night. I cringe just talking about it now."
+ },
+ {
+  "speaker": "counselor",
+  "text": "Is there something that makes the feeling lighter?"
+ },
+ {
+  "speaker": "student",
+  "text": "Not really. I just don't want to go back to that hallway."
+ }
+]

@@ -1,0 +1,26 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "Who do you talk to when you're stressed?"
+ },
+ {
+  "speaker": "student",
+  "text": "Nobody. I don't have anyone. When I'm stressed I handle it alone, every time."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That makes sense, and it's useful to hear. Has it always been like that here?"
+ },
+ {
+  "speaker": "student",
+  "text": "Since I came. My roommate is never there, my friends are busy, and I have no one to ask for help, even when I was sick."
+ },
+ {
+  "speaker": "counselor",
+  "text": "Okay, I'm following you. What has it affected? Take your time with it."
+ },
+ {
+  "speaker": "student",
+  "text": "I carry everything by myself and it builds up. I feel there's no one I can turn to, ever."
+ }
+]

@@ -1,0 +1,26 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "How are you settling in off campus?"
+ },
+ {
+  "speaker": "student",
+  "text": "It's a lot. I don't know how to do things here. The laundry app, the bus pass, the bank app, the city trash rules, I keep getting it wrong."
+ },
+ {
+  "speaker": "counselor",
+  "text": "I can see why that would be hard to work out. Can you give me an example from this week?"
+ },
+ {
+  "speaker": "student",
+  "text": "I got a fine for putting the bins out on the wrong day. And last week I missed the bus because I didn't understand the schedule app, I was late to the lab."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That helps me understand the situation better. How is it affecting you?"
+ },
+ {
+  "speaker": "student",
+  "text": "I spend hours figuring out simple things. It's draining, and I feel behind on everything else."
+ }
+]

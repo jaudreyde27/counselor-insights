@@ -1,0 +1,26 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "You said a company offered you a paid part-time role. How did you feel about it?"
+ },
+ {
+  "speaker": "student",
+  "text": "I was excited, then I checked the rule again. I know exactly what it says, I can only work on campus during the semester. This job is off campus. So I can't take it, it's not a question of understanding it."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That sounds like a real disappointment. What did you do after you read it?"
+ },
+ {
+  "speaker": "student",
+  "text": "I wrote to them and said I'm not able to start until the summer. They said the role would be filled by then. It's a good job, directly in my field, and I just can't do it because of the rule."
+ },
+ {
+  "speaker": "counselor",
+  "text": "Okay, I'm following you. Have you looked at whether any exceptions apply?"
+ },
+ {
+  "speaker": "student",
+  "text": "I already asked the international office. They said no, nothing for this situation. So it's closed, I think."
+ }
+]

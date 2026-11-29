@@ -1,0 +1,26 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "How is your research moving along this term?"
+ },
+ {
+  "speaker": "student",
+  "text": "Slowly. The assistantship needs twenty hours a week, it's the condition of my funding. Grading, office hours, lab setup. That's half of my daytime."
+ },
+ {
+  "speaker": "counselor",
+  "text": "I appreciate you being open about that. How does that affect your thesis time?"
+ },
+ {
+  "speaker": "student",
+  "text": "I only do the thesis at night and on weekends. If I cut the hours, I lose the stipend, and the tuition waiver goes with it. So I can't change it. My advisor said it's the department rule."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That makes sense, and it's useful to hear. Has anyone talked about adjusting it?"
+ },
+ {
+  "speaker": "student",
+  "text": "They said maybe next year, when a different position opens. But I need to finish before that."
+ }
+]

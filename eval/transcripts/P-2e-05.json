@@ -1,0 +1,34 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "You mentioned in your email that you've had a hard week. What happened?"
+ },
+ {
+  "speaker": "student",
+  "text": "I found out I can't take the paid research position over the summer. The rules for my permission say it's not allowed outside the department. So I can't work there, even though they offered it."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That sounds like a real setback. How have you been since you found out?"
+ },
+ {
+  "speaker": "student",
+  "text": "Worried all the time. I wake up at three or four and I can't sleep, my mind just goes through what I'll do for money. I keep thinking something else will go wrong."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That helps me understand the situation better. What does the worry focus on?"
+ },
+ {
+  "speaker": "student",
+  "text": "That I'll run out of money and I won't be allowed to fix it. If something else comes up I can't just take a job. I can't stop thinking about it."
+ },
+ {
+  "speaker": "counselor",
+  "text": "I appreciate you being open about that. Have you been able to talk to anyone about this?"
+ },
+ {
+  "speaker": "student",
+  "text": "The international office confirmed the rule. So it's really not possible, it's not a misunderstanding."
+ }
+]

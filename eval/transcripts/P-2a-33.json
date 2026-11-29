@@ -1,0 +1,26 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "You said last week you got invited to a dinner party. How did it go?"
+ },
+ {
+  "speaker": "student",
+  "text": "It was okay, but I didn't know what to do. Should I bring something? Should I arrive on time or a little late? I asked three people and I got three answers."
+ },
+ {
+  "speaker": "counselor",
+  "text": "Okay, I'm following you. That's a lot of uncertainty before an event. What happened once you got there?"
+ },
+ {
+  "speaker": "student",
+  "text": "People were doing small talk, like, how was your weekend, and then they move on to another person after one minute. I don't know how to start or how to end a conversation like that. At home you stay with one person for the whole night."
+ },
+ {
+  "speaker": "counselor",
+  "text": "So the rhythm of it was different from what you expected."
+ },
+ {
+  "speaker": "student",
+  "text": "Yes. I also don't know how direct to be. I said I didn't like something and I think it was too much. Nobody told me the rules."
+ }
+]

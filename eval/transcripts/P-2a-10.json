@@ -1,0 +1,34 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "How have your evenings been? I know you were adjusting your schedule after the new class started."
+ },
+ {
+  "speaker": "student",
+  "text": "Fine, I like quiet. I get home, I cook one thing, I do the problem sets. It's very productive."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That sounds structured. Is there anyone you talk to in the evenings?"
+ },
+ {
+  "speaker": "student",
+  "text": "Not really. I text my parents on Sundays. Some days the first time I talk out loud is when I order coffee, and the next time is the next morning. I noticed that last week and it was kind of strange."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That does sound like a long stretch without talking. How did it feel when you noticed?"
+ },
+ {
+  "speaker": "student",
+  "text": "Like the apartment is really big for one person. I leave the TV on now so there's noise. I know it's silly, but it helps."
+ },
+ {
+  "speaker": "counselor",
+  "text": "It doesn't sound silly. Does the quiet still feel like something you like?"
+ },
+ {
+  "speaker": "student",
+  "text": "Not as much as I said. It used to be nice. Now sometimes it just feels like I'm the only one here."
+ }
+]

@@ -1,0 +1,26 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "How did the first paper go?"
+ },
+ {
+  "speaker": "student",
+  "text": "I handed in my first paper and my advisor said it was just summary. Nobody told me what a real argument looks like here. In my country we write what the textbook says, so I don't know the difference, and I don't know what the professor wants from me."
+ },
+ {
+  "speaker": "counselor",
+  "text": "I appreciate you being open about that. That's a common gap. What happened after you got the feedback?"
+ },
+ {
+  "speaker": "student",
+  "text": "I rewrote it twice but I'm guessing, um, each time."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That makes sense, and it's useful to hear. Is there an example you could look at together?"
+ },
+ {
+  "speaker": "student",
+  "text": "I haven't seen one. I'd like that."
+ }
+]

@@ -26,6 +26,8 @@ const criteriaSchema = z.looseObject({
   domains: z.array(domainSchema).min(1),
   sub_drivers: z.array(subDriverSchema).min(1),
   classification_rules: z.array(z.string().min(1)),
+  /** Retired sub-driver ids and the id that replaced them, so old saved results and keys still resolve. */
+  aliases: z.record(z.string(), z.string()).optional(),
 });
 
 export type Domain = z.infer<typeof domainSchema>;
@@ -60,6 +62,12 @@ export function parseCriteria(raw: unknown): Criteria {
   }
 
   const subById = new Map(data.sub_drivers.map((s) => [s.id, s]));
+  for (const [old, target] of Object.entries(data.aliases ?? {})) {
+    if (subById.has(old)) throw new Error(`Criteria config: alias "${old}" is still a sub-driver`);
+    const t = subById.get(target);
+    if (!t) throw new Error(`Criteria config: alias "${old}" points to unknown sub-driver "${target}"`);
+    subById.set(old, t);
+  }
   const domainById = new Map(data.domains.map((d) => [d.id, d]));
   return { ...data, subDriver: (id) => subById.get(id), domain: (id) => domainById.get(id) };
 }

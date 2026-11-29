@@ -1,0 +1,34 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "You mentioned the lab runs late on Wednesdays. Is that a scheduling problem for you?"
+ },
+ {
+  "speaker": "student",
+  "text": "Not exactly the schedule. It's that I finish at ten and I have to walk home through the parking lot and the street behind the library. I'm just afraid the whole way."
+ },
+ {
+  "speaker": "counselor",
+  "text": "I'd like to understand that better. Can you tell me more about what the walk home is like for you at night?"
+ },
+ {
+  "speaker": "student",
+  "text": "I don't know the area well, and there was an alert email about someone being followed last month. Now I walk really fast with my keys in my hand and I check behind me every few steps. When I get to my building my heart is still racing."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That sounds frightening. Has it changed what you do?"
+ },
+ {
+  "speaker": "student",
+  "text": "I stopped staying late for the Wednesday sessions, so I'm behind with my samples. I'd rather be behind than be out there. I feel jumpy all the time, even in the daytime now."
+ },
+ {
+  "speaker": "counselor",
+  "text": "Thank you for telling me, I know it wasn't easy to bring up. That's a lot to be holding, especially on top of your coursework and lab."
+ },
+ {
+  "speaker": "student",
+  "text": "Yeah. I didn't want to complain about it."
+ }
+]

@@ -1,0 +1,26 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "How have you been settling in this term?"
+ },
+ {
+  "speaker": "student",
+  "text": "Not well. I'm really homesick, I cry a lot at night. I thought it would get better after a year and it hasn't."
+ },
+ {
+  "speaker": "counselor",
+  "text": "I appreciate you being open about that. I'm sorry to hear that. What is it like day to day?"
+ },
+ {
+  "speaker": "student",
+  "text": "I wake up and the first thing I do is check what time it is at home. I don't enjoy things here, I just count days until summer."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That makes sense, and it's useful to hear. How is it affecting your classes?"
+ },
+ {
+  "speaker": "student",
+  "text": "I go, but I'm not really there. I don't want to join activities, I just want to be at home."
+ }
+]

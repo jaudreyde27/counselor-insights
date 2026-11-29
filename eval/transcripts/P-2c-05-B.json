@@ -1,0 +1,26 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "What has the past month been like for you?"
+ },
+ {
+  "speaker": "student",
+  "text": "Lonely, mostly. I don't have anyone to eat with. I eat in my room most nights. I've been here since August and I still don't know anybody well."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That sounds hard. What do the evenings look like? What has that been like day to day?"
+ },
+ {
+  "speaker": "student",
+  "text": "Quiet. I scroll my phone. On weekends I sometimes don't speak to anyone the whole day, I, I noticed that last week."
+ },
+ {
+  "speaker": "counselor",
+  "text": "I appreciate you being open about that. How is it affecting you? Tell me as much or as little as you want about it."
+ },
+ {
+  "speaker": "student",
+  "text": "I stopped going to events because I go alone and feel worse. And I don't sleep well, I just lie awake thinking about it."
+ }
+]

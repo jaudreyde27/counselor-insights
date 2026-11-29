@@ -1,0 +1,34 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "How is your housing?"
+ },
+ {
+  "speaker": "student",
+  "text": "Terrible. No heating, there's mold, I've been sleeping at the library. I missed three classes this week because I'm so tired."
+ },
+ {
+  "speaker": "counselor",
+  "text": "Thank you for explaining that. What has that done to you? Tell me as much or as little as you want about it."
+ },
+ {
+  "speaker": "student",
+  "text": "I can't study at home, I failed a quiz, and I lost my job shift because I overslept. It has taken over my days."
+ },
+ {
+  "speaker": "counselor",
+  "text": "I can see why that would be hard to work out. Anything else? I'd like to understand what that has been like for you."
+ },
+ {
+  "speaker": "student",
+  "text": "I feel a bit lonely too, I guess."
+ },
+ {
+  "speaker": "counselor",
+  "text": "Okay. Anything else?"
+ },
+ {
+  "speaker": "student",
+  "text": "No. I'm looking at moving but the lease runs to June."
+ }
+]

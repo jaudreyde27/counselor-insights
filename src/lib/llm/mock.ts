@@ -2,7 +2,7 @@ import { readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { normalizeForQuote } from "../analysis/verify";
 import type { Call1Output, Call2Output } from "../analysis/types";
-import { KEYWORD_RULES } from "./mock-rules";
+import { FLAG_RULES, KEYWORD_RULES } from "./mock-rules";
 import type { LlmClient, LlmRequest } from "./types";
 
 interface CannedFixture {
@@ -76,6 +76,22 @@ function sentenceContaining(text: string, needle: string): string | undefined {
   return sentences.map((s) => s.trim()).find((s) => s.toLowerCase().includes(needle));
 }
 
+/** Crisis flags by keyword, from student lines only. */
+function mockFlags(utterances: PromptUtterance[]): Call1Output["flags"] {
+  const flags: Call1Output["flags"] = [];
+  for (const rule of FLAG_RULES) {
+    for (const u of utterances.filter((x) => x.speaker === "student")) {
+      const keyword = rule.keywords.find((k) => u.text.toLowerCase().includes(k));
+      const quote = keyword && sentenceContaining(u.text, keyword);
+      if (quote) {
+        flags.push({ flag_type: rule.flag_type, utterance_id: u.id, quote });
+        break;
+      }
+    }
+  }
+  return flags;
+}
+
 function mockCall1(utterances: PromptUtterance[]): Call1Output {
   const fp = fingerprintOf(utterances.map((u) => u.text));
   const canned = loadCanned().find((c) => c.fingerprint === fp);
@@ -98,6 +114,7 @@ function mockCall1(utterances: PromptUtterance[]): Call1Output {
           evidence: resolve(t.evidence),
         }))
         .filter((t) => t.evidence.length > 0),
+      flags: mockFlags(utterances),
     };
   }
 
@@ -121,7 +138,7 @@ function mockCall1(utterances: PromptUtterance[]): Call1Output {
     }
     if (themes.length >= 4) break; // a short list, like the real analysis
   }
-  return { themes };
+  return { themes, flags: mockFlags(utterances) };
 }
 
 const FALLBACK_BY_DOMAIN: Record<string, (label: string) => { topic: string; open: string; approach: string }> = {

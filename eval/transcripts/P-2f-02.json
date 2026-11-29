@@ -1,0 +1,34 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "What do you most want to talk about today?"
+ },
+ {
+  "speaker": "student",
+  "text": "My work permission. The rules say I can't work off campus, and the job I was offered is off campus."
+ },
+ {
+  "speaker": "counselor",
+  "text": "Thank you for explaining that. What happened with the offer? Tell me as much or as little as you want about it."
+ },
+ {
+  "speaker": "student",
+  "text": "They need me to start in January and I can't, so I'll lose it. I asked the office twice and the answer is no."
+ },
+ {
+  "speaker": "counselor",
+  "text": "I can see why that would be hard to work out. What does that mean for you?"
+ },
+ {
+  "speaker": "student",
+  "text": "No income this summer. I can't take any paid work, even small things. It's a rule I can't get around."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That helps me understand the situation better. Anything else?"
+ },
+ {
+  "speaker": "student",
+  "text": "My English in interviews is not great, I get stuck sometimes."
+ }
+]

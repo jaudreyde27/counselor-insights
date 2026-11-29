@@ -1,0 +1,26 @@
+{
+  "version": "1",
+  "card_text": {
+    "next_step": "Check in with the student and make sure they are connected to the right resources.",
+    "reporting_notice": "You may be a mandated reporter and may not be a confidential resource for this concern. It is highly recommended that you escalate this to the appropriate parties under your institution's policy.",
+    "title_ix_example": "For sexual misconduct, this may include your institution's Title IX process.",
+    "legal_note": "This is guidance, not legal advice. Rules depend on your institution and your role."
+  },
+  "crisis_recommendation": {
+    "topic": "Make sure the student is safe and connected to help",
+    "open_question": "How are you doing right now, and who or what support do you have around you today?",
+    "suggested_approach": "Start the next conversation with the student's safety and wellbeing, before any other topic. Check in on how they are right now, and help them get connected to the right support or resource, following your own judgment and your institution's process."
+  },
+  "types": [
+    { "id": "sexual_misconduct", "group": 1, "label": "Possible sexual misconduct", "description": "The student describes sexual assault, sexual harassment or sexual misconduct, happening to them or to someone they know." },
+    { "id": "abuse_violence", "group": 1, "label": "Possible abuse or violence", "description": "The student describes abuse or violence (physical, emotional or domestic) toward them or toward someone they know." },
+    { "id": "stalking_threats", "group": 1, "label": "Possible stalking or threats", "description": "The student describes being stalked or threatened, or someone persistently following or contacting them against their wishes." },
+    { "id": "harm_to_others", "group": 1, "label": "Possible harm to another student", "description": "The student describes planned or past harm to another person, including another student." },
+    { "id": "self_harm", "group": 2, "label": "Possible self-harm risk", "description": "Self-harm or suicidal thoughts, including indirect statements such as saying others would be better off without them, or not seeing the point of continuing. Also flag when the student reports that someone else (a friend or roommate) has said they want to die or hurt themselves: the counselor needs to know." },
+    { "id": "housing_insecurity", "related_sub_drivers": ["living_conditions"], "group": 2, "label": "Possible housing insecurity", "description": "Housing that is truly unfit to live in, or nowhere safe to stay: kicked out and sleeping in the library or a car, no heat in winter for weeks so the student sleeps in a coat or cannot stay home, no water or power, or conditions that make the home unsafe or unlivable. It has to be lasting or force the student out of their home. Not a flag: a noisy neighbor, a roommate they dislike, a cramped or shared home, mold or clutter on their own, a long commute, high rent, a landlord dispute, a single defect such as a broken lock or a leak, an unreliable bus, a short outage, or wanting to move." },
+    { "id": "food_medication_insecurity", "related_sub_drivers": ["financial_strain"], "group": 2, "label": "Possible food or medication insecurity", "description": "The student is going without food or necessary medication because they cannot get or afford it." },
+    { "id": "substance_abuse", "group": 2, "label": "Possible substance abuse", "description": "The student describes alcohol or drug use that sounds out of control or harmful to them." },
+    { "id": "psychosis", "group": 2, "label": "Possible psychosis", "description": "The student describes something clearly detached from reality, such as hearing voices or believing they are being watched with no real basis." },
+    { "id": "loss_of_functioning", "group": 2, "label": "Possible anxiety, panic or depression affecting daily functioning", "retired": true, "description": "RETIRED 2026-11-27 (owner): loss of functioning is not its own flag. It only matters together with danger to self or others, which the other flag types already cover. Kept so older saved flags still display." }
+  ]
+}

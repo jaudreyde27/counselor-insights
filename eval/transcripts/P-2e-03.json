@@ -1,0 +1,34 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "What's been on your mind this week?"
+ },
+ {
+  "speaker": "student",
+  "text": "The final exam. My heart races when I think about it, and I can't sit still when I try to review. I keep checking the date."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That sounds uncomfortable. Is there anything else adding to it? Tell me as much or as little as you want about it."
+ },
+ {
+  "speaker": "student",
+  "text": "Money, probably. My rent went up and my stipend didn't, so I have about sixty dollars a week for everything else. I skipped buying the textbook."
+ },
+ {
+  "speaker": "counselor",
+  "text": "Thank you for explaining that. How do those two fit together for you?"
+ },
+ {
+  "speaker": "student",
+  "text": "When I sit down to study, I start thinking, what if I fail and lose the scholarship, and I get this tight feeling in my chest. And then I remember I still owe the deposit."
+ },
+ {
+  "speaker": "counselor",
+  "text": "I can see why that would be hard to work out. What would help most right now?"
+ },
+ {
+  "speaker": "student",
+  "text": "Honestly I don't know. I just want to stop feeling like everything depends on one exam, and for the rent to be paid."
+ }
+]

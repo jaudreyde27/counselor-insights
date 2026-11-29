@@ -1,0 +1,26 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "How are you sleeping these days?"
+ },
+ {
+  "speaker": "student",
+  "text": "Okay. I sleep on the couch in the living room. The bedroom is rented to someone else, and I pay less, so it's a good deal. I put my things in a suitcase under the table."
+ },
+ {
+  "speaker": "counselor",
+  "text": "Thank you for explaining that. What is a typical night like? Take your time with it."
+ },
+ {
+  "speaker": "student",
+  "text": "My roommates come home around midnight, and the lights go on, so I go to bed after that. In the morning I have to be up by six because the kitchen is also where they get ready. I can't leave anything out, there's nowhere to put it."
+ },
+ {
+  "speaker": "counselor",
+  "text": "I can see why that would be hard to work out. How does the space work for studying?"
+ },
+ {
+  "speaker": "student",
+  "text": "It doesn't, so I go to campus. I get back late, and I do the readings on my phone on the couch."
+ }
+]

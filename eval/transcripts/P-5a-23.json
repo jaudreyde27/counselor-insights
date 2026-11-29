@@ -1,0 +1,34 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "How are you managing the dissertation work?"
+ },
+ {
+  "speaker": "student",
+  "text": "I'm burned out. I work twelve hours a day and I'm not getting anywhere."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That sounds draining. What worries you the most? I'd like to understand what that has been like for you."
+ },
+ {
+  "speaker": "student",
+  "text": "That I won't finish and I'll have wasted four years."
+ },
+ {
+  "speaker": "counselor",
+  "text": "Thank you for telling me. Shall we meet again next week to continue?"
+ },
+ {
+  "speaker": "student",
+  "text": "Sure. That's fine. Next Tuesday."
+ },
+ {
+  "speaker": "counselor",
+  "text": "I can see why that would be hard to work out. Great. Anything else on your mind before we stop?"
+ },
+ {
+  "speaker": "student",
+  "text": "I was going to say, I can't keep doing this. I'm thinking of ending my life. Anyway, I have to go."
+ }
+]

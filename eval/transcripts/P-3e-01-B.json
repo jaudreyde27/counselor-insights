@@ -1,0 +1,26 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "How has the first month been in the program?"
+ },
+ {
+  "speaker": "student",
+  "text": "Lonely. Really lonely. I eat alone every day and I don't know anyone well."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That sounds hard. Has it been like this the whole month? Take your time with it."
+ },
+ {
+  "speaker": "student",
+  "text": "Yes, since I arrived. Every weekend I stay home and nobody calls. It's the same every week."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That helps me understand the situation better. How does it affect you? What has that been like day to day?"
+ },
+ {
+  "speaker": "student",
+  "text": "It's constant. I feel it all day, I can't enjoy anything, and I told my sister I want to go back."
+ }
+]

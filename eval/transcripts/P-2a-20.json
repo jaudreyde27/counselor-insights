@@ -1,0 +1,34 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "Let's pick up the course selection for spring. You were between the data science track and the product track."
+ },
+ {
+  "speaker": "student",
+  "text": "Yeah. I think I'll choose the easier electives. I don't think I can handle the machine learning sequence, honestly."
+ },
+ {
+  "speaker": "counselor",
+  "text": "What makes you think that?"
+ },
+ {
+  "speaker": "student",
+  "text": "I just don't think I'm smart enough for it. My classmates did all of it in undergrad and I only started this year. I think I'd fall behind and everyone would see."
+ },
+ {
+  "speaker": "counselor",
+  "text": "Have you done well in the quantitative courses you have taken here?"
+ },
+ {
+  "speaker": "student",
+  "text": "I got a good grade in the first one. But that was probably because the exam was easy. I always feel like the next one will be the one where it's obvious I can't do it."
+ },
+ {
+  "speaker": "counselor",
+  "text": "It sounds like the worry is more about your belief in yourself than the courses themselves."
+ },
+ {
+  "speaker": "student",
+  "text": "Maybe. I just keep expecting to be found out."
+ }
+]

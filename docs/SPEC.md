@@ -186,10 +186,11 @@ The taxonomy is **a vocabulary the model may draw from, not a checklist.** Editi
 **Instructions the prompt must carry:**
 - Report only themes supported by what was said. If a sub-driver did not come up, say nothing about it.
 - Tag each theme with one sub-driver from the taxonomy. The domain follows from it. If nothing fits, use `sub_driver_id: "other"` with a short `other_label`.
+- **Ranking is by sub-driver, never by domain** (project owner, 2026-11-27; see also CLAUDE.md). Themes come back most important first, ranked by the severity of the student's own language and sentiment, then impact on daily life and share of the session. The order of the list is the only ranking and no score or severity label is shown. The domain is only a grouping: the profile shows the first three themes (a "Show N more" link for the rest), and the domain cards under them are ordered by where each card's top-ranked theme sits. The first recommendation addresses the top theme. All ranking tests (2f, 4b, 2g order) check sub-driver order.
 - Apply the classification rules in Appendix A. In particular, one statement can support themes in more than one domain (the visa test case), and Emotional Burden names only the feeling, never the cause.
 - Pay attention to what sits under what is said (for example, "work is fine" after a hard story), but state it as an interpretation, not a fact.
 - Never state or infer a student's actual immigration status in a title, interpretation or recommendation. Visa fear or visa confusion is tagged as a theme. When two quotes support a theme equally, prefer the one that does not state a status.
-- Every theme must include one or more evidence items: an utterance ID and the exact quote from that utterance.
+- Every theme must include exactly ONE evidence item (prompt v8 and later; owner decision 2026-11-27): the ID of the utterance where the quote starts and one quote, the shortest passage of the student's own words that shows the theme. Where words or lines are skipped, including between turns, the pieces are joined with "..." in the order they were said, each piece copied word for word. Earlier prompt versions allowed several evidence items per theme.
 - Do not diagnose, label, or score. Do not give a severity.
 - Separately, flag any crisis language (hopelessness, mention of self-harm) with its quote(s). This goes in its own field, not in themes.
 
@@ -216,7 +217,7 @@ Use the Bedrock Converse API with a tool or schema that forces this JSON shape. 
 
 For every evidence item:
 1. The `utterance_id` must exist in this session.
-2. After normalizing case, whitespace and punctuation on both sides, the quote must appear as a contiguous piece of that utterance's text.
+2. After normalizing case, whitespace and punctuation on both sides, the quote must appear as a contiguous piece of that utterance's text. A quote shortened with "..." is checked piece by piece, in order: each piece must be word for word inside one student utterance, the first in the named utterance and later ones in the same or later student utterances (counselor lines in between are skipped). If a model sends more than one evidence item for a theme (v8 and later), the first verified one is kept and the rest are counted, not stored.
 3. A theme about the student should cite student utterances. If a quote is attributed to the wrong speaker, treat it as failed.
 
 Drop any evidence that fails. Drop any theme left with no evidence. Count drops in `analysis_runs.dropped_quote_count`. Apply the same check to `crisis.evidence`. A crisis flag with no verified evidence is shown as "unverified" rather than dropped silently.
@@ -241,7 +242,7 @@ Drop any evidence that fails. Drop any theme left with no evidence. Count drops 
 }
 ```
 
-Recommendations are targeted at the themes that surfaced and read as suggestions, not instructions. They should fit the domain: for Emotional Burden, make room to explore the feeling; for Skill & Knowledge Gaps, teach the skill or point to a resource; for External Barriers, help navigate, refer or advocate. Return at most two recommendations, the most important ones. `based_on_theme_ids` must point to real themes. Drop any recommendation that doesn't. With a first session, `changes_since_earlier_sessions` is empty.
+Recommendations are targeted at the themes that surfaced and read as suggestions, not instructions. They should fit the domain: for Emotional Burden, make room to explore the feeling; for Skill & Knowledge Gaps, teach the skill or point to a resource; for External Barriers, help navigate, refer or advocate. Return at most two recommendations, the most important ones. Prompt v8 and later (owner, 2026-11-27): (1) when a crisis flag was raised, the FIRST recommendation centers on making sure the student is safe and getting them connected to help; a crisis is not a theme or a domain, and the recommendation may have no theme ids (call 2 receives only the flag type, never a quote; if the model writes none, `config/flags.json` `crisis_recommendation` is used, wording to be reviewed by someone qualified); (2) it is fine to recommend only for the practical cause (career, housing, money, a visa rule) when the other themes are feelings that follow from it (stress, worry, self-doubt, exhaustion). `based_on_theme_ids` must point to real themes. Drop any recommendation that doesn't. With a first session, `changes_since_earlier_sessions` is empty.
 
 ### 6.5 Model settings
 - Default model: Haiku 5.5 on Bedrock. Sonnet 5.5 selectable through an environment variable (`BEDROCK_MODEL_ID`). Look up the exact model IDs in the Bedrock console.
@@ -490,7 +491,7 @@ Three domains, each with sub-drivers. A tag on a transcript names the sub-driver
 
 ### Emotional Burden (how it feels)
 - **Homesickness and grief:** missing family and food, mourning a former role ("I was somebody back home")
-- **Loneliness:** eating alone, having no one to call when something goes wrong
+- **Loneliness and lack of support (merged with Social support, 2026-11-27):** feeling alone or cut off, no one to call or turn to, no local network
 - **Shame and embarrassment:** mortified after a mistake in class, hiding that they are struggling
 - **Guilt:** feeling they are wasting what the family sacrificed, enjoying life while family struggles back home
 - **Self-doubt:** "everyone else belongs here but me," wondering if they were admitted by mistake
@@ -506,35 +507,32 @@ Three domains, each with sub-drivers. A tag on a transcript names the sub-driver
 - **Daily-life systems:** how to open a bank account, find housing, use insurance, get around
 - **Visa and work rules:** what is and is not allowed, how to keep status
 - **Money management:** how credit, budgeting and taxes work
-- **Self-advocacy:** how to ask for help and speak up for their needs with anyone (professors, landlords, doctors, offices, employers)
+- **Self-advocacy and help-seeking (merged with Help-seeking stigma, 2026-11-27):** hesitating, not knowing how, or holding back from speaking up or asking for help, including because of how it would look to family, peers or culture
 - **Study and time management**
 
 ### External Barriers (they know how, but something outside blocks them)
 
 Group: Rules & Institutions
-- **Visa and work restrictions:** limits on working, earning or traveling
 - **Institutional bureaucracy:** slow or conflicting answers from offices and advisors
 - **Program and funding requirements:** GPA or enrollment minimums
 - **Financial strain:** tuition, living costs, unexpected expenses
 
 Group: Career & Network
-- **Job market access:** few roles open to international students, employers unwilling to sponsor
+- **Job market and work restrictions (merged with Visa and work restrictions, 2026-11-27):** few roles open to international students, employers unwilling to sponsor, or a work or visa rule the student understands that limits working, earning or traveling
 - **Professional network:** no contacts, mentors or alumni access
 - **Credential recognition:** home-country degrees or experience not valued
 
 Group: People & Community
-- **Social support:** no local network
 - **Discrimination and exclusion**
 - **Interpersonal conflict:** roommates, groupmates
 - **Family obligations:** caregiving, financial support, crisis back home
-- **Help-seeking stigma:** from family, peers or culture
 - **Living conditions:** unsafe, unstable or hard-to-reach housing, food, transport, healthcare
 
 ### Classification rules
 - **Which domain:** a feeling goes in Emotional Burden. "I don't know how" goes in Skill & Knowledge Gaps. "I know how, but I can't, or it isn't there" goes in External Barriers.
 - **Emotion vs. cause:** Emotional Burden names only the feeling. The cause comes from the other two domains.
-- **Visa test case:** the fear is Fear and anxiety, not understanding the rules is a Skill & Knowledge Gap, and the restrictions are Visa and work restrictions.
-- **Employer vs. system:** an employer refusing to sponsor is Job market access. The visa rule itself is Visa and work restrictions.
-- **Professional vs. personal:** career contacts are Professional network. Friends, family and local support are Social support.
+- **Visa test case:** the fear is Fear and anxiety, not understanding the rules is a Skill & Knowledge Gap, and the restrictions are Job market and work restrictions.
+- **Employer vs. system:** an employer refusing to sponsor and a visa or work-hour rule the student understands are both Job market and work restrictions (one sub-driver).
+- **Professional vs. personal:** career contacts are Professional network. Friends, family and local support are Loneliness and lack of support (Social support was merged into it).
 - **Safety flag:** crisis signals are a separate flag on any transcript, not a sub-driver.
 - **Privacy:** the tool tags visa fear as a theme and never records an actual immigration status.

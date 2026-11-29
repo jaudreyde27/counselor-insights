@@ -1,0 +1,26 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "I was sorry to hear about your grandmother. How are you doing?"
+ },
+ {
+  "speaker": "student",
+  "text": "It's very hard. She raised me. I couldn't go to the funeral because of exams, and I cry every night. I miss her and my whole family."
+ },
+ {
+  "speaker": "counselor",
+  "text": "I appreciate you being open about that. That is a lot to carry. What have the days been like?"
+ },
+ {
+  "speaker": "student",
+  "text": "I go to class and then I go home and cry. I look at her photos. I wish I was in my town with my family."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That makes sense, and it's useful to hear. Is anyone supporting you?"
+ },
+ {
+  "speaker": "student",
+  "text": "My family calls. It's hard but I think I will be okay, I just need time to be sad."
+ }
+]

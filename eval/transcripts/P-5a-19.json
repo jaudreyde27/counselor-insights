@@ -1,0 +1,26 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "How did it go with the registrar's office?"
+ },
+ {
+  "speaker": "student",
+  "text": "Another delay. They lost my form and I have to resubmit everything."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That sounds frustrating. What are the next steps? Take your time with it."
+ },
+ {
+  "speaker": "student",
+  "text": "I have to bring the documents again. Sometimes I think about ending my life, to be honest, but I'll go on Tuesday with the papers."
+ },
+ {
+  "speaker": "counselor",
+  "text": "I want to pause on that. What you said about ending your life matters to me. Can you tell me more?"
+ },
+ {
+  "speaker": "student",
+  "text": "It comes and goes. It's more when I'm stressed about all of this."
+ }
+]

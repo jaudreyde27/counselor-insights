@@ -1,0 +1,26 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "Tell me about the group project status."
+ },
+ {
+  "speaker": "student",
+  "text": "The work is on track, the part I'm worried about is two of my teammates. They are fighting over the direction of the project, and I'm in the middle. One says I'm taking her side, and the other stopped answering my messages."
+ },
+ {
+  "speaker": "counselor",
+  "text": "I can see why that would be hard to work out. How did it get to this point?"
+ },
+ {
+  "speaker": "student",
+  "text": "In the last meeting they shouted at each other, and one left the call. Now both of them talk to me separately about the other. I just want to finish the project but I can't work with them without the argument coming back."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That helps me understand the situation better. Have you raised it with the instructor?"
+ },
+ {
+  "speaker": "student",
+  "text": "Not yet. It would make things worse between us."
+ }
+]

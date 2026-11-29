@@ -1,0 +1,34 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "What's on your mind today?"
+ },
+ {
+  "speaker": "student",
+  "text": "Recruiting. I don't know how hiring works here. What's a behavioral interview, and how is a resume supposed to look? My format was rejected twice."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That makes sense, and it's useful to hear. What feedback did you get? Tell me as much or as little as you want about it."
+ },
+ {
+  "speaker": "student",
+  "text": "Nothing except a form rejection. A classmate told me the resume should be one page, with numbers for every bullet, and I didn't know that."
+ },
+ {
+  "speaker": "counselor",
+  "text": "Okay, I'm following you. How have you been preparing?"
+ },
+ {
+  "speaker": "student",
+  "text": "I watched videos but I still don't know what story they want when they ask about a time I led a team."
+ },
+ {
+  "speaker": "counselor",
+  "text": "Thank you for explaining that. Let's go through a sample answer and a resume example together."
+ },
+ {
+  "speaker": "student",
+  "text": "Yes, that would help a lot."
+ }
+]

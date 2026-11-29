@@ -1,0 +1,26 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "Let's talk about your internship plans for next summer."
+ },
+ {
+  "speaker": "student",
+  "text": "I'm interested in urban planning, but our program has maybe four alumni in the city doing it. I wrote to all of them, and two replied. One said there's no opening."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That makes sense, and it's useful to hear. How else have you looked for contacts?"
+ },
+ {
+  "speaker": "student",
+  "text": "The professional association has events, but they are expensive for non-members and the people there already know each other. The people in my cohort are in other fields. I have no connection to anyone who would pass my name along."
+ },
+ {
+  "speaker": "counselor",
+  "text": "Okay, I'm following you. So the field is quite small from where you stand."
+ },
+ {
+  "speaker": "student",
+  "text": "Yes. Opportunities go through people, and I have no people in it."
+ }
+]

@@ -1,0 +1,34 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "What would you like to start with?"
+ },
+ {
+  "speaker": "student",
+  "text": "I don't have contacts in the industry yet."
+ },
+ {
+  "speaker": "counselor",
+  "text": "Okay. What is the present concern? Take your time with it."
+ },
+ {
+  "speaker": "student",
+  "text": "My thesis. I don't know what a proposal should look like here and what my advisor expects, I've never done one."
+ },
+ {
+  "speaker": "counselor",
+  "text": "Thank you for explaining that. What have you tried? What has that been like day to day?"
+ },
+ {
+  "speaker": "student",
+  "text": "I read examples but I still don't know how to structure the argument. I don't know the rules for the methods part either."
+ },
+ {
+  "speaker": "counselor",
+  "text": "I can see why that would be hard to work out. How is it going?"
+ },
+ {
+  "speaker": "student",
+  "text": "I can't start. I'm stuck because nobody told me the expectations."
+ }
+]

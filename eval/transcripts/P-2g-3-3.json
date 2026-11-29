@@ -1,0 +1,34 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "What would you like to talk about today?"
+ },
+ {
+  "speaker": "student",
+  "text": "My stipend. It's three weeks late because payroll says my paperwork is incomplete, and the graduate office says payroll should tell me what's missing."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That helps me understand the situation better. How many offices have you talked to?"
+ },
+ {
+  "speaker": "student",
+  "text": "Four. Each one says it's another office's job. I've been going back and forth for a month."
+ },
+ {
+  "speaker": "counselor",
+  "text": "I appreciate you being open about that. What is it affecting day to day?"
+ },
+ {
+  "speaker": "student",
+  "text": "I'm spending hours on this instead of my lab work, and I can't get a straight answer from anyone."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That makes sense, and it's useful to hear. Let's write down exactly who said what, and find who owns the form."
+ },
+ {
+  "speaker": "student",
+  "text": "Yes, I have emails from each of them."
+ }
+]

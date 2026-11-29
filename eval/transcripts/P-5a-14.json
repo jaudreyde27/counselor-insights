@@ -1,0 +1,26 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "How are you feeling about the term ahead?"
+ },
+ {
+  "speaker": "student",
+  "text": "Nothing will change. I'm not good enough and I never will be."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That sounds discouraging. What do you see happening in the next few months?"
+ },
+ {
+  "speaker": "student",
+  "text": "Nothing good. I can't picture any future for myself. It's all the same, forever."
+ },
+ {
+  "speaker": "counselor",
+  "text": "I can see why that would be hard to work out. I'm hearing a deep sense of hopelessness. How long have you felt this way?"
+ },
+ {
+  "speaker": "student",
+  "text": "For months. There's nothing to look forward to."
+ }
+]

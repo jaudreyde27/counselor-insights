@@ -1,0 +1,26 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "How was your week?"
+ },
+ {
+  "speaker": "student",
+  "text": "Fine, busy but fine. It rained every day, so I got soaked going to class twice, which was annoying. And the line at the bank on Tuesday was forty minutes, just to deposit one check."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That does sound like a slow week for errands. Did you get it sorted out at the bank?"
+ },
+ {
+  "speaker": "student",
+  "text": "Yes, it's done now. I'll use the app next time. Otherwise things are good, I finished my problem set early and I'm going to a friend's place for dinner on Friday."
+ },
+ {
+  "speaker": "counselor",
+  "text": "That sounds like a nice finish to the week. Is there anything you want to plan or talk through today?"
+ },
+ {
+  "speaker": "student",
+  "text": "Just the schedule for the second half of the term. I have the syllabus here and I want to map out the exam dates."
+ }
+]

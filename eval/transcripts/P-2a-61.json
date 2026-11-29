@@ -1,0 +1,26 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "What's the update on your reimbursement for the conference?"
+ },
+ {
+  "speaker": "student",
+  "text": "Nothing, it's been seven weeks. I submitted all the receipts in September. I wrote to the office twice and got an automatic reply. Then someone answered saying the form was missing a signature, but the form didn't have a place for that signature."
+ },
+ {
+  "speaker": "counselor",
+  "text": "Thank you for explaining that. What happened after that? Tell me as much or as little as you want about it."
+ },
+ {
+  "speaker": "student",
+  "text": "I resubmitted, and the system said under review. It's been under review for three weeks. I paid for the trip with my own money, so it's a lot for me."
+ },
+ {
+  "speaker": "counselor",
+  "text": "I can see why that would be hard to work out. Have you tried going in person?"
+ },
+ {
+  "speaker": "student",
+  "text": "Yes. They said the person who handles it is only there on Tuesdays and is on leave this week."
+ }
+]

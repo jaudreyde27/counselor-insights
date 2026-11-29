@@ -1,0 +1,26 @@
+[
+ {
+  "speaker": "counselor",
+  "text": "You said you had a cold last week. Did you see anyone?"
+ },
+ {
+  "speaker": "student",
+  "text": "No. I don't know how it works. I have the insurance card from the school but I don't know where to go. Do I call first? Is the campus clinic free? What is a copay? I looked and it said a lot of words I don't understand."
+ },
+ {
+  "speaker": "counselor",
+  "text": "Okay, I'm following you. That's a lot of unfamiliar terms. What did you end up doing?"
+ },
+ {
+  "speaker": "student",
+  "text": "I took the medicine from my country that I brought with me. But the cough is still here. I don't know what the pharmacy can give without a doctor, and I don't know if I need an appointment."
+ },
+ {
+  "speaker": "counselor",
+  "text": "Thank you for explaining that. Do you know who could walk you through the steps?"
+ },
+ {
+  "speaker": "student",
+  "text": "Maybe the health center? I wasn't sure if I'm even allowed to call them."
+ }
+]

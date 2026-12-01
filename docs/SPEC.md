@@ -129,7 +129,7 @@ Store each analysis run separately so re-running never overwrites earlier result
 
 ### Step 4. Storing the transcript
 - Utterances are the unit of storage. Each has an order index, a speaker, optional timestamps and text. This is what makes quote checking possible.
-- Pasted transcripts: accept plain text where each line starts with `Counselor:` or `Student:`. Parse into utterances with no timestamps.
+- Uploaded transcripts (project owner, 2026-12-01, after peer feedback): any layout is accepted. Lines starting with `Counselor:` or `Student:` (or Therapist, Advisor, Client and similar words) and the JSON list are read in code, with no model call. Any other layout (other names such as `Dr. Lee:`, or no labels at all, one turn per line) is split in code and the model only decides WHO is speaking (`prompts/utility/label_speakers.md`, `src/lib/transcript-reader.ts`): it sees the transcript text with the speakers' own labels replaced by letters, answers with roles only, and the words are never rewritten, so quote checking still works. If the model is unavailable or cannot tell who is the student, the upload says so in plain words and asks for line breaks or `Counselor:`/`Student:` labels. Parse into utterances with no timestamps.
 - Never log transcript text.
 
 ### Step 5. Pulling out insights (call 1)

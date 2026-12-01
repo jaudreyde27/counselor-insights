@@ -18,7 +18,7 @@ A web tool for a student counselor who meets one-on-one with international stude
 **https://studentcounseling.persimmon-care.com** (a class prototype, switched off after December 15, 2026).
 
 - **Getting a profile.** There is no self sign-up. The project owner creates a profile for each teammate from their email address (`scripts/add-user.sh`). AWS then emails a temporary password; you choose your own at first sign-in. Your students and sessions are private to your profile.
-- **Adding a session.** Open (or create) a student, then use **Add a session**: upload an **audio recording** (MP3, M4A or WAV; tick the consent box) or a **transcript file** (`.txt` or `.json`). Five fictional sample transcripts are in [`fixtures/upload/`](fixtures/upload/) (plain text, one line per turn, starting `Counselor:` or `Student:`). Write your own in the same format.
+- **Adding a session.** Open (or create) a student, then use **Add a session**: upload an **audio recording** (MP3, M4A or WAV; tick the consent box) or a **transcript file** (`.txt` or `.json`). Five fictional sample transcripts are in [`fixtures/upload/`](fixtures/upload/) (plain text, one line per turn, starting `Counselor:` or `Student:`). Any other layout works too (other speaker names, or no labels with one turn per line): the app works out who is speaking.
 - **All data must be fictional.** Never upload a real student's recording or transcript, and never use a real person's name or details. Spoken names in audio reach AssemblyAI and Claude.
 - **Feedback.** Open a GitHub issue, or tell the project owner. Please describe what you did and what you expected; do not paste transcripts that contain anything real.
 

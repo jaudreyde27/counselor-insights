@@ -20,7 +20,7 @@ export function loadFixture(name: string): Utterance[] {
 export class ScriptedLlm implements LlmClient {
   readonly modelId = "scripted";
   readonly requests: LlmRequest[] = [];
-  constructor(private replies: { report_themes?: unknown[]; report_recommendations?: unknown[] }) {}
+  constructor(private replies: { report_themes?: unknown[]; report_recommendations?: unknown[]; label_speakers?: unknown[] }) {}
 
   async completeJson(req: LlmRequest): Promise<unknown> {
     this.requests.push(req);

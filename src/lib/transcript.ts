@@ -9,7 +9,17 @@ export type ParseResult =
   | { ok: true; utterances: ParsedUtterance[] }
   | { ok: false; error: string };
 
-const LINE = /^\s*(counselor|student)\s*:\s*(.*)$/i;
+const COUNSELOR_WORDS = "counselor|counsellor|therapist|advisor|adviser|clinician|interviewer|coach";
+const STUDENT_WORDS = "student|client|patient|participant|interviewee";
+const LINE = new RegExp(`^\\s*(${COUNSELOR_WORDS}|${STUDENT_WORDS})\\s*:\\s*(.*)$`, "i");
+
+/** "Therapist" -> "counselor", "Client" -> "student"; null for anything else. */
+export function roleOfLabel(label: string): Speaker | null {
+  const l = label.trim().toLowerCase();
+  if (new RegExp(`^(${COUNSELOR_WORDS})$`).test(l)) return "counselor";
+  if (new RegExp(`^(${STUDENT_WORDS})$`).test(l)) return "student";
+  return null;
+}
 
 /**
  * Parses a pasted transcript. Each line starts with "Counselor:" or "Student:"
@@ -28,7 +38,7 @@ export function parsePastedTranscript(raw: string): ParseResult {
     if (match) {
       const text = match[2].trim();
       if (!text) continue; // a label with nothing after it
-      utterances.push({ speaker: match[1].toLowerCase() as Speaker, text });
+      utterances.push({ speaker: roleOfLabel(match[1])!, text });
     } else if (utterances.length === 0) {
       return {
         ok: false,
@@ -74,9 +84,10 @@ export function parseTranscriptFile(fileName: string, content: string): ParseRes
   }
   const utterances: ParsedUtterance[] = [];
   for (const item of data) {
-    const speaker = (item as { speaker?: unknown })?.speaker;
+    const rawSpeaker = (item as { speaker?: unknown })?.speaker;
+    const speaker = typeof rawSpeaker === "string" ? roleOfLabel(rawSpeaker) : null;
     const line = (item as { text?: unknown })?.text;
-    if ((speaker !== "counselor" && speaker !== "student") || typeof line !== "string" || !line.trim()) {
+    if (!speaker || typeof line !== "string" || !line.trim()) {
       return { ok: false, error: 'Each JSON line needs "speaker" ("counselor" or "student") and non-empty "text".' };
     }
     utterances.push({ speaker, text: line.trim() });

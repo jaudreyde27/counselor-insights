@@ -24,7 +24,10 @@ import { getFlagConfig } from "@/lib/flags";
 import { pacificDate } from "@/lib/lifecycle";
 import { degreeLabel } from "@/lib/student-options";
 
-export async function StudentProfile({ id }: { id: string }) {
+const isRejectedOnly = (r: { based_on: Array<{ review_status: "accepted" | "rejected" | null }> }) =>
+  r.based_on.length > 0 && r.based_on.every((b) => b.review_status === "rejected");
+
+export async function StudentProfile({ id, addDate }: { id: string; addDate?: string }) {
   const counselor = await requireCounselor();
   const view = await withCounselor(counselor.id, (c) => getStudentView(c, counselor.id, id));
   if (!view) notFound();
@@ -36,23 +39,27 @@ export async function StudentProfile({ id }: { id: string }) {
 
   // Current themes arrive most important first: the latest session's, then those still current from the session
   // before. Each carries its domain; the cards follow the ranking. A theme from an earlier session says so by date.
-  const rankedItems: RankedItem[] = view.currentThemes.map((t) => ({
+  // A theme the counselor rejected is greyed out and sinks below the others, so it never takes a main-view slot.
+  const rejectedLast = [...view.currentThemes.filter((t) => t.review_status !== "rejected"), ...view.currentThemes.filter((t) => t.review_status === "rejected")];
+  const rankedItems: RankedItem[] = rejectedLast.map((t) => ({
     id: t.id,
     title: t.title,
     domainKey: criteria.domain(t.domain_id) ? t.domain_id : "other",
     domainLabel: criteria.domain(t.domain_id)?.label ?? "Other",
     node: (
       <>
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <Chip size="md">{subLabel(t)}</Chip>
-          <ReviewChip status={t.review_status} />
+        <div className={t.review_status === "rejected" ? "opacity-55" : ""} data-rejected={t.review_status === "rejected" ? "true" : undefined}>
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <Chip size="md">{subLabel(t)}</Chip>
+            <ReviewChip status={t.review_status} />
+          </div>
+          <h3 className={`mt-3 font-semibold ${t.review_status === "rejected" ? "text-muted line-through decoration-muted/60" : ""}`}>{t.title}</h3>
+          <p className="mt-1.5 text-sm leading-relaxed">{t.interpretation}</p>
+          {latest && t.session_id !== latest.session_id && (
+            <p className="mt-1.5 text-xs text-muted">From the session on {formatDate(t.session_date)}</p>
+          )}
+          <Evidence quotes={t.evidence} sessionId={t.session_id} date={t.session_date} />
         </div>
-        <h3 className="mt-3 font-semibold">{t.title}</h3>
-        <p className="mt-1.5 text-sm leading-relaxed">{t.interpretation}</p>
-        {latest && t.session_id !== latest.session_id && (
-          <p className="mt-1.5 text-xs text-muted">From the session on {formatDate(t.session_date)}</p>
-        )}
-        <Evidence quotes={t.evidence} sessionId={t.session_id} date={t.session_date} />
         <ThemeReview themeId={t.id} status={t.review_status} reason={t.review_reason} />
       </>
     ),
@@ -80,7 +87,7 @@ export async function StudentProfile({ id }: { id: string }) {
 
       {/* The main action on this page, right at the top. */}
       <div id="add-session" className="scroll-mt-4">
-        <AddSessionForm studentId={student.id} />
+        <AddSessionForm studentId={student.id} defaultDate={addDate} />
       </div>
 
       <SectionCard className="@container">
@@ -159,13 +166,22 @@ export async function StudentProfile({ id }: { id: string }) {
           </div>
 
           {latest && latest.recommendations.length > 0 ? (
-            latest.recommendations.map((r, i) => {
-              const context = [...new Set(r.based_on.map(subLabel))].join(" · ");
+            // a recommendation based only on rejected themes is greyed out and goes last
+            [...latest.recommendations]
+              .sort((x, y) => Number(isRejectedOnly(x)) - Number(isRejectedOnly(y)))
+              .map((r, i) => {
+              const rejectedOnly = isRejectedOnly(r);
+              const context = [...new Set(r.based_on.map((b) => (b.review_status === "rejected" ? `${subLabel(b)} (rejected)` : subLabel(b))))].join(" · ");
               return (
-                <article key={r.id} className="rounded-xl border border-accent/30 bg-surface p-5">
+                <article
+                  key={r.id}
+                  data-greyed={rejectedOnly ? "true" : undefined}
+                  className={rejectedOnly ? "rounded-xl border border-dashed border-line bg-surface p-5 opacity-60" : "rounded-xl border border-accent/30 bg-surface p-5"}
+                >
                   <SmallCaps accent>Focus area</SmallCaps>
                   <h3 className="mt-1 font-semibold">{r.topic}</h3>
                   {context && <p className="mt-1 text-sm text-muted">Based on: {context}.</p>}
+                  {rejectedOnly && <p className="mt-1 text-xs text-muted">Greyed out: it is based only on a theme you rejected.</p>}
                   {i === 0 && latest.changes.length > 0 && (
                     <div className="mt-2 text-sm text-muted">
                       <p className="text-xs font-semibold uppercase tracking-wide">Since earlier sessions</p>

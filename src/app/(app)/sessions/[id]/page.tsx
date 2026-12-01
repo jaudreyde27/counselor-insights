@@ -2,12 +2,14 @@ import { notFound } from "next/navigation";
 import { checkStatusAction, rerunAnalysisAction } from "@/app/actions";
 import { AutoRefresh } from "@/components/AutoRefresh";
 import { ConfirmButton } from "@/components/ConfirmButton";
+import { ReviewProgress } from "@/components/ReviewProgress";
 import { SessionWorkspace } from "@/components/SessionWorkspace";
 import { BackLink, ProcessingBanner, StatusChip, secondaryButton } from "@/components/ui";
 import { requireCounselor } from "@/lib/auth";
 import { getCriteria } from "@/lib/criteria";
 import { withCounselor } from "@/lib/db";
 import { formatDate, PROCESSING_STATUSES, processingCopy } from "@/lib/data/format";
+import { getNextSessionToReview } from "@/lib/data/reviews";
 import { getSessionView } from "@/lib/data/sessions";
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -25,6 +27,8 @@ export default async function SessionPage({
   const counselor = await requireCounselor();
   const s = await withCounselor(counselor.id, (c) => getSessionView(c, counselor.id, id));
   if (!s) notFound();
+  const pendingThemes = s.themes.filter((t) => t.review_status === null).length;
+  const nextToReview = pendingThemes === 0 && s.themes.length > 0 ? await withCounselor(counselor.id, (c) => getNextSessionToReview(c, s.id)) : null;
 
   const criteria = getCriteria();
   const processing = PROCESSING_STATUSES.includes(s.status);
@@ -84,6 +88,14 @@ export default async function SessionPage({
       )}
 
       <SessionWorkspace
+        progress={
+          <ReviewProgress
+            sessionId={s.id}
+            pending={pendingThemes}
+            total={s.themes.length}
+            next={nextToReview ? { sessionId: nextToReview.sessionId, label: `${nextToReview.studentName} · ${formatDate(nextToReview.sessionDate)}`, pending: nextToReview.pending } : null}
+          />
+        }
         themes={s.themes.map((t) => ({
           id: t.id,
           label: criteria.subDriver(t.sub_driver_id)?.label ?? t.other_label ?? "Other",

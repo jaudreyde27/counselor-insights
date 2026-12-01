@@ -198,6 +198,15 @@ function mockCall2(thisSession: ThemeForCall2[], earlier: Array<{ sub_driver: st
   return { recommendations: best.slice(0, 2), changes_since_earlier_sessions: changes.slice(0, 4) };
 }
 
+/** Fake speaker labeling: the first label (or segment) is the counselor, and the others alternate. */
+function mockLabelSpeakers(input: { mode: string; segments: Array<{ label?: string }> }): unknown {
+  if (input.mode === "labeled") {
+    const letters = [...new Set(input.segments.map((s) => s.label ?? "A"))];
+    return { label_roles: Object.fromEntries(letters.map((l, i) => [l, i % 2 === 0 ? "counselor" : "student"])) };
+  }
+  return { sequence: input.segments.map((_, i) => (i % 2 === 0 ? "C" : "S")).join("") };
+}
+
 /**
  * The fake AI used for local work and tests (LLM_MODE=mock). No network, no AWS.
  * Hand-written results for the built-in fixtures; keyword matching for anything else.
@@ -207,6 +216,7 @@ export class MockLlmClient implements LlmClient {
 
   async completeJson(req: LlmRequest): Promise<unknown> {
     const input = JSON.parse(req.user);
+    if (req.schemaName === "label_speakers") return mockLabelSpeakers(input);
     if (req.schemaName === "report_themes") return mockCall1(input.utterances);
     return mockCall2(input.this_session, input.earlier_sessions ?? []);
   }

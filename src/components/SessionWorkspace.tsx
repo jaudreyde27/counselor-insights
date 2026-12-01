@@ -32,10 +32,13 @@ export function SessionWorkspace({
   themes,
   lines,
   transcriptAction,
+  progress,
 }: {
   themes: WorkspaceTheme[];
   lines: WorkspaceLine[];
   transcriptAction: ReactNode;
+  /** Review progress above the themes (count, accept all, or the all-reviewed message). */
+  progress?: ReactNode;
 }) {
   const [activeTheme, setActiveTheme] = useState<string | null>(null);
   const [activeLine, setActiveLine] = useState<number | null>(null);
@@ -82,6 +85,7 @@ export function SessionWorkspace({
       {themes.length > 0 && (
         <section aria-label="Themes" className="space-y-3 lg:sticky lg:top-4 lg:max-h-[calc(100vh-2rem)] lg:overflow-y-auto lg:pr-1">
           <h2 className="text-lg font-semibold">Themes in this session</h2>
+          {progress}
           {themes.map((t, i) => {
             const active = activeTheme === t.id;
             return (

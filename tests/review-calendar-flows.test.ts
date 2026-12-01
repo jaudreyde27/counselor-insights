@@ -4,9 +4,9 @@ import { loadCriteria } from "@/lib/criteria";
 import { withCounselor } from "@/lib/db";
 import { createPastedSession, getSessionView } from "@/lib/data/sessions";
 import { createAppointment, deleteAppointment, getCalendarItems, getUpcomingAppointments, todayPacific } from "@/lib/data/appointments";
-import { formatTime, isMonth, monthRange, shiftMonth } from "@/lib/data/calendar-format";
-import { countPendingReviews, getReviewQueue, isRejectReason, REJECT_REASONS, reviewTheme } from "@/lib/data/reviews";
-import { createStudent } from "@/lib/data/students";
+import { formatTime, isMonth, monthRange, prefillDate, shiftMonth } from "@/lib/data/calendar-format";
+import { acceptPendingThemes, countPendingReviews, getNextSessionToReview, getReviewQueue, isRejectReason, REJECT_REASONS, reviewTheme } from "@/lib/data/reviews";
+import { createStudent, getStudentView } from "@/lib/data/students";
 import { MockLlmClient } from "@/lib/llm/mock";
 import { FIXTURE_NAMES, loadFixture } from "./helpers/llm";
 import { setupTestDb, type TestDb } from "./helpers/db";
@@ -100,6 +100,17 @@ describe("calendar helpers", () => {
     expect(todayPacific(new Date("2026-12-16T07:59:00Z"))).toBe("2026-12-15");
   });
 
+  it("pre-fills the Add session date only from a real date", () => {
+    expect(prefillDate("2026-11-28")).toBe("2026-11-28");
+    expect(prefillDate("2028-02-29")).toBe("2028-02-29");
+    expect(prefillDate("2027-02-29")).toBeUndefined();
+    expect(prefillDate("2026-13-01")).toBeUndefined();
+    expect(prefillDate("2026-1-5")).toBeUndefined();
+    expect(prefillDate("tomorrow")).toBeUndefined();
+    expect(prefillDate("")).toBeUndefined();
+    expect(prefillDate(undefined)).toBeUndefined();
+  });
+
   it("knows the reject reasons and refuses anything else", () => {
     for (const r of REJECT_REASONS) expect(isRejectReason(r.value)).toBe(true);
     expect(isRejectReason("")).toBe(false);
@@ -168,6 +179,60 @@ describe("review flow", () => {
     expect(after.every((t) => t.review_status === null)).toBe(true);
     expect(await as(A, (c) => countPendingReviews(c))).toBe(after.length);
     expect(await as(A, (c) => getReviewQueue(c))).toMatchObject({ accepted: 0, rejected: 0 });
+  });
+
+  it("accepts all remaining themes at once, leaving earlier accepts and rejections as they were", async () => {
+    const ana = await as(A, (c) => createStudent(c, A, student("Ana")));
+    const sessionId = await addAnalyzed(A, ana, "2026-10-01", fx("01"));
+    const themes = (await as(A, (c) => getSessionView(c, A, sessionId)))!.themes;
+    expect(themes.length).toBeGreaterThanOrEqual(3);
+    await as(A, (c) => reviewTheme(c, A, themes[0].id, "rejected", "other"));
+
+    expect(await as(A, (c) => acceptPendingThemes(c, A, sessionId))).toBe(themes.length - 1);
+    const after = (await as(A, (c) => getSessionView(c, A, sessionId)))!.themes;
+    expect(after[0]).toMatchObject({ review_status: "rejected", review_reason: "other" });
+    expect(after.slice(1).every((t) => t.review_status === "accepted")).toBe(true);
+    expect(await as(A, (c) => countPendingReviews(c))).toBe(0);
+
+    // nothing left: it does nothing the second time
+    expect(await as(A, (c) => acceptPendingThemes(c, A, sessionId))).toBe(0);
+  });
+
+  it("accept all only touches the counselor's own session", async () => {
+    const ana = await as(A, (c) => createStudent(c, A, student("Ana")));
+    const sessionId = await addAnalyzed(A, ana, "2026-10-01", fx("01"));
+    expect(await as(B, (c) => acceptPendingThemes(c, B, sessionId))).toBe(0);
+    expect(await as(A, (c) => countPendingReviews(c))).toBeGreaterThan(0);
+    expect(await as(A, (c) => acceptPendingThemes(c, A, "00000000-0000-4000-8000-000000000000"))).toBe(0);
+  });
+
+  it("points to the next session that still needs review, newest first, and to nothing when all are done", async () => {
+    const ana = await as(A, (c) => createStudent(c, A, student("Ana")));
+    const ben = await as(A, (c) => createStudent(c, A, student("Ben")));
+    const older = await addAnalyzed(A, ana, "2026-10-01", fx("01"));
+    const newer = await addAnalyzed(A, ben, "2026-11-03", fx("04"));
+    const mid = await addAnalyzed(A, ana, "2026-10-20", fx("02"));
+
+    expect((await as(A, (c) => getNextSessionToReview(c, newer)))?.sessionId).toBe(mid); // not the one being viewed
+    expect((await as(A, (c) => getNextSessionToReview(c, older)))?.sessionId).toBe(newer);
+    await as(A, (c) => acceptPendingThemes(c, A, newer));
+    await as(A, (c) => acceptPendingThemes(c, A, mid));
+    expect((await as(A, (c) => getNextSessionToReview(c, older)))).toBeNull();
+    expect((await as(A, (c) => getNextSessionToReview(c, newer)))?.sessionId).toBe(older);
+    expect((await as(B, (c) => getNextSessionToReview(c, older)))).toBeNull();
+  });
+
+  it("tells the student page which recommendation themes were rejected (so they can be greyed out)", async () => {
+    const ana = await as(A, (c) => createStudent(c, A, student("Ana")));
+    const sessionId = await addAnalyzed(A, ana, "2026-10-01", fx("01"));
+    const before = (await as(A, (c) => getStudentView(c, A, ana)))!;
+    expect(before.latest!.recommendations.length).toBeGreaterThan(0);
+    expect(before.latest!.recommendations.flatMap((r) => r.based_on).every((b) => b.review_status === null)).toBe(true);
+
+    for (const t of before.latest!.themes) await as(A, (c) => reviewTheme(c, A, t.id, "rejected", "wrong_label"));
+    const after = (await as(A, (c) => getStudentView(c, A, ana)))!;
+    expect(after.latest!.recommendations.every((r) => r.based_on.length === 0 || r.based_on.every((b) => b.review_status === "rejected"))).toBe(true);
+    expect(sessionId).toBeTruthy();
   });
 
   it("returns false for a theme id that does not exist", async () => {

@@ -37,6 +37,20 @@ export async function reviewTheme(
   return true;
 }
 
+/** Accepts every theme of the session's current analysis that has not been reviewed yet. Returns how many it accepted. */
+export async function acceptPendingThemes(client: PoolClient, counselorId: string, sessionId: string): Promise<number> {
+  const { rows } = await client.query<{ student_id: string }>(
+    `UPDATE themes t
+        SET review_status = 'accepted', review_reason = NULL, reviewed_at = now()
+       FROM sessions s
+      WHERE s.id = $1 AND t.analysis_run_id = s.current_analysis_run_id AND t.review_status IS NULL
+      RETURNING s.student_id`,
+    [sessionId],
+  );
+  if (rows.length > 0) await audit(client, counselorId, "review_theme", { studentId: rows[0].student_id, sessionId });
+  return rows.length;
+}
+
 export interface ReviewQueueItem {
   sessionId: string;
   sessionDate: string;
@@ -95,4 +109,10 @@ export async function countPendingReviews(client: PoolClient): Promise<number> {
     `SELECT count(*)::int AS n FROM themes t JOIN sessions s ON s.current_analysis_run_id = t.analysis_run_id WHERE t.review_status IS NULL`,
   );
   return rows[0].n;
+}
+
+/** The most recent session (other than this one) that still has themes waiting for review, or null. */
+export async function getNextSessionToReview(client: PoolClient, excludeSessionId: string): Promise<ReviewQueueItem | null> {
+  const queue = await getReviewQueue(client);
+  return queue.items.find((i) => i.sessionId !== excludeSessionId) ?? null;
 }

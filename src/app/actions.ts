@@ -9,7 +9,7 @@ import { cognitoConfig, logoutUrl } from "@/lib/auth/cognito";
 import { withCounselor } from "@/lib/db";
 import { audit } from "@/lib/data/audit";
 import { createAppointment } from "@/lib/data/appointments";
-import { isRejectReason, reviewTheme, type ReviewStatus } from "@/lib/data/reviews";
+import { acceptPendingThemes, isRejectReason, reviewTheme, type ReviewStatus } from "@/lib/data/reviews";
 import { createAudioSession, createPastedSession } from "@/lib/data/sessions";
 import { createStudent, type StudentInput } from "@/lib/data/students";
 import type { FormState } from "@/lib/form-state";
@@ -17,7 +17,8 @@ import { getAudioStorage } from "@/lib/storage";
 import { audioTypeFor, UPLOAD_URL_SECONDS } from "@/lib/storage/audio-types";
 import { isDegreeType, isSchool } from "@/lib/student-options";
 import { defaultAudioDeps, finishTranscription, startTranscription } from "@/lib/transcription/process";
-import { parseTranscriptFile } from "@/lib/transcript";
+import { createLlmClient, llmTemperature } from "@/lib/llm";
+import { readTranscriptFile } from "@/lib/transcript-reader";
 
 // Server actions can be called directly over the network, so every one of them
 // checks who is signed in and only touches that counselor's rows (row-level security).
@@ -43,7 +44,7 @@ async function readSession(f: FormData) {
   const file = f.get("transcript_file");
   if (!(file instanceof File) || file.size === 0) return { error: "Choose a transcript file to upload." } as const;
   if (file.size > 1_000_000) return { error: "That transcript file is too large." } as const;
-  const parsed = parseTranscriptFile(file.name, await file.text());
+  const parsed = await readTranscriptFile(file.name, await file.text(), () => createLlmClient(), llmTemperature());
   if (!parsed.ok) return { error: parsed.error } as const;
 
   return { date, utterances: parsed.utterances } as const;
@@ -259,6 +260,16 @@ export async function reviewThemeAction(formData: FormData): Promise<{ ok: boole
   const ok = await withCounselor(c.id, (client) => reviewTheme(client, c.id, themeId, status, status === "rejected" ? reason : null));
   if (ok) revalidatePath("/", "layout");
   return { ok };
+}
+
+/** Accepts every theme of one session that is still waiting for review. */
+export async function acceptAllPendingAction(formData: FormData): Promise<{ ok: boolean; count: number }> {
+  const c = await requireCounselor();
+  const sessionId = idOf(formData, "session_id");
+  if (!sessionId) return { ok: false, count: 0 };
+  const count = await withCounselor(c.id, (client) => acceptPendingThemes(client, c.id, sessionId));
+  if (count > 0) revalidatePath("/", "layout");
+  return { ok: true, count };
 }
 
 // ------------------------------------------------------------------ appointments

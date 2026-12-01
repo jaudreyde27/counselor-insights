@@ -120,7 +120,7 @@ function Detail({ item, today, month }: { item: CalendarItem; today: string; mon
           {item.note && <p className="whitespace-pre-wrap text-sm">{item.note}</p>}
           {past && <p className="text-sm text-muted">No session record yet. Add the recording or transcript to see themes here.</p>}
           <div className="flex flex-wrap gap-2">
-            <Link href={`/students/${item.studentId}#add-session`} className={past ? primaryButton : secondaryButton}>
+            <Link href={`/students/${item.studentId}?date=${item.date}#add-session`} className={past ? primaryButton : secondaryButton}>
               Add session record
             </Link>
             <Link href={`/students/${item.studentId}`} className={secondaryButton}>

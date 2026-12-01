@@ -311,7 +311,7 @@ const smallInput =
  * The "Add a session" call to action at the very top of a student's page: one slim row
  * (title, Audio/Transcript switch, file, date, button) that wraps on narrow screens.
  */
-export function AddSessionForm({ studentId }: { studentId: string }) {
+export function AddSessionForm({ studentId, defaultDate }: { studentId: string; defaultDate?: string }) {
   const [state, action, pending] = useActionState<FormState, FormData>(addSessionAction, undefined);
   const [mode, setMode] = useState<Mode>("audio");
   const { onSubmit, error, progress, busy } = useSessionSubmit(action, mode, false);
@@ -351,7 +351,7 @@ export function AddSessionForm({ studentId }: { studentId: string }) {
         </div>
         <label className="flex items-center gap-2 text-xs font-medium">
           Date
-          <input name="session_date" type="date" required defaultValue={v.session_date || today()} className={smallInput} />
+          <input name="session_date" type="date" required defaultValue={v.session_date || defaultDate || today()} className={smallInput} />
         </label>
         {mode === "audio" && (
           <label className="flex items-center gap-1.5 text-xs">

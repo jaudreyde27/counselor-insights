@@ -128,6 +128,8 @@ export interface StudentView {
     recommendations: RecommendationView[];
     changes: string[];
   };
+  /** Every recommendation of each analyzed session's current run (newest session first). The profile picks the one for each theme it shows. */
+  allRecommendations: RecommendationView[];
   /** Current themes, most important first: the latest session's, then those still current from the session before. */
   currentThemes: Array<CurrentTheme<ThemeView>>;
   /** Themes not raised in the last two sessions, most recently raised first. */
@@ -277,6 +279,28 @@ export async function getStudentView(client: PoolClient, counselorId: string, st
       .filter((f) => f.session_id === a.session_id)
       .flatMap((f) => flagConfigNow.type(f.flag_type)?.related_sub_drivers ?? []);
   }
+  const themeById = new Map(analyzed.flatMap((x) => x.themes).map((t) => [t.id, t]));
+  const allRecRows = cur
+    ? (
+        await client.query(
+          `SELECT r.id, r.topic, r.open_question, r.suggested_approach, r.based_on_theme_ids
+             FROM recommendations r JOIN sessions s ON s.current_analysis_run_id = r.analysis_run_id
+            WHERE s.student_id = $1
+            ORDER BY s.session_date DESC, s.created_at DESC, r.position, r.id`,
+          [studentId],
+        )
+      ).rows
+    : [];
+  const allRecommendations: RecommendationView[] = allRecRows.map((r) => ({
+    id: r.id,
+    topic: r.topic,
+    open_question: r.open_question,
+    suggested_approach: r.suggested_approach,
+    based_on: (r.based_on_theme_ids as string[])
+      .map((id) => themeById.get(id))
+      .filter((t): t is ThemeView => !!t)
+      .map((t) => ({ id: t.id, sub_driver_id: t.sub_driver_id, other_label: t.other_label, interpretation: t.interpretation, review_status: t.review_status })),
+  }));
   const { current, past } = splitCurrentAndPast(analyzed);
   const flags = buildFlagState(getFlagConfig(), flagInputs.sessions, flagInputs.sightings, flagInputs.dismissals);
 
@@ -285,6 +309,7 @@ export async function getStudentView(client: PoolClient, counselorId: string, st
     student: st.rows[0],
     sessions,
     latest,
+    allRecommendations,
     currentThemes: current,
     pastThemes: past,
     flags,

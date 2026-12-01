@@ -7,6 +7,7 @@ import { createAppointment, deleteAppointment, getCalendarItems, getUpcomingAppo
 import { formatTime, isMonth, monthRange, prefillDate, shiftMonth } from "@/lib/data/calendar-format";
 import { acceptPendingThemes, autoAcceptEarlierSessions, countPendingReviews, getNextSessionToReview, getReviewQueue, isRejectReason, REJECT_REASONS, rejectReasonLabel, reviewTheme } from "@/lib/data/reviews";
 import { createStudent, getStudentView } from "@/lib/data/students";
+import { displayOrder } from "@/components/RankedThemes";
 import { MockLlmClient } from "@/lib/llm/mock";
 import { FIXTURE_NAMES, loadFixture } from "./helpers/llm";
 import { setupTestDb, type TestDb } from "./helpers/db";
@@ -450,5 +451,37 @@ describe("auto-accept: only a student's latest session needs review", () => {
     const only = await addAnalyzed(A, ana, "2026-10-01", fx("01"));
     expect(await as(A, (c) => autoAcceptEarlierSessions(c, A, ana))).toBe(0);
     expect((await themesOf(A, only)).every((t) => t.review_status === null)).toBe(true);
+  });
+});
+
+// ------------------------------------------------------------------ recommendations follow the themes on screen
+
+describe("recommendations follow the themes on screen", () => {
+  it("displayOrder lists the first three grouped by domain, then the rest grouped the same way", () => {
+    const items = [
+      { id: "1", domainKey: "ext" },
+      { id: "2", domainKey: "emo" },
+      { id: "3", domainKey: "ext" },
+      { id: "4", domainKey: "emo" },
+      { id: "5", domainKey: "ext" },
+    ];
+    expect(displayOrder(items).map((i) => i.id)).toEqual(["1", "3", "2", "4", "5"]);
+    expect(displayOrder<{ id: string; domainKey: string }>([]).map((i) => i.id)).toEqual([]);
+    expect(displayOrder(items.slice(0, 2)).map((i) => i.id)).toEqual(["1", "2"]);
+  });
+
+  it("the student view returns the recommendations of every analyzed session, so a theme carried over from the earlier session keeps its own", async () => {
+    const A1 = await as(A, (c) => createStudent(c, A, student("Ana")));
+    const first = await addAnalyzed(A, A1, "2026-10-01", fx("01"));
+    const second = await addAnalyzed(A, A1, "2026-11-01", fx("02"));
+    const v = (await as(A, (c) => getStudentView(c, A, A1)))!;
+    const firstThemes = (await as(A, (c) => getSessionView(c, A, first)))!.themes.map((t) => t.id);
+    const secondThemes = (await as(A, (c) => getSessionView(c, A, second)))!.themes.map((t) => t.id);
+    const covered = new Set(v.allRecommendations.flatMap((r) => r.based_on.map((b) => b.id)));
+    // every theme of both sessions has a recommendation (the fake AI writes one per theme now)
+    for (const id of [...firstThemes, ...secondThemes]) expect(covered.has(id)).toBe(true);
+    // no theme is covered by two recommendations
+    const all = v.allRecommendations.flatMap((r) => r.based_on.map((b) => b.id));
+    expect(new Set(all).size).toBe(all.length);
   });
 });

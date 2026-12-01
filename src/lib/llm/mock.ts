@@ -179,16 +179,17 @@ function mockCall2(thisSession: ThemeForCall2[], earlier: Array<{ sub_driver: st
     }
   }
 
-  if (best.length === 0) {
-    best = thisSession.slice(0, 2).map((t) => {
-      const make = FALLBACK_BY_DOMAIN[t.domain] ?? FALLBACK_BY_DOMAIN["Emotional Burden"];
-      const r = make(t.sub_driver, saidThing(t.quote));
-      return {
-        topic: `${r.topic} (mock)`,
-        open_question: r.open,
-        suggested_approach: r.approach,
-        based_on_theme_ids: [t.theme_id],
-      };
+  // One recommendation per theme: the hand-written ones first, then a template one for every theme they do not cover.
+  const coveredIds = new Set(best.flatMap((r) => r.based_on_theme_ids));
+  for (const t of thisSession) {
+    if (coveredIds.has(t.theme_id)) continue;
+    const make = FALLBACK_BY_DOMAIN[t.domain] ?? FALLBACK_BY_DOMAIN["Emotional Burden"];
+    const r = make(t.sub_driver, saidThing(t.quote));
+    best.push({
+      topic: `${r.topic} (mock)`,
+      open_question: r.open,
+      suggested_approach: r.approach,
+      based_on_theme_ids: [t.theme_id],
     });
   }
 
@@ -199,7 +200,7 @@ function mockCall2(thisSession: ThemeForCall2[], earlier: Array<{ sub_driver: st
     for (const s of now) if (!before.has(s)) changes.push(`${s} came up this session but not before.`);
     for (const s of before) if (!now.has(s)) changes.push(`${s} came up before but not this session.`);
   }
-  return { recommendations: best.slice(0, 2), changes_since_earlier_sessions: changes.slice(0, 4) };
+  return { recommendations: best, changes_since_earlier_sessions: changes.slice(0, 4) };
 }
 
 /** Fake speaker labeling: the first label (or segment) is the counselor, and the others alternate. */

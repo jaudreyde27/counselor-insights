@@ -252,6 +252,16 @@ export async function analyzeTranscript(input: AnalyzeInput, deps: AnalyzeDeps):
       recommendations.push({ topic: r.topic, open_question: r.open_question, suggested_approach: r.suggested_approach, based_on_theme_ids: ids });
     }
     recommendations = orderByThemeRank(recommendations, themes);
+    // One recommendation per theme: a later recommendation that adds no new theme is dropped, so the order follows the
+    // themes and no theme is covered twice. Themes left uncovered are logged as a count only.
+    const covered = new Set<string>();
+    recommendations = recommendations.filter((r) => {
+      const fresh = r.based_on_theme_ids.some((id) => !covered.has(id));
+      for (const id of r.based_on_theme_ids) covered.add(id);
+      return fresh;
+    });
+    const uncovered = themes.filter((t) => !covered.has(t.id)).length;
+    if (uncovered > 0) logEvent("themes_without_recommendation", { count: uncovered });
     if (hasCrisis) {
       // The crisis recommendation always comes first. If the model did not write one, use the reviewed fallback wording.
       let first = crisisRecs[0];
@@ -260,7 +270,6 @@ export async function analyzeTranscript(input: AnalyzeInput, deps: AnalyzeDeps):
       else if (crisisRecs.length === 0) logEvent("crisis_recommendation_fallback_used", {});
       recommendations = first ? [first, ...recommendations] : recommendations;
     }
-    recommendations = recommendations.slice(0, 2); // at most two
     changes =
       earlier.length === 0 // a first session has no earlier sessions to compare with
         ? []

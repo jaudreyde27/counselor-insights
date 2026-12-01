@@ -6,7 +6,7 @@ import { ReviewChip, ThemeReview } from "@/components/ThemeReview";
 import { ConfirmButton } from "@/components/ConfirmButton";
 import { AddSessionForm, EditStudent } from "@/components/forms";
 import { FlagBanner, FlagHistory } from "@/components/FlagBanner";
-import { RankedThemes, type RankedItem } from "@/components/RankedThemes";
+import { MAIN_VIEW_LIMIT, RankedThemes, displayOrder, type RankedItem } from "@/components/RankedThemes";
 import {
   BackLink,
   Evidence,
@@ -20,7 +20,7 @@ import { requireCounselor } from "@/lib/auth";
 import { getCriteria } from "@/lib/criteria";
 import { withCounselor } from "@/lib/db";
 import { formatDate, processingCopy } from "@/lib/data/format";
-import { getStudentView } from "@/lib/data/students";
+import { getStudentView, type RecommendationView } from "@/lib/data/students";
 import { getFlagConfig } from "@/lib/flags";
 import { pacificDate } from "@/lib/lifecycle";
 import { degreeLabel } from "@/lib/student-options";
@@ -61,11 +61,28 @@ export async function StudentProfile({ id, addDate }: { id: string; addDate?: st
   const rejectedLast = [...view.currentThemes.filter((t) => t.review_status !== "rejected"), ...view.currentThemes.filter((t) => t.review_status === "rejected")];
   // Each theme gets a letter (A, B, C...) so a recommendation can point to the theme it is based on. Letters, not numbers:
   // the order is the only ranking and no number is shown.
-  const letterOf = new Map(rejectedLast.map((t, i) => [t.id, String.fromCharCode(65 + (i % 26))]));
+  const domainKeyOf = (t: { domain_id: string }) => (criteria.domain(t.domain_id) ? t.domain_id : "other");
+  const onScreen = displayOrder(rejectedLast.map((t) => ({ id: t.id, domainKey: domainKeyOf(t), t })));
+  const letterOf = new Map(onScreen.map((x, i) => [x.id, String.fromCharCode(65 + (i % 26))]));
+
+  // Recommendations follow the themes' on-screen order: one per theme, from the session the theme came from. The
+  // safety recommendation (no theme) always comes first. A theme without a recommendation (an analysis from before this
+  // rule) shows a short placeholder instead of nothing.
+  const crisisRecs = (latest?.recommendations ?? []).filter((r) => r.based_on.length === 0);
+  const seenRec = new Set<string>();
+  const recSlots: Array<{ themeId: string; rec: RecommendationView | null }> = [];
+  for (const x of onScreen) {
+    const rec = view.allRecommendations.find((r) => r.based_on.some((b) => b.id === x.id)) ?? null;
+    if (rec && seenRec.has(rec.id)) continue;
+    if (rec) seenRec.add(rec.id);
+    recSlots.push({ themeId: x.id, rec });
+  }
+  const mainSlots = recSlots.filter((slot) => onScreen.findIndex((x) => x.id === slot.themeId) < MAIN_VIEW_LIMIT);
+  const moreSlots = recSlots.filter((slot) => onScreen.findIndex((x) => x.id === slot.themeId) >= MAIN_VIEW_LIMIT);
   const rankedItems: RankedItem[] = rejectedLast.map((t) => ({
     id: t.id,
     title: t.title,
-    domainKey: criteria.domain(t.domain_id) ? t.domain_id : "other",
+    domainKey: domainKeyOf(t),
     domainLabel: criteria.domain(t.domain_id)?.label ?? "Other",
     node: (
       <>
@@ -97,6 +114,62 @@ export async function StudentProfile({ id, addDate }: { id: string; addDate?: st
     const done = seen.get(date) ?? 0;
     seen.set(date, done + 1);
     return total > 1 ? `${formatDate(date)} · Session ${total - done} of ${total}` : formatDate(date);
+  };
+
+  const renderRec = (r: RecommendationView) => {
+    const rejectedOnly = isRejectedOnly(r);
+    return (
+      <article
+        key={r.id}
+        data-greyed={rejectedOnly ? "true" : undefined}
+        className={rejectedOnly ? "rounded-xl border border-dashed border-line bg-surface p-5 opacity-60" : "rounded-xl border border-accent/30 bg-surface p-5"}
+      >
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <SmallCaps accent>Focus area</SmallCaps>
+          {allAccepted(r) && <ReviewChip status="accepted" />}
+          {rejectedOnly && <ReviewChip status="rejected" rejectedLabel="Theme rejected" />}
+        </div>
+        <h3 className="mt-1 text-base font-bold">{noLookAt(r.topic)}</h3>
+        {(r.based_on.length > 0 || view.flags.active.length > 0) && (
+          <p className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted">
+            <span>{r.based_on.length > 0 ? "Based on" : "Raised by"}</span>
+            {r.based_on.map((b) => (
+              <span key={b.id} className={`inline-flex items-center gap-1.5 ${b.review_status === "rejected" ? "line-through" : "text-ink"}`}>
+                <ThemeLetter letter={letterOf.get(b.id) ?? ""} />
+                {subLabel(b)}
+                {b.review_status === "rejected" ? " (rejected)" : ""}
+              </span>
+            ))}
+            {r.based_on.length === 0 &&
+              view.flags.active.map((f) => (
+                <span key={f.flag_type} className="inline-flex items-center gap-1.5 text-ink">
+                  <ThemeLetter letter="" warning />
+                  {f.label}
+                </span>
+              ))}
+          </p>
+        )}
+        {rejectedOnly && <p className="mt-1 text-xs text-muted">Greyed out: it is based only on a theme you rejected.</p>}
+        <div className="mt-4">
+          <SmallCaps>Suggested approach</SmallCaps>
+          <div className="mt-1 space-y-3 text-sm">
+            <p>{noLookAt(r.suggested_approach)}</p>
+            <p>&ldquo;{noLookAt(r.open_question)}&rdquo;</p>
+          </div>
+        </div>
+      </article>
+    );
+  };
+
+  const renderSlot = (slot: { themeId: string; rec: RecommendationView | null }) => {
+    if (slot.rec) return renderRec(slot.rec);
+    const t = rejectedLast.find((x) => x.id === slot.themeId)!;
+    return (
+      <p key={slot.themeId} className="flex items-center gap-2 rounded-xl border border-dashed border-line bg-surface p-4 text-sm text-muted">
+        <ThemeLetter letter={letterOf.get(slot.themeId) ?? ""} />
+        No recommendation was written for {subLabel(t)}.
+      </p>
+    );
   };
 
   return (
@@ -231,54 +304,17 @@ export async function StudentProfile({ id, addDate }: { id: string; addDate?: st
             </h2>
           </div>
 
-          {latest && latest.recommendations.length > 0 ? (
-            // a recommendation based only on rejected themes is greyed out and goes last
-            [...latest.recommendations]
-              .sort((x, y) => Number(isRejectedOnly(x)) - Number(isRejectedOnly(y)))
-              .map((r) => {
-              const rejectedOnly = isRejectedOnly(r);
-              return (
-                <article
-                  key={r.id}
-                  data-greyed={rejectedOnly ? "true" : undefined}
-                  className={rejectedOnly ? "rounded-xl border border-dashed border-line bg-surface p-5 opacity-60" : "rounded-xl border border-accent/30 bg-surface p-5"}
-                >
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <SmallCaps accent>Focus area</SmallCaps>
-                    {allAccepted(r) && <ReviewChip status="accepted" />}
-                    {rejectedOnly && <ReviewChip status="rejected" rejectedLabel="Theme rejected" />}
-                  </div>
-                  <h3 className="mt-1 text-base font-bold">{noLookAt(r.topic)}</h3>
-                  {(r.based_on.length > 0 || view.flags.active.length > 0) && (
-                  <p className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted">
-                    <span>{r.based_on.length > 0 ? "Based on" : "Raised by"}</span>
-                    {r.based_on.map((b) => (
-                      <span key={b.id} className={`inline-flex items-center gap-1.5 ${b.review_status === "rejected" ? "line-through" : "text-ink"}`}>
-                        <ThemeLetter letter={letterOf.get(b.id) ?? ""} />
-                        {subLabel(b)}
-                        {b.review_status === "rejected" ? " (rejected)" : ""}
-                      </span>
-                    ))}
-                    {r.based_on.length === 0 &&
-                      view.flags.active.map((f) => (
-                        <span key={f.flag_type} className="inline-flex items-center gap-1.5 text-ink">
-                          <ThemeLetter letter="" warning />
-                          {f.label}
-                        </span>
-                      ))}
-                  </p>
-                  )}
-                  {rejectedOnly && <p className="mt-1 text-xs text-muted">Greyed out: it is based only on a theme you rejected.</p>}
-                  <div className="mt-4">
-                    <SmallCaps>Suggested approach</SmallCaps>
-                    <div className="mt-1 space-y-3 text-sm">
-                      <p>{noLookAt(r.suggested_approach)}</p>
-                      <p>&ldquo;{noLookAt(r.open_question)}&rdquo;</p>
-                    </div>
-                  </div>
-                </article>
-              );
-            })
+          {latest && (crisisRecs.length > 0 || recSlots.length > 0) ? (
+            <>
+              {crisisRecs.map((r) => renderRec(r))}
+              {mainSlots.map((slot) => renderSlot(slot))}
+              {moreSlots.length > 0 && (
+                <details className="rounded-lg border border-line p-4">
+                  <summary className="cursor-pointer text-sm font-semibold">Show {moreSlots.length} more</summary>
+                  <div className="mt-4 space-y-4">{moreSlots.map((slot) => renderSlot(slot))}</div>
+                </details>
+              )}
+            </>
           ) : (
             <p className="rounded-xl border border-dashed border-line bg-surface p-5 text-sm text-muted">
               {latest ? "No recommendations for this session." : "Recommendations appear after the first session is analyzed."}

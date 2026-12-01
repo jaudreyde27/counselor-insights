@@ -233,7 +233,59 @@ describe("pipeline safeguards (scripted model)", () => {
     expect(r.dropped_theme_count).toBe(2);
   });
 
-  it("drops recommendations that point at themes that do not exist, and keeps at most two", async () => {
+  describe("one recommendation per theme, in the themes' order (owner, 2026-12-01)", () => {
+    const three = [
+      theme({ sub_driver_id: "loneliness", evidence: [{ utterance_id: "s1", quote: "I feel very alone" }] }),
+      theme({ sub_driver_id: "financial_strain", title: "Money", interpretation: "The student described money pressure.", evidence: [{ utterance_id: "s2", quote: "Money is tight" }] }),
+      theme({ sub_driver_id: "homesickness_grief", title: "Home", interpretation: "The student described missing home.", evidence: [{ utterance_id: "s1", quote: "I miss home" }] }),
+    ];
+    class RecsFor extends ScriptedLlm {
+      constructor(private pick: (ids: string[]) => Array<{ topic: string; ids: string[] }>) {
+        super({ report_themes: [call1(three)] });
+      }
+      async completeJson(req: Parameters<ScriptedLlm["completeJson"]>[0]) {
+        if (req.schemaName === "report_themes") return super.completeJson(req);
+        this.requests.push(req);
+        const ids = (JSON.parse(req.user).this_session as Array<{ theme_id: string }>).map((t) => t.theme_id);
+        return {
+          recommendations: this.pick(ids).map((r) => ({ topic: r.topic, open_question: "q?", suggested_approach: "a", based_on_theme_ids: r.ids })),
+          changes_since_earlier_sessions: [],
+        };
+      }
+    }
+
+    it("keeps every recommendation (no cap of two) and puts them in the themes' order, whatever order the model used", async () => {
+      const llm = new RecsFor((ids) => [
+        { topic: "for third", ids: [ids[2]] },
+        { topic: "for first", ids: [ids[0]] },
+        { topic: "for second", ids: [ids[1]] },
+      ]);
+      const r = await run(u, llm);
+      expect(r.themes.map((t) => t.sub_driver_id)).toEqual(["loneliness", "financial_strain", "homesickness_grief"]);
+      expect(r.recommendations.map((x) => x.topic)).toEqual(["for first", "for second", "for third"]);
+      const covered = r.recommendations.flatMap((x) => x.based_on_theme_ids);
+      expect(new Set(covered).size).toBe(3);
+    });
+
+    it("drops a second recommendation for a theme that already has one", async () => {
+      const llm = new RecsFor((ids) => [
+        { topic: "first", ids: [ids[0]] },
+        { topic: "first again", ids: [ids[0]] },
+        { topic: "second", ids: [ids[1]] },
+        { topic: "third", ids: [ids[2]] },
+      ]);
+      const r = await run(u, llm);
+      expect(r.recommendations.map((x) => x.topic)).toEqual(["first", "second", "third"]);
+    });
+
+    it("never invents a recommendation for a theme the model skipped", async () => {
+      const llm = new RecsFor((ids) => [{ topic: "only the first", ids: [ids[0]] }]);
+      const r = await run(u, llm);
+      expect(r.recommendations.map((x) => x.topic)).toEqual(["only the first"]);
+    });
+  });
+
+  it("drops recommendations that point at themes that do not exist, and keeps one recommendation per theme", async () => {
     // We do not know the generated theme id up front, so script call 2 from the request itself.
     class DynamicLlm extends ScriptedLlm {
       async completeJson(req: Parameters<ScriptedLlm["completeJson"]>[0]) {
@@ -255,7 +307,7 @@ describe("pipeline safeguards (scripted model)", () => {
     }
     const llm = new DynamicLlm({ report_themes: [call1([theme()])] });
     const r = await run(u, llm);
-    expect(r.recommendations.map((x) => x.topic)).toEqual(["one", "two"]);
+    expect(r.recommendations.map((x) => x.topic)).toEqual(["one"]); // "two" and "three" add no new theme
     expect(r.dropped_recommendation_count).toBe(2);
     expect(r.changes_since_earlier_sessions).toEqual([]); // first session: no earlier sessions to compare
   });

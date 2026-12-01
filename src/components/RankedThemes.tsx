@@ -39,6 +39,15 @@ export function RankedThemes({ items }: { items: RankedItem[] }) {
   );
 }
 
+/** The order the cards appear on screen: the first three grouped into domain cards, then the rest grouped the same way. */
+export function displayOrder<T extends { domainKey: string }>(items: T[]): T[] {
+  const group = (list: T[]) => {
+    const keys = [...new Set(list.map((i) => i.domainKey))];
+    return keys.flatMap((k) => list.filter((i) => i.domainKey === k));
+  };
+  return [...group(items.slice(0, MAIN_VIEW_LIMIT)), ...group(items.slice(MAIN_VIEW_LIMIT))];
+}
+
 /** Groups items into domain cards in the order their top-ranked item appears. */
 function DomainCards({ items }: { items: RankedItem[] }) {
   const cards: Array<{ key: string; label: string; items: RankedItem[] }> = [];

@@ -111,23 +111,23 @@ describe("calendar helpers", () => {
     expect(prefillDate(undefined)).toBeUndefined();
   });
 
-  it("keeps the reject list short and in question order, and still shows reasons saved under the old list", () => {
-    expect(REJECT_REASONS.map((r) => r.label)).toEqual(["Not what the student said", "Wrong theme", "Wording is off", "Not a priority", "Other"]);
-    expect(rejectReasonLabel("not_said")).toBe("Not what the student said");
-    expect(rejectReasonLabel("quote_does_not_support")).toBe("Not what the student said");
-    expect(rejectReasonLabel("not_accurate")).toBe("Not what the student said");
-    expect(rejectReasonLabel("too_strong")).toBe("Wording is off");
-    expect(rejectReasonLabel("wrong_label")).toBe("Wrong theme");
+  it("keeps the reject list to three answers about the theme, and still shows reasons saved under earlier lists", () => {
+    expect(REJECT_REASONS.map((r) => r.label)).toEqual(["Theme incorrect", "Evidence too weak", "Other"]);
+    expect(rejectReasonLabel("theme_incorrect")).toBe("Theme incorrect");
+    expect(rejectReasonLabel("wrong_label")).toBe("Theme incorrect");
+    for (const old of ["quote_does_not_support", "not_accurate", "not_said", "weak_evidence"]) expect(rejectReasonLabel(old)).toBe("Evidence too weak");
+    for (const old of ["too_strong", "wording", "not_priority"]) expect(rejectReasonLabel(old)).toBe("Other");
     expect(rejectReasonLabel(null)).toBeUndefined();
     expect(rejectReasonLabel("something_else")).toBeUndefined();
-    expect(isRejectReason("too_strong")).toBe(false); // old values can be shown but not chosen any more
+    expect(isRejectReason("wrong_label")).toBe(false); // old values can be shown but not chosen any more
+    expect(isRejectReason("not_priority")).toBe(false);
   });
 
   it("knows the reject reasons and refuses anything else", () => {
     for (const r of REJECT_REASONS) expect(isRejectReason(r.value)).toBe(true);
     expect(isRejectReason("")).toBe(false);
     expect(isRejectReason("because")).toBe(false);
-    expect(isRejectReason("WRONG_LABEL")).toBe(false);
+    expect(isRejectReason("THEME_INCORRECT")).toBe(false);
   });
 });
 

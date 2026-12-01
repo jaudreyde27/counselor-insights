@@ -38,6 +38,7 @@ interface ThemeForCall2 {
   domain: string;
   sub_driver: string;
   title: string;
+  quote?: string;
 }
 
 let cache: CannedFixture[] | undefined;
@@ -141,20 +142,23 @@ function mockCall1(utterances: PromptUtterance[]): Call1Output {
   return { themes, flags: mockFlags(utterances) };
 }
 
-const FALLBACK_BY_DOMAIN: Record<string, (label: string) => { topic: string; open: string; approach: string }> = {
-  "Emotional Burden": (l) => ({
+/** What the student said, from the theme's quote, trimmed for use after "Last time you mentioned". */
+const saidThing = (quote: string | undefined) => (quote ?? "that").replace(/^[\s"“']+|[\s"”'.!?]+$/g, "").replace(/^(?!I\b|I')./, (c) => c.toLowerCase());
+
+const FALLBACK_BY_DOMAIN: Record<string, (label: string, said: string) => { topic: string; open: string; approach: string }> = {
+  "Emotional Burden": (l, said) => ({
     topic: `Make room to talk about how ${l.toLowerCase()} feels`,
-    open: `Last time you mentioned ${l.toLowerCase()} (mock). How have you been feeling about ${l.toLowerCase()} lately?`,
+    open: `Last time you mentioned ${said} (mock). How have you been feeling about that?`,
     approach: "Let the student describe the feeling in their own words before moving to solutions.",
   }),
-  "Skill & Knowledge Gaps": (l) => ({
+  "Skill & Knowledge Gaps": (l, said) => ({
     topic: `Help build know-how around ${l.toLowerCase()}`,
-    open: `Last time you mentioned ${l.toLowerCase()} (mock). What have you tried so far with ${l.toLowerCase()}, and what was unclear?`,
+    open: `Last time you mentioned ${said} (mock). What have you tried so far, and what was unclear?`,
     approach: "Teach the basics, or point to a resource, and check back next session.",
   }),
-  "External Barriers": (l) => ({
+  "External Barriers": (l, said) => ({
     topic: `Explore with the student what is blocking them around ${l.toLowerCase()}`,
-    open: `Last time you mentioned ${l.toLowerCase()} (mock). What would make ${l.toLowerCase()} easier to sort out this week?`,
+    open: `Last time you mentioned ${said} (mock). How have you been coping with that since then?`,
     approach: "Help them navigate, refer or advocate with the right office or person.",
   }),
 };
@@ -178,7 +182,7 @@ function mockCall2(thisSession: ThemeForCall2[], earlier: Array<{ sub_driver: st
   if (best.length === 0) {
     best = thisSession.slice(0, 2).map((t) => {
       const make = FALLBACK_BY_DOMAIN[t.domain] ?? FALLBACK_BY_DOMAIN["Emotional Burden"];
-      const r = make(t.sub_driver);
+      const r = make(t.sub_driver, saidThing(t.quote));
       return {
         topic: `${r.topic} (mock)`,
         open_question: r.open,

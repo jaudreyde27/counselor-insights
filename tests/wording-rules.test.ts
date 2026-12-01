@@ -31,9 +31,9 @@ describe("prompt v10 asks for the new recommendation wording", () => {
   });
   it("makes the conversation starter specific, not generic, and keeps Last time you mentioned", () => {
     expect(p).toMatch(/begins with 'Last time you mentioned'/);
-    expect(p).toMatch(/SPECIFIC subject/);
-    expect(p).toMatch(/never refer to it only as 'that', 'it' or 'this'/);
-    expect(p).toMatch(/friendships/);
+    expect(p).toMatch(/supporting quote and interpretation/);
+    expect(p).toMatch(/NEVER be the theme's title, domain or sub-driver name/);
+    expect(p).toMatch(/How have you been feeling about that\?/);
     expect(p).toMatch(/shown in quotation marks/);
   });
   it("keeps the approach to one short sentence shown first", () => {
@@ -46,21 +46,27 @@ describe("prompt v10 asks for the new recommendation wording", () => {
 });
 
 describe("the local fake AI follows the same starter shape", () => {
-  it("starts with Last time you mentioned and names the subject in the question", async () => {
+  it("starts with Last time you mentioned the thing the student said, never the theme label", async () => {
     const llm = new MockLlmClient();
     const out = (await llm.completeJson({
       schemaName: "report_recommendations",
       system: "",
       user: JSON.stringify({
-        this_session: [{ theme_id: "t1", domain: "Emotional Burden", sub_driver: "Loneliness and lack of support", title: "unmatched title", interpretation: "x", quote: "y" }],
+        this_session: [
+          { theme_id: "t1", domain: "Emotional Burden", sub_driver: "Loneliness and lack of support", title: "unmatched title", interpretation: "x", quote: "I have no one to turn to when I am sick." },
+          { theme_id: "t2", domain: "External Barriers", sub_driver: "Job market and work restrictions", title: "other unmatched title", interpretation: "x", quote: "Every company says they can't sponsor." },
+        ],
         earlier_sessions: [],
       }),
       jsonSchema: {},
       temperature: 0,
     })) as { recommendations: Array<{ topic: string; open_question: string }> };
-    const r = out.recommendations[0];
-    expect(r.open_question).toMatch(/^Last time you mentioned loneliness and lack of support/);
-    expect(r.open_question).not.toMatch(/What has that been like/);
-    expect(r.topic).toMatch(/^(Explore|Make room to talk about)/);
+    expect(out.recommendations[0].open_question).toMatch(/^Last time you mentioned I have no one to turn to when I am sick/);
+    expect(out.recommendations[0].open_question).toMatch(/How have you been feeling about that\?$/);
+    expect(out.recommendations[1].open_question).toMatch(/^Last time you mentioned every company says they can't sponsor/i);
+    for (const r of out.recommendations) {
+      expect(r.open_question).not.toMatch(/loneliness and lack of support|job market and work restrictions/i);
+      expect(r.topic).toMatch(/^(Explore|Make room to talk about|Help build)/);
+    }
   });
 });

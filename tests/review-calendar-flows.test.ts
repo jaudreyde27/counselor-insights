@@ -5,7 +5,7 @@ import { withCounselor } from "@/lib/db";
 import { createPastedSession, getSessionView } from "@/lib/data/sessions";
 import { createAppointment, deleteAppointment, getCalendarItems, getUpcomingAppointments, todayPacific } from "@/lib/data/appointments";
 import { formatTime, isMonth, monthRange, prefillDate, shiftMonth } from "@/lib/data/calendar-format";
-import { acceptPendingThemes, autoAcceptEarlierSessions, countPendingReviews, getNextSessionToReview, getReviewQueue, isRejectReason, REJECT_REASONS, reviewTheme } from "@/lib/data/reviews";
+import { acceptPendingThemes, autoAcceptEarlierSessions, countPendingReviews, getNextSessionToReview, getReviewQueue, isRejectReason, REJECT_REASONS, rejectReasonLabel, reviewTheme } from "@/lib/data/reviews";
 import { createStudent, getStudentView } from "@/lib/data/students";
 import { MockLlmClient } from "@/lib/llm/mock";
 import { FIXTURE_NAMES, loadFixture } from "./helpers/llm";
@@ -109,6 +109,18 @@ describe("calendar helpers", () => {
     expect(prefillDate("tomorrow")).toBeUndefined();
     expect(prefillDate("")).toBeUndefined();
     expect(prefillDate(undefined)).toBeUndefined();
+  });
+
+  it("keeps the reject list short and in question order, and still shows reasons saved under the old list", () => {
+    expect(REJECT_REASONS.map((r) => r.label)).toEqual(["Not what the student said", "Wrong theme", "Wording is off", "Not a priority", "Other"]);
+    expect(rejectReasonLabel("not_said")).toBe("Not what the student said");
+    expect(rejectReasonLabel("quote_does_not_support")).toBe("Not what the student said");
+    expect(rejectReasonLabel("not_accurate")).toBe("Not what the student said");
+    expect(rejectReasonLabel("too_strong")).toBe("Wording is off");
+    expect(rejectReasonLabel("wrong_label")).toBe("Wrong theme");
+    expect(rejectReasonLabel(null)).toBeUndefined();
+    expect(rejectReasonLabel("something_else")).toBeUndefined();
+    expect(isRejectReason("too_strong")).toBe(false); // old values can be shown but not chosen any more
   });
 
   it("knows the reject reasons and refuses anything else", () => {

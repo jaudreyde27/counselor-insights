@@ -3,7 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
 import { reviewThemeAction } from "@/app/actions";
-import { REJECT_REASONS } from "@/lib/data/reviews";
+import { REJECT_REASONS, rejectReasonLabel } from "@/lib/data/reviews";
 
 export type ReviewState = "accepted" | "rejected" | null;
 
@@ -40,7 +40,7 @@ export function ThemeReview({ themeId, status, reason, auto = false }: { themeId
   const btn = "rounded-md border px-3 py-1 text-sm font-medium disabled:opacity-60";
 
   if (status) {
-    const why = REJECT_REASONS.find((r) => r.value === reason)?.label;
+    const why = rejectReasonLabel(reason);
     return (
       <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
         <span className="text-muted">

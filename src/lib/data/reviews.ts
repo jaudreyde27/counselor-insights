@@ -3,14 +3,30 @@ import { audit } from "./audit";
 
 export type ReviewStatus = "accepted" | "rejected";
 
-/** Why a theme was rejected. Fixed list so the answers can be counted later. */
+/**
+ * Why a theme was rejected. Four questions asked in order, plus Other, so it is clear which to pick (pick the first
+ * that fits): Did the student say it? Is the label right? Is the wording right? Does it matter?
+ */
 export const REJECT_REASONS = [
-  { value: "wrong_label", label: "Wrong label" },
-  { value: "quote_does_not_support", label: "Quote doesn't support it" },
-  { value: "too_strong", label: "Too strong or clinical" },
-  { value: "not_accurate", label: "Not what the student said" },
+  { value: "not_said", label: "Not what the student said" },
+  { value: "wrong_label", label: "Wrong theme" },
+  { value: "wording", label: "Wording is off" },
+  { value: "not_priority", label: "Not a priority" },
   { value: "other", label: "Other" },
 ] as const;
+
+/** Reasons saved under the earlier list still show, under the nearest current label. */
+const LEGACY_REASON: Record<string, string> = {
+  quote_does_not_support: "not_said",
+  not_accurate: "not_said",
+  too_strong: "wording",
+};
+
+export function rejectReasonLabel(value: string | null): string | undefined {
+  if (!value) return undefined;
+  const v = LEGACY_REASON[value] ?? value;
+  return REJECT_REASONS.find((r) => r.value === v)?.label;
+}
 
 export const isRejectReason = (v: string) => REJECT_REASONS.some((r) => r.value === v);
 

@@ -144,17 +144,17 @@ function mockCall1(utterances: PromptUtterance[]): Call1Output {
 const FALLBACK_BY_DOMAIN: Record<string, (label: string) => { topic: string; open: string; approach: string }> = {
   "Emotional Burden": (l) => ({
     topic: `Make room to talk about how ${l.toLowerCase()} feels`,
-    open: "What has that been like for you lately?",
+    open: `Last time you mentioned ${l.toLowerCase()} (mock). How have you been feeling about ${l.toLowerCase()} lately?`,
     approach: "Let the student describe the feeling in their own words before moving to solutions.",
   }),
   "Skill & Knowledge Gaps": (l) => ({
     topic: `Help build know-how around ${l.toLowerCase()}`,
-    open: "What have you tried so far, and what was unclear?",
+    open: `Last time you mentioned ${l.toLowerCase()} (mock). What have you tried so far with ${l.toLowerCase()}, and what was unclear?`,
     approach: "Teach the basics, or point to a resource, and check back next session.",
   }),
   "External Barriers": (l) => ({
     topic: `Explore with the student what is blocking them around ${l.toLowerCase()}`,
-    open: "What would make this easier for you right now?",
+    open: `Last time you mentioned ${l.toLowerCase()} (mock). What would make ${l.toLowerCase()} easier to sort out this week?`,
     approach: "Help them navigate, refer or advocate with the right office or person.",
   }),
 };

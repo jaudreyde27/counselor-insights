@@ -32,9 +32,10 @@ function NewAppointmentForm({
       <div className="grid gap-4 sm:grid-cols-4">
         <div className="sm:col-span-2">
           <Field label="Student" required>
-            <select name="student_id" required defaultValue={v.student_id ?? defaultStudent ?? ""} className={inputClass}>
+            <>
+              <select name="student_id" required defaultValue={v.student_id ?? defaultStudent ?? ""} className={inputClass}>
               <option value="" disabled>
-                Choose a student… (new students: create their profile first)
+                Choose a student…
               </option>
               {students.map((s) => (
                 <option key={s.id} value={s.id}>
@@ -42,6 +43,8 @@ function NewAppointmentForm({
                 </option>
               ))}
             </select>
+              <span className="mt-1 block text-xs italic text-muted">For new students, create a new profile first.</span>
+            </>
           </Field>
         </div>
         <Field label="Date" required>

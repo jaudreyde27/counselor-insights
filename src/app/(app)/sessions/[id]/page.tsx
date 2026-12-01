@@ -61,11 +61,10 @@ export default async function SessionPage({
           </div>
         </div>
         {s.error_message && <p className="mt-3 text-sm text-muted">{s.error_message}</p>}
-        {s.run && (
+        {s.run && s.run.dropped_quote_count > 0 && (
           <p className="mt-2 text-xs text-muted">
-            Analysis run with model {s.run.model_id}, prompt {s.run.prompt_version}, criteria {s.run.criteria_version}.
-            {s.run.dropped_quote_count > 0 &&
-              ` ${s.run.dropped_quote_count} ${s.run.dropped_quote_count === 1 ? "quote" : "quotes"} could not be matched to the transcript and ${s.run.dropped_quote_count === 1 ? "was" : "were"} removed.`}
+            {s.run.dropped_quote_count} {s.run.dropped_quote_count === 1 ? "quote" : "quotes"} could not be matched to the transcript and{" "}
+            {s.run.dropped_quote_count === 1 ? "was" : "were"} removed.
           </p>
         )}
       </header>

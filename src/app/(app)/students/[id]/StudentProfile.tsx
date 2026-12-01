@@ -207,9 +207,12 @@ export async function StudentProfile({ id, addDate }: { id: string; addDate?: st
                       </ul>
                     </div>
                   )}
-                  <div className="mt-4 space-y-3 text-sm">
-                    <p>{noLookAt(r.suggested_approach)}</p>
-                    <p>{noLookAt(r.open_question)}</p>
+                  <div className="mt-4">
+                    <SmallCaps>Suggested approach</SmallCaps>
+                    <div className="mt-1 space-y-3 text-sm">
+                      <p>{noLookAt(r.suggested_approach)}</p>
+                      <p>&ldquo;{noLookAt(r.open_question)}&rdquo;</p>
+                    </div>
                   </div>
                 </article>
               );

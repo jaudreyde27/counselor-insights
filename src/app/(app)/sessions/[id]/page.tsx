@@ -45,7 +45,7 @@ export default async function SessionPage({
           <div className="flex flex-wrap items-center gap-3">
             <h1 className="text-2xl font-semibold">Session · {formatDate(s.session_date)}</h1>
             <StatusChip status={s.status} />
-            <span className="text-sm text-muted">{s.source === "audio" ? "Audio" : "Pasted transcript"}</span>
+            {s.source === "audio" && <span className="text-sm text-muted">Audio</span>}
           </div>
           <div className="flex gap-2">
             {s.source === "audio" && (
@@ -104,6 +104,7 @@ export default async function SessionPage({
           interpretation: t.interpretation,
           review_status: t.review_status,
           review_reason: t.review_reason,
+          review_auto: t.review_auto,
           quotes: t.evidence,
         }))}
         lines={s.utterances}

@@ -82,6 +82,7 @@ export interface ThemeView {
   interpretation: string;
   review_status: "accepted" | "rejected" | null;
   review_reason: string | null;
+  review_auto: boolean;
   evidence: Array<{ quote: string; utterance_idx: number }>;
 }
 
@@ -161,7 +162,7 @@ export async function getStudentView(client: PoolClient, counselorId: string, st
   if (cur) {
     const themeRows = (
       await client.query(
-        "SELECT id, sub_driver_id, domain_id, other_label, title, interpretation, review_status, review_reason FROM themes WHERE analysis_run_id = $1 ORDER BY position, id",
+        "SELECT id, sub_driver_id, domain_id, other_label, title, interpretation, review_status, review_reason, review_auto FROM themes WHERE analysis_run_id = $1 ORDER BY position, id",
         [cur.run_id],
       )
     ).rows;
@@ -210,7 +211,7 @@ export async function getStudentView(client: PoolClient, counselorId: string, st
       await client.query(
         `SELECT s.id AS session_id, to_char(s.session_date,'YYYY-MM-DD') AS session_date,
                 th.id, th.sub_driver_id, th.domain_id, th.other_label, th.title, th.interpretation,
-                th.review_status, th.review_reason
+                th.review_status, th.review_reason, th.review_auto
            FROM sessions s JOIN themes th ON th.analysis_run_id = s.current_analysis_run_id
           WHERE s.student_id = $1
           ORDER BY s.session_date DESC, s.created_at DESC, th.position, th.id`,
@@ -251,6 +252,7 @@ export async function getStudentView(client: PoolClient, counselorId: string, st
         interpretation: r.interpretation,
         review_status: r.review_status,
         review_reason: r.review_reason,
+        review_auto: r.review_auto,
         evidence: evRows.filter((e) => e.theme_id === r.id).map((e) => ({ quote: e.quote, utterance_idx: e.utterance_idx })),
       });
     }

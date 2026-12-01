@@ -6,6 +6,7 @@ import { logEvent } from "../log";
 import type { ParsedUtterance } from "../transcript";
 import { analyzeTranscript, AnalysisError } from "./analyze";
 import { promptVersion } from "./prompts";
+import { autoAcceptEarlierSessions } from "../data/reviews";
 import type { AnalysisResult, EarlierTheme, Utterance } from "./types";
 
 export interface RunDeps {
@@ -160,6 +161,9 @@ export async function runAnalysisForSession(
         sessionId,
         runId,
       ]);
+      // a re-run of an earlier session must not bring back a review the counselor no longer needs to do
+      const owner = await c.query<{ student_id: string }>("SELECT student_id FROM sessions WHERE id = $1", [sessionId]);
+      if (owner.rows[0]) await autoAcceptEarlierSessions(c, counselorId, owner.rows[0].student_id);
     },
     pool,
   );

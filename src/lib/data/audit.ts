@@ -13,6 +13,7 @@ export type AuditAction =
   | "delete_student"
   | "dismiss_flag"
   | "review_theme"
+  | "review_auto_accept"
   | "appointment_created"
   | "appointment_deleted";
 

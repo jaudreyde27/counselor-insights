@@ -5,7 +5,7 @@ import { withCounselor } from "@/lib/db";
 import { createPastedSession, getSessionView } from "@/lib/data/sessions";
 import { createAppointment, deleteAppointment, getCalendarItems, getUpcomingAppointments, todayPacific } from "@/lib/data/appointments";
 import { formatTime, isMonth, monthRange, prefillDate, shiftMonth } from "@/lib/data/calendar-format";
-import { acceptPendingThemes, countPendingReviews, getNextSessionToReview, getReviewQueue, isRejectReason, REJECT_REASONS, reviewTheme } from "@/lib/data/reviews";
+import { acceptPendingThemes, autoAcceptEarlierSessions, countPendingReviews, getNextSessionToReview, getReviewQueue, isRejectReason, REJECT_REASONS, reviewTheme } from "@/lib/data/reviews";
 import { createStudent, getStudentView } from "@/lib/data/students";
 import { MockLlmClient } from "@/lib/llm/mock";
 import { FIXTURE_NAMES, loadFixture } from "./helpers/llm";
@@ -209,9 +209,10 @@ describe("review flow", () => {
   it("points to the next session that still needs review, newest first, and to nothing when all are done", async () => {
     const ana = await as(A, (c) => createStudent(c, A, student("Ana")));
     const ben = await as(A, (c) => createStudent(c, A, student("Ben")));
+    const cy = await as(A, (c) => createStudent(c, A, student("Cy")));
     const older = await addAnalyzed(A, ana, "2026-10-01", fx("01"));
     const newer = await addAnalyzed(A, ben, "2026-11-03", fx("04"));
-    const mid = await addAnalyzed(A, ana, "2026-10-20", fx("02"));
+    const mid = await addAnalyzed(A, cy, "2026-10-20", fx("02"));
 
     expect((await as(A, (c) => getNextSessionToReview(c, newer)))?.sessionId).toBe(mid); // not the one being viewed
     expect((await as(A, (c) => getNextSessionToReview(c, older)))?.sessionId).toBe(newer);
@@ -317,5 +318,86 @@ describe("audit trail for the new features", () => {
     expect(dump).not.toContain("Quillfeather");
     expect(dump).not.toContain("wrong_label");
     for (const r of rows) expect(r.student_id).toBe(ana);
+  });
+});
+
+// ------------------------------------------------------------------ only the latest session needs review
+
+describe("auto-accept: only a student's latest session needs review", () => {
+  const themesOf = async (counselor: string, sessionId: string) => (await as(counselor, (c) => getSessionView(c, counselor, sessionId)))!.themes;
+
+  it("adding a newer session accepts the earlier session's waiting themes, marked as automatic, and keeps rejections", async () => {
+    const ana = await as(A, (c) => createStudent(c, A, student("Ana")));
+    const first = await addAnalyzed(A, ana, "2026-10-01", fx("01"));
+    const before = await themesOf(A, first);
+    await as(A, (c) => reviewTheme(c, A, before[0].id, "rejected", "other"));
+
+    const second = await addAnalyzed(A, ana, "2026-11-01", fx("02"));
+
+    const old = await themesOf(A, first);
+    expect(old[0]).toMatchObject({ review_status: "rejected", review_reason: "other", review_auto: false }); // the counselor's own call stays
+    expect(old.slice(1).every((t) => t.review_status === "accepted" && t.review_auto === true)).toBe(true);
+    const latest = await themesOf(A, second);
+    expect(latest.every((t) => t.review_status === null)).toBe(true); // the latest still needs review
+    expect((await as(A, (c) => getReviewQueue(c))).items.map((i) => i.sessionId)).toEqual([second]);
+  });
+
+  it("starts when the session is added (before its analysis finishes) and is logged with ids only", async () => {
+    const ana = await as(A, (c) => createStudent(c, A, student("Ana")));
+    const first = await addAnalyzed(A, ana, "2026-10-01", fx("01"));
+    await as(A, (c) =>
+      createPastedSession(c, { counselorId: A, studentId: ana, sessionDate: "2026-11-01", utterances: loadFixture(fx("02")).map(({ speaker, text }) => ({ speaker, text })) }),
+    );
+    expect((await themesOf(A, first)).every((t) => t.review_status === "accepted")).toBe(true);
+    const { rows } = await db.admin.query("SELECT * FROM audit_events WHERE action = 'review_auto_accept'");
+    expect(rows).toHaveLength(1);
+    expect(rows[0].student_id).toBe(ana);
+  });
+
+  it("a back-dated upload does not accept the newer session's themes", async () => {
+    const ana = await as(A, (c) => createStudent(c, A, student("Ana")));
+    const newest = await addAnalyzed(A, ana, "2026-11-01", fx("01"));
+    const backdated = await addAnalyzed(A, ana, "2026-09-01", fx("02"));
+    expect((await themesOf(A, newest)).every((t) => t.review_status === null)).toBe(true);
+    expect((await themesOf(A, backdated)).every((t) => t.review_status === "accepted" && t.review_auto)).toBe(true);
+  });
+
+  it("re-running an earlier session does not bring its review back", async () => {
+    const ana = await as(A, (c) => createStudent(c, A, student("Ana")));
+    const first = await addAnalyzed(A, ana, "2026-10-01", fx("01"));
+    await addAnalyzed(A, ana, "2026-11-01", fx("02"));
+    await runAnalysisForSession(A, first, { llm: new MockLlmClient(), criteria, pool: db.app });
+    const again = await themesOf(A, first);
+    expect(again.length).toBeGreaterThan(0);
+    expect(again.every((t) => t.review_status === "accepted" && t.review_auto)).toBe(true);
+  });
+
+  it("leaves other students and other counselors alone", async () => {
+    const ana = await as(A, (c) => createStudent(c, A, student("Ana")));
+    const ben = await as(A, (c) => createStudent(c, A, student("Ben")));
+    const anaFirst = await addAnalyzed(A, ana, "2026-10-01", fx("01"));
+    const benOnly = await addAnalyzed(A, ben, "2026-10-05", fx("02"));
+    await addAnalyzed(A, ana, "2026-11-01", fx("04"));
+    expect((await themesOf(A, anaFirst)).every((t) => t.review_status === "accepted")).toBe(true);
+    expect((await themesOf(A, benOnly)).every((t) => t.review_status === null)).toBe(true);
+    expect(await as(B, (c) => autoAcceptEarlierSessions(c, B, ana))).toBe(0);
+  });
+
+  it("a manual change afterwards is the counselor's own (no longer automatic)", async () => {
+    const ana = await as(A, (c) => createStudent(c, A, student("Ana")));
+    const first = await addAnalyzed(A, ana, "2026-10-01", fx("01"));
+    await addAnalyzed(A, ana, "2026-11-01", fx("02"));
+    const t = (await themesOf(A, first))[0];
+    await as(A, (c) => reviewTheme(c, A, t.id, "rejected", "wrong_label"));
+    expect((await themesOf(A, first))[0]).toMatchObject({ review_status: "rejected", review_auto: false });
+    await as(A, (c) => reviewTheme(c, A, t.id, "accepted", null));
+    expect((await themesOf(A, first))[0]).toMatchObject({ review_status: "accepted", review_auto: false });
+  });
+
+  it("does nothing for a student with a single session", async () => {
+    const ana = await as(A, (c) => createStudent(c, A, student("Ana")));
+    const only = await addAnalyzed(A, ana, "2026-10-01", fx("01"));
+    expect(await as(A, (c) => autoAcceptEarlierSessions(c, A, ana))).toBe(0);
+    expect((await themesOf(A, only)).every((t) => t.review_status === null)).toBe(true);
   });
 });

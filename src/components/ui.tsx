@@ -117,14 +117,31 @@ export function Evidence({
   quotes,
   sessionId,
   date,
+  collapsed = false,
 }: {
   quotes: Array<{ quote: string; utterance_idx: number }>;
   sessionId: string;
   date: string;
+  /** Put every quote under one click-to-open "Quote" line (used on the student profile). */
+  collapsed?: boolean;
 }) {
   if (quotes.length === 0) return null;
   const [first, ...rest] = quotes;
   const link = (q: { utterance_idx: number }) => `/sessions/${sessionId}#u-${q.utterance_idx}`;
+  if (collapsed) {
+    return (
+      <details className="mt-3">
+        <summary className="cursor-pointer py-1 text-xs font-medium text-muted hover:underline">
+          {quotes.length === 1 ? "Quote" : `Quotes (${quotes.length})`}
+        </summary>
+        <div className="mt-2 space-y-3 pb-1">
+          {quotes.map((q, i) => (
+            <Quote key={i} text={q.quote} date={date} href={link(q)} />
+          ))}
+        </div>
+      </details>
+    );
+  }
   return (
     <div className="mt-4 space-y-3">
       <Quote text={first.quote} date={date} href={link(first)} />

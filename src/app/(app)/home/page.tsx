@@ -19,7 +19,7 @@ export default async function HomePage() {
 
   return (
     <div className="space-y-8">
-      <h1 className="font-display text-5xl font-semibold tracking-tight text-ink">Hi {firstName}</h1>
+      <h1 className="font-display text-5xl font-semibold tracking-tight text-ink">Hi {firstName}!</h1>
 
       <div className="grid gap-6 lg:grid-cols-[3fr_2fr] lg:items-start">
         <SectionCard>

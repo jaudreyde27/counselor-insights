@@ -8,14 +8,14 @@ import { REJECT_REASONS } from "@/lib/data/reviews";
 export type ReviewState = "accepted" | "rejected" | null;
 
 /** Small status pill for a theme's review state. */
-export function ReviewChip({ status }: { status: ReviewState }) {
+export function ReviewChip({ status, rejectedLabel = "Rejected" }: { status: ReviewState; rejectedLabel?: string }) {
   if (status === "accepted") return <span className="rounded-full bg-emerald-50 px-2 py-0.5 text-xs font-medium text-emerald-700">Accepted</span>;
-  if (status === "rejected") return <span className="rounded-full bg-stone-100 px-2 py-0.5 text-xs font-medium text-stone-600">Rejected</span>;
+  if (status === "rejected") return <span className="rounded-full bg-stone-100 px-2 py-0.5 text-xs font-medium text-stone-600">{rejectedLabel}</span>;
   return <span className="rounded-full bg-accent-soft px-2 py-0.5 text-xs font-medium text-accent-dark">Needs review</span>;
 }
 
 /** Accept / reject one theme. A rejection asks for a short reason first. */
-export function ThemeReview({ themeId, status, reason }: { themeId: string; status: ReviewState; reason: string | null }) {
+export function ThemeReview({ themeId, status, reason, auto = false }: { themeId: string; status: ReviewState; reason: string | null; auto?: boolean }) {
   const router = useRouter();
   const [pending, start] = useTransition();
   const [rejecting, setRejecting] = useState(false);
@@ -44,7 +44,11 @@ export function ThemeReview({ themeId, status, reason }: { themeId: string; stat
     return (
       <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
         <span className="text-muted">
-          {status === "accepted" ? "You accepted this theme" : `You rejected this theme${why ? `: ${why.toLowerCase()}` : ""}`}
+          {status === "accepted"
+            ? auto
+              ? "Accepted automatically when a newer session was added"
+              : "You accepted this theme"
+            : `You rejected this theme${why ? `: ${why.toLowerCase()}` : ""}`}
         </span>
         <button type="button" disabled={pending} onClick={() => send("clear")} className="text-xs text-muted hover:underline disabled:opacity-60">
           Undo

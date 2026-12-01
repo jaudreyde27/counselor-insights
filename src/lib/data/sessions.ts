@@ -5,6 +5,7 @@ import { audioKeyFor, type AudioExt } from "../storage/audio-types";
 import type { Speaker } from "../analysis/types";
 import type { ParsedUtterance } from "../transcript";
 import { audit } from "./audit";
+import { autoAcceptEarlierSessions } from "./reviews";
 import { expireStaleSessions } from "./maintenance";
 
 /**
@@ -28,6 +29,7 @@ export async function createPastedSession(
   const sessionId = rows[0].id;
   await storeUtterances(client, sessionId, input.utterances);
   await audit(client, input.counselorId, "session_created", { studentId: input.studentId, sessionId });
+  await autoAcceptEarlierSessions(client, input.counselorId, input.studentId);
   return sessionId;
 }
 
@@ -47,6 +49,7 @@ export async function createAudioSession(
     [sessionId, input.studentId, input.counselorId, input.sessionDate, key],
   );
   await audit(client, input.counselorId, "session_created", { studentId: input.studentId, sessionId });
+  await autoAcceptEarlierSessions(client, input.counselorId, input.studentId);
   return { sessionId, key };
 }
 
@@ -97,6 +100,7 @@ export interface SessionTheme {
   interpretation: string;
   review_status: "accepted" | "rejected" | null;
   review_reason: string | null;
+  review_auto: boolean;
   evidence: Array<{ quote: string; utterance_idx: number }>;
 }
 
@@ -150,7 +154,7 @@ export async function getSessionView(client: PoolClient, counselorId: string, se
     };
     const t = (
       await client.query(
-        "SELECT id, sub_driver_id, domain_id, other_label, title, interpretation, review_status, review_reason FROM themes WHERE analysis_run_id = $1 ORDER BY position, id",
+        "SELECT id, sub_driver_id, domain_id, other_label, title, interpretation, review_status, review_reason, review_auto FROM themes WHERE analysis_run_id = $1 ORDER BY position, id",
         [r.id],
       )
     ).rows;

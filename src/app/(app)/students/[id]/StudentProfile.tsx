@@ -24,6 +24,8 @@ import { getFlagConfig } from "@/lib/flags";
 import { pacificDate } from "@/lib/lifecycle";
 import { degreeLabel } from "@/lib/student-options";
 
+const allAccepted = (r: { based_on: Array<{ review_status: "accepted" | "rejected" | null }> }) =>
+  r.based_on.length > 0 && r.based_on.every((b) => b.review_status === "accepted");
 const isRejectedOnly = (r: { based_on: Array<{ review_status: "accepted" | "rejected" | null }> }) =>
   r.based_on.length > 0 && r.based_on.every((b) => b.review_status === "rejected");
 
@@ -58,9 +60,9 @@ export async function StudentProfile({ id, addDate }: { id: string; addDate?: st
           {latest && t.session_id !== latest.session_id && (
             <p className="mt-1.5 text-xs text-muted">From the session on {formatDate(t.session_date)}</p>
           )}
-          <Evidence quotes={t.evidence} sessionId={t.session_id} date={t.session_date} />
+          <Evidence quotes={t.evidence} sessionId={t.session_id} date={t.session_date} collapsed />
         </div>
-        <ThemeReview themeId={t.id} status={t.review_status} reason={t.review_reason} />
+        <ThemeReview themeId={t.id} status={t.review_status} reason={t.review_reason} auto={t.review_auto} />
       </>
     ),
   }));
@@ -148,7 +150,7 @@ export async function StudentProfile({ id, addDate }: { id: string; addDate?: st
                       {formatDate(p.last_raised_date)}
                     </p>
                     <p className="mt-1.5 text-sm leading-relaxed">{p.theme.interpretation}</p>
-                    <Evidence quotes={p.theme.evidence.slice(0, 1)} sessionId={p.last_raised_session_id} date={p.last_raised_date} />
+                    <Evidence quotes={p.theme.evidence.slice(0, 1)} sessionId={p.last_raised_session_id} date={p.last_raised_date} collapsed />
                   </li>
                 ))}
               </ul>
@@ -178,7 +180,11 @@ export async function StudentProfile({ id, addDate }: { id: string; addDate?: st
                   data-greyed={rejectedOnly ? "true" : undefined}
                   className={rejectedOnly ? "rounded-xl border border-dashed border-line bg-surface p-5 opacity-60" : "rounded-xl border border-accent/30 bg-surface p-5"}
                 >
-                  <SmallCaps accent>Focus area</SmallCaps>
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <SmallCaps accent>Focus area</SmallCaps>
+                    {allAccepted(r) && <ReviewChip status="accepted" />}
+                    {rejectedOnly && <ReviewChip status="rejected" rejectedLabel="Theme rejected" />}
+                  </div>
                   <h3 className="mt-1 font-semibold">{r.topic}</h3>
                   {context && <p className="mt-1 text-sm text-muted">Based on: {context}.</p>}
                   {rejectedOnly && <p className="mt-1 text-xs text-muted">Greyed out: it is based only on a theme you rejected.</p>}
@@ -224,7 +230,7 @@ export async function StudentProfile({ id, addDate }: { id: string; addDate?: st
               <li key={s.id} className="flex flex-wrap items-center justify-between gap-2 py-2.5 text-sm">
                 <span className="flex items-center gap-3">
                   <span className="font-medium">{sessionLabel(s.session_date)}</span>
-                  <span className="text-muted">{s.source === "audio" ? "Audio" : "Pasted transcript"}</span>
+                  {s.source === "audio" && <span className="text-muted">Audio</span>}
                 </span>
                 <Link href={`/sessions/${s.id}`} className="font-medium text-accent-dark hover:underline">
                   Open session

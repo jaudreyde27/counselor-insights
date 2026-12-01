@@ -13,6 +13,7 @@ export interface WorkspaceTheme {
   interpretation: string;
   review_status: ReviewState;
   review_reason: string | null;
+  review_auto?: boolean;
   quotes: Array<{ quote: string; utterance_idx: number }>;
 }
 
@@ -126,7 +127,7 @@ export function SessionWorkspace({
                   ))}
                 </ul>
                 <div className="mt-4 border-t border-line pt-3 pl-9">
-                  <ThemeReview themeId={t.id} status={t.review_status} reason={t.review_reason} />
+                  <ThemeReview themeId={t.id} status={t.review_status} reason={t.review_reason} auto={t.review_auto} />
                 </div>
               </article>
             );

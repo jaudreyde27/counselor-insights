@@ -1,6 +1,4 @@
-"use client";
-
-import { useState, type ReactNode } from "react";
+import type { ReactNode } from "react";
 
 export interface RankedItem {
   id: string;
@@ -15,13 +13,11 @@ export interface RankedItem {
 export const MAIN_VIEW_LIMIT = 3;
 
 /**
- * The current themes, already in rank order (most important first). Shows the first three, with a single small
- * link that expands the rest BELOW the link, in their own domain cards (never merged back into the cards above, so a
- * domain may appear twice). No link when there are three or fewer. Domain cards appear in the order their top-ranked theme appears. No scores or numbers are shown.
+ * The current themes, already in rank order (most important first). Shows the first three; the rest sit in a
+ * click-to-open "Show N more" box below them (like Past themes), in their own domain cards, so a domain can appear
+ * both above and inside the box. No box when there are three or fewer. No scores or numbers are shown.
  */
 export function RankedThemes({ items }: { items: RankedItem[] }) {
-  const [open, setOpen] = useState(false);
-  const hiddenCount = Math.max(0, items.length - MAIN_VIEW_LIMIT);
   const top = items.slice(0, MAIN_VIEW_LIMIT);
   const more = items.slice(MAIN_VIEW_LIMIT);
 
@@ -29,20 +25,16 @@ export function RankedThemes({ items }: { items: RankedItem[] }) {
     <div className="space-y-5">
       <DomainCards items={top} />
 
-      {hiddenCount > 0 && (
-        <button
-          type="button"
-          onClick={() => setOpen((o) => !o)}
-          aria-expanded={open}
-          className="text-xs text-muted hover:underline"
-        >
-          {open ? "Show fewer" : `Show ${hiddenCount} more`}
-        </button>
+      {/* The extra themes sit in a click-to-open box, like Past themes, and always stay below the main ones, in their
+          own domain cards, so it is clear they are the more minor ones. A domain can appear both above and inside. */}
+      {more.length > 0 && (
+        <details className="rounded-lg border border-line p-4">
+          <summary className="cursor-pointer text-sm font-semibold">Show {more.length} more</summary>
+          <div className="mt-4 space-y-5">
+            <DomainCards items={more} />
+          </div>
+        </details>
       )}
-
-      {/* The extra themes always stay below the link, in their own cards, so it is clear they are the more minor ones.
-          A domain can therefore appear above the link and again below it. */}
-      {open && more.length > 0 && <DomainCards items={more} />}
     </div>
   );
 }

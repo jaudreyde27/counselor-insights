@@ -26,7 +26,8 @@ export async function reviewTheme(
     `UPDATE themes t
         SET review_status = $2,
             review_reason = CASE WHEN $2 = 'rejected' THEN $3 ELSE NULL END,
-            reviewed_at   = CASE WHEN $2 IS NULL THEN NULL ELSE now() END
+            reviewed_at   = CASE WHEN $2 IS NULL THEN NULL ELSE now() END,
+            review_auto   = false
        FROM sessions s
       WHERE t.id = $1 AND s.id = t.session_id
       RETURNING t.session_id, s.student_id`,
@@ -41,13 +42,35 @@ export async function reviewTheme(
 export async function acceptPendingThemes(client: PoolClient, counselorId: string, sessionId: string): Promise<number> {
   const { rows } = await client.query<{ student_id: string }>(
     `UPDATE themes t
-        SET review_status = 'accepted', review_reason = NULL, reviewed_at = now()
+        SET review_status = 'accepted', review_reason = NULL, reviewed_at = now(), review_auto = false
        FROM sessions s
       WHERE s.id = $1 AND t.analysis_run_id = s.current_analysis_run_id AND t.review_status IS NULL
       RETURNING s.student_id`,
     [sessionId],
   );
   if (rows.length > 0) await audit(client, counselorId, "review_theme", { studentId: rows[0].student_id, sessionId });
+  return rows.length;
+}
+
+/**
+ * Only a student's LATEST session needs review. Every earlier session's themes that are still waiting are accepted
+ * automatically (and marked as automatic), so old sessions never leave an outstanding review behind. Called when a
+ * session is added and when an analysis finishes. Returns how many themes it accepted.
+ */
+export async function autoAcceptEarlierSessions(client: PoolClient, counselorId: string, studentId: string): Promise<number> {
+  const { rows } = await client.query<{ id: string }>(
+    `WITH latest AS (
+       SELECT id FROM sessions WHERE student_id = $1 ORDER BY session_date DESC, created_at DESC, id DESC LIMIT 1
+     )
+     UPDATE themes t
+        SET review_status = 'accepted', review_reason = NULL, reviewed_at = now(), review_auto = true
+       FROM sessions s
+      WHERE s.student_id = $1 AND s.id <> (SELECT id FROM latest)
+        AND t.analysis_run_id = s.current_analysis_run_id AND t.review_status IS NULL
+      RETURNING t.id`,
+    [studentId],
+  );
+  if (rows.length > 0) await audit(client, counselorId, "review_auto_accept", { studentId });
   return rows.length;
 }
 

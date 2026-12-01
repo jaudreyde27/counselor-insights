@@ -9,12 +9,13 @@ import { FlagBanner, FlagHistory } from "@/components/FlagBanner";
 import { RankedThemes, type RankedItem } from "@/components/RankedThemes";
 import {
   BackLink,
-  Chip,
   Evidence,
   ProcessingBanner,
   SectionCard,
   SmallCaps,
+  StatusChip,
 } from "@/components/ui";
+import { rerunAnalysisAction } from "@/app/actions";
 import { requireCounselor } from "@/lib/auth";
 import { getCriteria } from "@/lib/criteria";
 import { withCounselor } from "@/lib/db";
@@ -58,11 +59,10 @@ export async function StudentProfile({ id, addDate }: { id: string; addDate?: st
       <>
         <div className={t.review_status === "rejected" ? "opacity-55" : ""} data-rejected={t.review_status === "rejected" ? "true" : undefined}>
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <Chip size="md">{subLabel(t)}</Chip>
+            <h3 className={`font-semibold ${t.review_status === "rejected" ? "text-muted line-through decoration-muted/60" : ""}`}>{subLabel(t)}</h3>
             <ReviewChip status={t.review_status} />
           </div>
-          <h3 className={`mt-3 font-semibold ${t.review_status === "rejected" ? "text-muted line-through decoration-muted/60" : ""}`}>{t.title}</h3>
-          <p className="mt-1.5 text-sm leading-relaxed">{t.interpretation}</p>
+          <p className="mt-2 text-sm leading-relaxed">{t.interpretation}</p>
           {latest && t.session_id !== latest.session_id && (
             <p className="mt-1.5 text-xs text-muted">From the session on {formatDate(t.session_date)}</p>
           )}
@@ -132,6 +132,19 @@ export async function StudentProfile({ id, addDate }: { id: string; addDate?: st
         </>
       )}
 
+      {sessions[0]?.status === "failed" && (
+        <div role="alert" className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-900">
+          <p>
+            <strong>The {formatDate(sessions[0].session_date)} session could not be analyzed.</strong>{" "}
+            {latest ? "The themes and recommendations below are from an earlier session." : "There are no themes yet."}
+          </p>
+          <form action={rerunAnalysisAction}>
+            <input type="hidden" name="session_id" value={sessions[0].id} />
+            <button className="rounded-md border border-red-300 bg-white px-3 py-1.5 text-sm font-medium hover:bg-red-100">Try again</button>
+          </form>
+        </div>
+      )}
+
       <div className="@container">
       <div className="grid gap-6 @4xl:grid-cols-[3fr_2fr]">
         {/* ------------------------------------------------ left: surfaced themes */}
@@ -153,7 +166,7 @@ export async function StudentProfile({ id, addDate }: { id: string; addDate?: st
               <ul className="mt-3 divide-y divide-line">
                 {view.pastThemes.map((p) => (
                   <li key={p.key} className="py-4 first:pt-0 last:pb-0">
-                    <h3 className="font-semibold">{p.theme.title}</h3>
+                    <h3 className="font-semibold">{subLabel(p.theme)}</h3>
                     <p className="mt-1 text-xs text-muted">
                       Raised in {p.session_count} {p.session_count === 1 ? "session" : "sessions"} · Last raised{" "}
                       {formatDate(p.last_raised_date)}
@@ -237,6 +250,7 @@ export async function StudentProfile({ id, addDate }: { id: string; addDate?: st
                 <span className="flex items-center gap-3">
                   <span className="font-medium">{sessionLabel(s.session_date)}</span>
                   {s.source === "audio" && <span className="text-muted">Audio</span>}
+                  {s.status === "failed" && <StatusChip status="failed" />}
                 </span>
                 <Link href={`/sessions/${s.id}`} className="font-medium text-accent-dark hover:underline">
                   Open session

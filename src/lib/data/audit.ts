@@ -16,6 +16,7 @@ export type AuditAction =
   | "review_theme"
   | "review_auto_accept"
   | "appointment_created"
+  | "appointment_updated"
   | "appointment_deleted";
 
 export async function audit(

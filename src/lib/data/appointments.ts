@@ -1,4 +1,5 @@
 import type { PoolClient } from "pg";
+import { getCriteria } from "../criteria";
 import { audit } from "./audit";
 
 /** Today's date in the counselor's time zone (Pacific, like the prototype's shutdown date). */
@@ -25,6 +26,22 @@ export async function createAppointment(client: PoolClient, counselorId: string,
   return rows[0].id;
 }
 
+/** Changes an appointment's date, time and note (the student stays the same). Returns false if it is not theirs. */
+export async function updateAppointment(
+  client: PoolClient,
+  counselorId: string,
+  id: string,
+  a: { date: string; time: string; note: string },
+): Promise<boolean> {
+  const res = await client.query<{ student_id: string }>(
+    "UPDATE appointments SET appt_date = $2, appt_time = $3, note = $4 WHERE id = $1 RETURNING student_id",
+    [id, a.date, a.time, a.note],
+  );
+  if (res.rowCount === 0) return false;
+  await audit(client, counselorId, "appointment_updated", { studentId: res.rows[0].student_id });
+  return true;
+}
+
 export async function deleteAppointment(client: PoolClient, counselorId: string, id: string): Promise<boolean> {
   const res = await client.query<{ student_id: string }>("DELETE FROM appointments WHERE id = $1 RETURNING student_id", [id]);
   if (res.rowCount === 0) return false;
@@ -43,7 +60,7 @@ export interface CalendarItem {
   note: string;
   /** sessions only */
   status?: string;
-  themes?: Array<{ title: string; review: "accepted" | "rejected" | null }>;
+  themes?: Array<{ label: string; review: "accepted" | "rejected" | null }>;
 }
 
 /**
@@ -54,7 +71,7 @@ export async function getCalendarItems(client: PoolClient, from: string, to: str
   const sessions = (
     await client.query(
       `SELECT s.id, to_char(s.session_date,'YYYY-MM-DD') AS date, s.status, st.id AS student_id, st.full_name AS student_name,
-              COALESCE((SELECT json_agg(json_build_object('title', t.title, 'review', t.review_status) ORDER BY t.position, t.id)
+              COALESCE((SELECT json_agg(json_build_object('sub_driver_id', t.sub_driver_id, 'other_label', t.other_label, 'review', t.review_status) ORDER BY t.position, t.id)
                           FROM themes t WHERE t.analysis_run_id = s.current_analysis_run_id), '[]'::json) AS themes
          FROM sessions s JOIN students st ON st.id = s.student_id
         WHERE s.session_date BETWEEN $1 AND $2
@@ -72,6 +89,14 @@ export async function getCalendarItems(client: PoolClient, from: string, to: str
       [from, to],
     )
   ).rows;
+
+  const criteria = getCriteria();
+  for (const sess of sessions) {
+    sess.themes = (sess.themes as Array<{ sub_driver_id: string; other_label: string | null; review: "accepted" | "rejected" | null }>).map((t) => ({
+      label: criteria.subDriver(t.sub_driver_id)?.label ?? t.other_label ?? "Other",
+      review: t.review,
+    }));
+  }
 
   const sessionKeys = new Set(sessions.map((s) => `${s.student_id}|${s.date}`));
   const items: CalendarItem[] = [

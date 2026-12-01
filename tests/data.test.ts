@@ -360,6 +360,8 @@ describe("appointments and calendar", () => {
       ["session", "Ana", "2026-12-02"],
     ]);
     expect(cal[1].themes!.length).toBeGreaterThan(0);
+    // the calendar names each theme by its sub-driver, not by the AI's headline
+    expect(cal[1].themes!.every((t) => typeof t.label === 'string' && t.label.length > 0 && !/\(mock\)/.test(t.label))).toBe(true);
     expect((await as(A, (c) => getUpcomingAppointments(c, "2026-11-30"))).map((u) => u.studentName)).toEqual(["Ben"]);
 
     expect(await as(A, (c) => deleteAppointment(c, A, a1!))).toBe(true);

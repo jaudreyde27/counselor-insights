@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useActionState, useState } from "react";
-import { createAppointmentAction } from "@/app/actions";
+import { createAppointmentAction, updateAppointmentAction } from "@/app/actions";
 import type { CalendarItem } from "@/lib/data/appointments";
 import { formatTime } from "@/lib/data/calendar-format";
 import { formatDate, SESSION_STATUS_LABEL } from "@/lib/data/format";
@@ -76,8 +76,39 @@ function NewAppointmentForm({
   );
 }
 
+function EditAppointmentForm({ item, onCancel }: { item: CalendarItem; onCancel: () => void }) {
+  const [state, action, pending] = useActionState<FormState, FormData>(updateAppointmentAction, undefined);
+  const v = state?.values ?? {};
+  return (
+    <form action={action} className="space-y-3 rounded-lg border border-line bg-canvas p-3">
+      <input type="hidden" name="appointment_id" value={item.id} />
+      <div className="grid gap-3 sm:grid-cols-2">
+        <Field label="Date" required>
+          <input name="date" type="date" required defaultValue={v.date || item.date} className={inputClass} />
+        </Field>
+        <Field label="Time" required>
+          <input name="time" type="time" required defaultValue={v.time || item.time || "10:00"} className={inputClass} />
+        </Field>
+      </div>
+      <Field label="Note">
+        <textarea name="note" rows={2} maxLength={500} defaultValue={v.note ?? item.note} className={inputClass} />
+      </Field>
+      {state?.error && <p role="alert" className="text-sm text-red-700">{state.error}</p>}
+      <div className="flex justify-end gap-3">
+        <button type="button" onClick={onCancel} disabled={pending} className="text-sm text-muted hover:underline disabled:opacity-60">
+          Cancel
+        </button>
+        <button className={primaryButton} disabled={pending}>
+          {pending ? "Saving…" : "Save changes"}
+        </button>
+      </div>
+    </form>
+  );
+}
+
 function Detail({ item, today, month }: { item: CalendarItem; today: string; month: string }) {
   const past = item.date < today;
+  const [editing, setEditing] = useState(false);
   return (
     <div className="space-y-4">
       <div>
@@ -99,7 +130,7 @@ function Detail({ item, today, month }: { item: CalendarItem; today: string; mon
             <ul className="space-y-2 text-sm">
               {item.themes.map((t, i) => (
                 <li key={i} className="flex items-start justify-between gap-3">
-                  <span className={t.review === "rejected" ? "text-muted line-through" : ""}>{t.title}</span>
+                  <span className={t.review === "rejected" ? "text-muted line-through" : ""}>{t.label}</span>
                   <span className="shrink-0">
                     <ReviewChip status={t.review} />
                   </span>
@@ -120,7 +151,16 @@ function Detail({ item, today, month }: { item: CalendarItem; today: string; mon
         </>
       ) : (
         <>
-          {item.note && <p className="whitespace-pre-wrap text-sm">{item.note}</p>}
+          {editing ? (
+            <EditAppointmentForm item={item} onCancel={() => setEditing(false)} />
+          ) : (
+            <>
+              {item.note && <p className="whitespace-pre-wrap text-sm">{item.note}</p>}
+              <button type="button" onClick={() => setEditing(true)} className="text-sm font-medium text-accent-dark hover:underline">
+                Edit date, time or note
+              </button>
+            </>
+          )}
           {past && <p className="text-sm text-muted">No session record yet. Add the recording or transcript to see themes here.</p>}
           <div className="flex flex-wrap gap-2">
             <Link href={`/students/${item.studentId}?date=${item.date}#add-session`} className={past ? primaryButton : secondaryButton}>

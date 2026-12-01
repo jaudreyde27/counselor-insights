@@ -101,10 +101,8 @@ export function SessionWorkspace({
                     {i + 1}
                   </span>
                   <span className="min-w-0 flex-1">
-                    <span className="block text-xs text-muted">
-                      {t.domain} · {t.label}
-                    </span>
-                    <span className="mt-0.5 block font-semibold">{t.title}</span>
+                    <span className="block text-xs text-muted">{t.domain}</span>
+                    <span className="mt-0.5 block font-semibold">{t.label}</span>
                   </span>
                   <ReviewChip status={t.review_status} />
                 </button>

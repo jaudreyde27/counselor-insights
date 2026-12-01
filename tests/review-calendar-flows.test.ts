@@ -3,7 +3,7 @@ import { runAnalysisForSession } from "@/lib/analysis/run";
 import { loadCriteria } from "@/lib/criteria";
 import { withCounselor } from "@/lib/db";
 import { createPastedSession, getSessionView } from "@/lib/data/sessions";
-import { createAppointment, deleteAppointment, getCalendarItems, getUpcomingAppointments, todayPacific } from "@/lib/data/appointments";
+import { createAppointment, deleteAppointment, getCalendarItems, getUpcomingAppointments, todayPacific, updateAppointment } from "@/lib/data/appointments";
 import { formatTime, isMonth, monthRange, prefillDate, shiftMonth } from "@/lib/data/calendar-format";
 import { acceptPendingThemes, autoAcceptEarlierSessions, countPendingReviews, getNextSessionToReview, getReviewQueue, isRejectReason, REJECT_REASONS, rejectReasonLabel, reviewTheme } from "@/lib/data/reviews";
 import { createStudent, getStudentView } from "@/lib/data/students";
@@ -303,6 +303,39 @@ describe("appointment and calendar flow", () => {
       ["appointment", "Ana"],
       ["session", "Ben"],
     ]);
+  });
+
+  it("edits an appointment's date, time and note, keeps the student, and logs ids only", async () => {
+    const ana = await as(A, (c) => createStudent(c, A, student("Ana")));
+    const id = (await as(A, (c) => createAppointment(c, A, { studentId: ana, date: "2026-12-02", time: "10:00", note: "old" })))!;
+    expect(await as(A, (c) => updateAppointment(c, A, id, { date: "2026-12-09", time: "15:30", note: "SECRETNOTE moved" }))).toBe(true);
+
+    const cal = await as(A, (c) => getCalendarItems(c, "2026-12-01", "2026-12-31"));
+    expect(cal).toHaveLength(1);
+    expect(cal[0]).toMatchObject({ kind: "appointment", id, studentId: ana, date: "2026-12-09", time: "15:30", note: "SECRETNOTE moved" });
+
+    const { rows } = await db.admin.query("SELECT * FROM audit_events WHERE action = 'appointment_updated'");
+    expect(rows).toHaveLength(1);
+    expect(rows[0].student_id).toBe(ana);
+    expect(JSON.stringify(rows)).not.toContain("SECRETNOTE");
+  });
+
+  it("refuses to edit another counselor's appointment or one that is gone, and keeps the 500-character limit", async () => {
+    const ana = await as(A, (c) => createStudent(c, A, student("Ana")));
+    const id = (await as(A, (c) => createAppointment(c, A, { studentId: ana, date: "2026-12-02", time: "10:00", note: "keep" })))!;
+    expect(await as(B, (c) => updateAppointment(c, B, id, { date: "2026-12-03", time: "09:00", note: "hijack" }))).toBe(false);
+    expect((await as(A, (c) => getCalendarItems(c, "2026-12-01", "2026-12-31")))[0]).toMatchObject({ date: "2026-12-02", note: "keep" });
+    expect(await as(A, (c) => updateAppointment(c, A, "00000000-0000-4000-8000-000000000000", { date: "2026-12-03", time: "09:00", note: "" }))).toBe(false);
+    await expect(as(A, (c) => updateAppointment(c, A, id, { date: "2026-12-03", time: "09:00", note: "x".repeat(501) }))).rejects.toThrow();
+  });
+
+  it("an edited appointment moved onto a day the student has a session is replaced by that session on the calendar", async () => {
+    const ana = await as(A, (c) => createStudent(c, A, student("Ana")));
+    const id = (await as(A, (c) => createAppointment(c, A, { studentId: ana, date: "2026-12-02", time: "10:00", note: "" })))!;
+    await addAnalyzed(A, ana, "2026-12-09", fx("01"));
+    await as(A, (c) => updateAppointment(c, A, id, { date: "2026-12-09", time: "10:00", note: "" }));
+    const cal = await as(A, (c) => getCalendarItems(c, "2026-12-01", "2026-12-31"));
+    expect(cal.map((i) => i.kind)).toEqual(["session"]);
   });
 
   it("accepts a note of exactly 500 characters and refuses 501", async () => {

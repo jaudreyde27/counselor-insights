@@ -8,7 +8,7 @@ import { authMode, requireCounselor, signInDev, signOut } from "@/lib/auth";
 import { cognitoConfig, logoutUrl } from "@/lib/auth/cognito";
 import { withCounselor } from "@/lib/db";
 import { audit } from "@/lib/data/audit";
-import { createAppointment } from "@/lib/data/appointments";
+import { createAppointment, updateAppointment } from "@/lib/data/appointments";
 import { acceptPendingThemes, isRejectReason, reviewTheme, type ReviewStatus } from "@/lib/data/reviews";
 import { createAudioSession, createPastedSession } from "@/lib/data/sessions";
 import { createStudent, updateStudent, type StudentInput } from "@/lib/data/students";
@@ -305,5 +305,22 @@ export async function createAppointmentAction(_prev: FormState, formData: FormDa
 
   const id = await withCounselor(c.id, (client) => createAppointment(client, c.id, { studentId, date, time, note }));
   if (!id) return { error: "Student not found.", values };
+  redirect(`/calendar?m=${date.slice(0, 7)}&open=${id}`);
+}
+
+/** Edits an appointment's date, time and note. */
+export async function updateAppointmentAction(_prev: FormState, formData: FormData): Promise<FormState> {
+  const c = await requireCounselor();
+  const values = keep(formData, ["date", "time", "note"]);
+  const id = idOf(formData, "appointment_id");
+  const date = text(formData, "date");
+  const time = text(formData, "time");
+  const note = text(formData, "note");
+  if (!id) return { error: "Appointment not found.", values };
+  if (!validDate(date)) return { error: "Enter a valid date.", values };
+  if (!TIME.test(time)) return { error: "Enter a valid time.", values };
+  if (note.length > 500) return { error: "The note is too long (500 characters at most).", values };
+  const ok = await withCounselor(c.id, (client) => updateAppointment(client, c.id, id, { date, time, note }));
+  if (!ok) return { error: "Appointment not found.", values };
   redirect(`/calendar?m=${date.slice(0, 7)}&open=${id}`);
 }

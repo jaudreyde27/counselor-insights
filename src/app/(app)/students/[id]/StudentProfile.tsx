@@ -28,11 +28,20 @@ import { noLookAt } from "@/lib/wording";
 
 const allAccepted = (r: { based_on: Array<{ review_status: "accepted" | "rejected" | null }> }) =>
   r.based_on.length > 0 && r.based_on.every((b) => b.review_status === "accepted");
-/** The summaries already written for the themes a recommendation is based on (rejected ones left out, unless all are). */
-function keyDetails(r: { based_on: Array<{ interpretation: string; review_status: "accepted" | "rejected" | null }> }): string[] {
-  const live = r.based_on.filter((b) => b.review_status !== "rejected");
-  return (live.length > 0 ? live : r.based_on).map((b) => b.interpretation).filter(Boolean);
+/** The small letter that ties a theme card to the recommendation based on it. */
+function ThemeLetter({ letter, warning = false }: { letter: string; warning?: boolean }) {
+  return (
+    <span
+      aria-hidden
+      className={`inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-xs font-semibold ${
+        warning ? "bg-amber-200 text-amber-900" : "bg-accent-soft text-accent-dark"
+      }`}
+    >
+      {warning ? "!" : letter}
+    </span>
+  );
 }
+
 const isRejectedOnly = (r: { based_on: Array<{ review_status: "accepted" | "rejected" | null }> }) =>
   r.based_on.length > 0 && r.based_on.every((b) => b.review_status === "rejected");
 
@@ -50,6 +59,9 @@ export async function StudentProfile({ id, addDate }: { id: string; addDate?: st
   // before. Each carries its domain; the cards follow the ranking. A theme from an earlier session says so by date.
   // A theme the counselor rejected is greyed out and sinks below the others, so it never takes a main-view slot.
   const rejectedLast = [...view.currentThemes.filter((t) => t.review_status !== "rejected"), ...view.currentThemes.filter((t) => t.review_status === "rejected")];
+  // Each theme gets a letter (A, B, C...) so a recommendation can point to the theme it is based on. Letters, not numbers:
+  // the order is the only ranking and no number is shown.
+  const letterOf = new Map(rejectedLast.map((t, i) => [t.id, String.fromCharCode(65 + (i % 26))]));
   const rankedItems: RankedItem[] = rejectedLast.map((t) => ({
     id: t.id,
     title: t.title,
@@ -59,7 +71,10 @@ export async function StudentProfile({ id, addDate }: { id: string; addDate?: st
       <>
         <div className={t.review_status === "rejected" ? "opacity-55" : ""} data-rejected={t.review_status === "rejected" ? "true" : undefined}>
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <h3 className={`font-semibold ${t.review_status === "rejected" ? "text-muted line-through decoration-muted/60" : ""}`}>{subLabel(t)}</h3>
+            <h3 className={`flex items-center gap-2 font-semibold ${t.review_status === "rejected" ? "text-muted line-through decoration-muted/60" : ""}`}>
+              <ThemeLetter letter={letterOf.get(t.id) ?? ""} />
+              {subLabel(t)}
+            </h3>
             <ReviewChip status={t.review_status} />
           </div>
           <p className="mt-2 text-sm leading-relaxed">{t.interpretation}</p>
@@ -153,6 +168,33 @@ export async function StudentProfile({ id, addDate }: { id: string; addDate?: st
             <h2 className="text-lg font-semibold">Surfaced themes</h2>
             <p className="text-sm text-muted">Themes raised in the last two sessions. Earlier themes are under Past themes.</p>
           </div>
+          {view.flags.active.map((f) => (
+            <article
+              key={f.flag_type}
+              data-crisis-theme="true"
+              className={f.group === 1 ? "rounded-xl border-2 border-red-700 bg-red-50 p-5" : "rounded-xl border border-amber-400 bg-amber-50 p-5"}
+            >
+              <p className="text-xs font-semibold uppercase tracking-wide text-muted">Possible concern</p>
+              <h3 className={`mt-1 flex items-center gap-2 ${f.group === 1 ? "font-bold text-red-900" : "font-semibold"}`}>
+                <ThemeLetter letter="" warning />
+                {f.label}
+              </h3>
+              <p className="mt-1.5 text-sm">First raised in the session on {formatDate(f.sightings[f.sightings.length - 1]?.session_date ?? f.latest_date)}. See the banner at the top of the page for the suggested next step and to dismiss it.</p>
+              <details className="mt-3">
+                <summary className="cursor-pointer py-1 text-xs font-medium text-muted hover:underline">{f.sightings.length === 1 ? "Quote" : `Quotes (${f.sightings.length})`}</summary>
+                <div className="mt-2 space-y-3 pb-1">
+                  {f.sightings.map((sg) => (
+                    <blockquote key={`${sg.session_id}-${sg.utterance_idx}`} className="border-l-2 border-ink/30 pl-3 text-sm">
+                      <Link href={`/sessions/${sg.session_id}#u-${sg.utterance_idx}`} className="hover:underline">
+                        &ldquo;{sg.quote}&rdquo;
+                      </Link>
+                      <span className="ml-1 text-xs text-muted">{formatDate(sg.session_date)}</span>
+                    </blockquote>
+                  ))}
+                </div>
+              </details>
+            </article>
+          ))}
           {!latest ? (
             <p className="text-sm text-muted">No analysis yet. Results appear here once a session has been analyzed.</p>
           ) : rankedItems.length === 0 ? (
@@ -195,7 +237,6 @@ export async function StudentProfile({ id, addDate }: { id: string; addDate?: st
               .sort((x, y) => Number(isRejectedOnly(x)) - Number(isRejectedOnly(y)))
               .map((r) => {
               const rejectedOnly = isRejectedOnly(r);
-              const context = [...new Set(r.based_on.map((b) => (b.review_status === "rejected" ? `${subLabel(b)} (rejected)` : subLabel(b))))].join(" · ");
               return (
                 <article
                   key={r.id}
@@ -208,18 +249,26 @@ export async function StudentProfile({ id, addDate }: { id: string; addDate?: st
                     {rejectedOnly && <ReviewChip status="rejected" rejectedLabel="Theme rejected" />}
                   </div>
                   <h3 className="mt-1 text-base font-bold">{noLookAt(r.topic)}</h3>
-                  {context && <p className="mt-1 text-sm text-muted">Based on: {context}.</p>}
-                  {rejectedOnly && <p className="mt-1 text-xs text-muted">Greyed out: it is based only on a theme you rejected.</p>}
-                  {keyDetails(r).length > 0 && (
-                    <div className="mt-3">
-                      <SmallCaps>Key details shared by the student</SmallCaps>
-                      <ul className="mt-1 list-disc space-y-1 pl-5 text-sm">
-                        {keyDetails(r).map((d, k) => (
-                          <li key={k}>{d}</li>
-                        ))}
-                      </ul>
-                    </div>
+                  {(r.based_on.length > 0 || view.flags.active.length > 0) && (
+                  <p className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted">
+                    <span>{r.based_on.length > 0 ? "Based on" : "Raised by"}</span>
+                    {r.based_on.map((b) => (
+                      <span key={b.id} className={`inline-flex items-center gap-1.5 ${b.review_status === "rejected" ? "line-through" : "text-ink"}`}>
+                        <ThemeLetter letter={letterOf.get(b.id) ?? ""} />
+                        {subLabel(b)}
+                        {b.review_status === "rejected" ? " (rejected)" : ""}
+                      </span>
+                    ))}
+                    {r.based_on.length === 0 &&
+                      view.flags.active.map((f) => (
+                        <span key={f.flag_type} className="inline-flex items-center gap-1.5 text-ink">
+                          <ThemeLetter letter="" warning />
+                          {f.label}
+                        </span>
+                      ))}
+                  </p>
                   )}
+                  {rejectedOnly && <p className="mt-1 text-xs text-muted">Greyed out: it is based only on a theme you rejected.</p>}
                   <div className="mt-4">
                     <SmallCaps>Suggested approach</SmallCaps>
                     <div className="mt-1 space-y-3 text-sm">

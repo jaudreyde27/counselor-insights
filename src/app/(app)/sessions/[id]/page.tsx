@@ -28,8 +28,6 @@ export default async function SessionPage({
 
   const criteria = getCriteria();
   const processing = PROCESSING_STATUSES.includes(s.status);
-  // A failed recording without a transcript is re-run by transcribing it again; otherwise the analysis is re-run.
-  const canRerun = ["transcribed", "complete", "failed"].includes(s.status);
   const canCheckStatus = s.source === "audio" && ["uploaded", "transcribing"].includes(s.status);
 
   return (
@@ -52,12 +50,12 @@ export default async function SessionPage({
                 </button>
               </form>
             )}
-            <form action={rerunAnalysisAction}>
-              <input type="hidden" name="session_id" value={s.id} />
-              <button className={secondaryButton} disabled={!canRerun}>
-                Re-run analysis
-              </button>
-            </form>
+            {s.status === "failed" && (
+              <form action={rerunAnalysisAction}>
+                <input type="hidden" name="session_id" value={s.id} />
+                <button className={secondaryButton}>Try again</button>
+              </form>
+            )}
           </div>
         </div>
         {s.error_message && <p className="mt-3 text-sm text-muted">{s.error_message}</p>}

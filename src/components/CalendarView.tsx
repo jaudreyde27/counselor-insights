@@ -166,9 +166,6 @@ function Detail({ item, today, month }: { item: CalendarItem; today: string; mon
             <Link href={`/students/${item.studentId}?date=${item.date}#add-session`} className={past ? primaryButton : secondaryButton}>
               Add session record
             </Link>
-            <Link href={`/students/${item.studentId}`} className={secondaryButton}>
-              Student profile
-            </Link>
           </div>
           <div className="text-sm">
             <ConfirmButton

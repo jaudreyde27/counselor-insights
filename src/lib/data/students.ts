@@ -104,7 +104,7 @@ export interface RecommendationView {
   topic: string;
   open_question: string;
   suggested_approach: string;
-  based_on: Array<{ sub_driver_id: string; other_label: string | null; interpretation: string; review_status: "accepted" | "rejected" | null }>;
+  based_on: Array<{ id: string; sub_driver_id: string; other_label: string | null; interpretation: string; review_status: "accepted" | "rejected" | null }>;
 }
 
 export interface StudentView {
@@ -211,7 +211,7 @@ export async function getStudentView(client: PoolClient, counselorId: string, st
         based_on: (r.based_on_theme_ids as string[])
           .map((id) => byId.get(id))
           .filter((t): t is ThemeView => !!t)
-          .map((t) => ({ sub_driver_id: t.sub_driver_id, other_label: t.other_label, interpretation: t.interpretation, review_status: t.review_status })),
+          .map((t) => ({ id: t.id, sub_driver_id: t.sub_driver_id, other_label: t.other_label, interpretation: t.interpretation, review_status: t.review_status })),
       })),
       changes: cur.changes ?? [],
     };

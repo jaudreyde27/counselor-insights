@@ -10,6 +10,7 @@ export const SCHOOLS = [
 export const DEGREE_TYPES = [
   { value: "bachelors", label: "Bachelors" },
   { value: "masters", label: "Masters" },
+  { value: "doctorate", label: "Doctorate" },
 ] as const;
 
 /** Filter choices for the Sessions column. */

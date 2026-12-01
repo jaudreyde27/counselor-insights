@@ -54,7 +54,7 @@ function UploadSection({ mode, setMode, optional = false }: { mode: Mode; setMod
       <ModeTabs mode={mode} setMode={setMode} />
       <div className="mt-3 rounded-lg border border-dashed border-line bg-canvas p-4">
         <div className={mode === "audio" ? "space-y-3" : "hidden"}>
-          <Field label="Session recording" required={!optional} help="MP3, M4A or WAV. Recordings are about 10 to 15 minutes.">
+          <Field label="Session recording" required={!optional} help="MP3, M4A or WAV.">
             <input type="file" name="audio_file" accept={AUDIO_ACCEPT} required={!optional && mode === "audio"} className={fileClass} />
           </Field>
           <label className="flex items-start gap-2 text-sm">
@@ -251,7 +251,7 @@ export function NewStudentForm() {
             <Field label="Degree" required>
               <select name="degree_type" required defaultValue={v.degree_type ?? ""} className={inputClass}>
                 <option value="" disabled>
-                  Bachelors or Masters…
+                  Choose a degree…
                 </option>
                 {DEGREE_TYPES.map((d) => (
                   <option key={d.value} value={d.value}>
@@ -286,7 +286,7 @@ export function NewStudentForm() {
           </p>
           <div className="grid grid-cols-1 gap-4 @xl:grid-cols-[2fr_1fr]">
             <UploadSection mode={mode} setMode={setMode} optional />
-            <Field label="Session date" help="Used if you upload a session.">
+            <Field label="Session date">
               <input name="session_date" type="date" defaultValue={v.session_date || today()} className={inputClass} />
             </Field>
           </div>

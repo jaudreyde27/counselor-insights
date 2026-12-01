@@ -27,7 +27,7 @@ describe("recommendations follow the theme order", () => {
 
 describe("prompt v5 asks for an order but never a score", () => {
   const criteria = loadCriteria();
-  it("is the default version", () => expect(DEFAULT_PROMPT_VERSION).toBe("v9"));
+  it("is the default version", () => expect(DEFAULT_PROMPT_VERSION).toBe("v10"));
   it("call 1 asks for most important first, with impact, language, then time in session", () => {
     const p = call1SystemPrompt(criteria, "v5");
     expect(p).toMatch(/most important first/i);

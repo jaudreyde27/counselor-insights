@@ -93,11 +93,17 @@ describe("student list", () => {
     expect(await names("nonsense")).toEqual([]); // unknown values match nothing rather than everything
   });
 
-  it("the database only accepts bachelors or masters", async () => {
+  it("accepts a doctorate student and shows its label", async () => {
+    const id = await as(A, (c) => createStudent(c, A, { ...student("Dara"), degree_type: "doctorate" }));
+    const v = await as(A, (c) => getStudentView(c, A, id));
+    expect(v!.student.degree_type).toBe("doctorate");
+  });
+
+  it("the database only accepts bachelors, masters or doctorate", async () => {
     await expect(
       db.admin.query(
         `INSERT INTO students (counselor_id, full_name, school, degree_type, program_of_study, country_of_origin)
-         VALUES ($1,'x','Stanford School of Law','doctorate','x','x')`,
+         VALUES ($1,'x','Stanford School of Law','phd','x','x')`,
         [A],
       ),
     ).rejects.toThrow(/degree_type/);
@@ -131,7 +137,7 @@ describe("student page data", () => {
     // recommendations: most important first, linked to real themes, and "changes" saved with the run
     expect(v.latest!.recommendations.map((r) => r.topic)).toEqual([
       "Explore what is making home feel hard",
-      "Look at the rent pressure together",
+      "Explore the rent pressure together",
     ]);
     expect(v.latest!.recommendations[0].based_on.length).toBeGreaterThan(0);
     expect(v.latest!.changes.some((c) => c.includes("Financial strain came up this session but not before"))).toBe(true);

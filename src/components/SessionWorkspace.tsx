@@ -32,12 +32,10 @@ export interface WorkspaceLine {
 export function SessionWorkspace({
   themes,
   lines,
-  transcriptAction,
   progress,
 }: {
   themes: WorkspaceTheme[];
   lines: WorkspaceLine[];
-  transcriptAction: ReactNode;
   /** Review progress above the themes (count, accept all, or the all-reviewed message). */
   progress?: ReactNode;
 }) {
@@ -138,7 +136,6 @@ export function SessionWorkspace({
       <section className={`rounded-xl border border-line bg-surface p-5 ${themes.length === 0 ? "lg:col-span-2" : ""}`}>
         <div className="mb-3 flex items-center justify-between gap-3">
           <h2 className="text-lg font-semibold">Transcript</h2>
-          {transcriptAction}
         </div>
         <ol className="space-y-1">
           {lines.map((u) => {

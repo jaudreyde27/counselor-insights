@@ -1,7 +1,6 @@
 import { notFound } from "next/navigation";
 import { checkStatusAction, rerunAnalysisAction } from "@/app/actions";
 import { AutoRefresh } from "@/components/AutoRefresh";
-import { ConfirmButton } from "@/components/ConfirmButton";
 import { ReviewProgress } from "@/components/ReviewProgress";
 import { SessionWorkspace } from "@/components/SessionWorkspace";
 import { BackLink, ProcessingBanner, StatusChip, secondaryButton } from "@/components/ui";
@@ -16,13 +15,10 @@ const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 export default async function SessionPage({
   params,
-  searchParams,
 }: {
   params: Promise<{ id: string }>;
-  searchParams: Promise<{ swapped?: string }>;
 }) {
   const { id } = await params;
-  const { swapped } = await searchParams;
   if (!UUID.test(id)) notFound();
   const counselor = await requireCounselor();
   const s = await withCounselor(counselor.id, (c) => getSessionView(c, counselor.id, id));
@@ -74,12 +70,6 @@ export default async function SessionPage({
         )}
       </header>
 
-      {swapped && (
-        <p className="rounded-lg border border-accent/40 bg-accent-soft px-4 py-3 text-sm">
-          Speakers swapped. The themes below were built on the old labels. Press <strong>Re-run analysis</strong> to update them.
-        </p>
-      )}
-
       {processing && (
         <>
           <ProcessingBanner title={processingCopy(s.status).title}>{processingCopy(s.status).text}</ProcessingBanner>
@@ -108,18 +98,6 @@ export default async function SessionPage({
           quotes: t.evidence,
         }))}
         lines={s.utterances}
-        transcriptAction={
-          <ConfirmButton
-            message="Swap who is the counselor and who is the student on every line of this transcript?"
-            confirmLabel="Yes, swap"
-            url={`/api/sessions/${s.id}/swap`}
-            method="POST"
-            then={`/sessions/${s.id}?swapped=1`}
-            className={secondaryButton}
-          >
-            Swap speakers
-          </ConfirmButton>
-        }
       />
     </div>
   );

@@ -23,9 +23,15 @@ import { getStudentView } from "@/lib/data/students";
 import { getFlagConfig } from "@/lib/flags";
 import { pacificDate } from "@/lib/lifecycle";
 import { degreeLabel } from "@/lib/student-options";
+import { noLookAt } from "@/lib/wording";
 
 const allAccepted = (r: { based_on: Array<{ review_status: "accepted" | "rejected" | null }> }) =>
   r.based_on.length > 0 && r.based_on.every((b) => b.review_status === "accepted");
+/** The summaries already written for the themes a recommendation is based on (rejected ones left out, unless all are). */
+function keyDetails(r: { based_on: Array<{ interpretation: string; review_status: "accepted" | "rejected" | null }> }): string[] {
+  const live = r.based_on.filter((b) => b.review_status !== "rejected");
+  return (live.length > 0 ? live : r.based_on).map((b) => b.interpretation).filter(Boolean);
+}
 const isRejectedOnly = (r: { based_on: Array<{ review_status: "accepted" | "rejected" | null }> }) =>
   r.based_on.length > 0 && r.based_on.every((b) => b.review_status === "rejected");
 
@@ -171,7 +177,7 @@ export async function StudentProfile({ id, addDate }: { id: string; addDate?: st
             // a recommendation based only on rejected themes is greyed out and goes last
             [...latest.recommendations]
               .sort((x, y) => Number(isRejectedOnly(x)) - Number(isRejectedOnly(y)))
-              .map((r, i) => {
+              .map((r) => {
               const rejectedOnly = isRejectedOnly(r);
               const context = [...new Set(r.based_on.map((b) => (b.review_status === "rejected" ? `${subLabel(b)} (rejected)` : subLabel(b))))].join(" · ");
               return (
@@ -185,28 +191,22 @@ export async function StudentProfile({ id, addDate }: { id: string; addDate?: st
                     {allAccepted(r) && <ReviewChip status="accepted" />}
                     {rejectedOnly && <ReviewChip status="rejected" rejectedLabel="Theme rejected" />}
                   </div>
-                  <h3 className="mt-1 font-semibold">{r.topic}</h3>
+                  <h3 className="mt-1 text-base font-bold">{noLookAt(r.topic)}</h3>
                   {context && <p className="mt-1 text-sm text-muted">Based on: {context}.</p>}
                   {rejectedOnly && <p className="mt-1 text-xs text-muted">Greyed out: it is based only on a theme you rejected.</p>}
-                  {i === 0 && latest.changes.length > 0 && (
-                    <div className="mt-2 text-sm text-muted">
-                      <p className="text-xs font-semibold uppercase tracking-wide">Since earlier sessions</p>
-                      <ul className="mt-0.5 list-disc space-y-0.5 pl-5">
-                        {latest.changes.map((c) => (
-                          <li key={c}>{c}</li>
+                  {keyDetails(r).length > 0 && (
+                    <div className="mt-3">
+                      <SmallCaps>Key details shared by the student</SmallCaps>
+                      <ul className="mt-1 list-disc space-y-1 pl-5 text-sm">
+                        {keyDetails(r).map((d, k) => (
+                          <li key={k}>{d}</li>
                         ))}
                       </ul>
                     </div>
                   )}
-                  <div className="mt-3 space-y-3">
-                    <div>
-                      <SmallCaps>Conversation starters</SmallCaps>
-                      <p className="mt-0.5 text-sm">{r.open_question}</p>
-                    </div>
-                    <div>
-                      <SmallCaps>Suggested approach</SmallCaps>
-                      <p className="mt-0.5 text-sm">{r.suggested_approach}</p>
-                    </div>
+                  <div className="mt-4 space-y-3 text-sm">
+                    <p>{noLookAt(r.suggested_approach)}</p>
+                    <p>{noLookAt(r.open_question)}</p>
                   </div>
                 </article>
               );

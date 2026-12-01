@@ -4,6 +4,7 @@ import type { Criteria } from "../criteria";
 import { OTHER_SUB_DRIVER_ID } from "../criteria";
 import { llmTemperature, type LlmClient, type LlmRequest } from "../llm";
 import { logEvent } from "../log";
+import { noLookAt } from "../wording";
 import { call1SystemPrompt, call2SystemPrompt, oneQuotePerTheme, promptVersion } from "./prompts";
 import { getFlagConfig, type FlagConfig } from "../flags";
 import { mentionsImmigrationStatus } from "./status-guard";
@@ -237,6 +238,7 @@ export async function analyzeTranscript(input: AnalyzeInput, deps: AnalyzeDeps):
     );
 
     const realIds = new Set(themes.map((t) => t.id));
+    call2.recommendations = call2.recommendations.map((r) => ({ ...r, topic: noLookAt(r.topic), open_question: noLookAt(r.open_question), suggested_approach: noLookAt(r.suggested_approach) }));
     const crisisRecs: VerifiedRecommendation[] = [];
     for (const r of call2.recommendations) {
       const ids = [...new Set(r.based_on_theme_ids)].filter((id) => realIds.has(id));

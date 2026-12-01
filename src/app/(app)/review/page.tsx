@@ -15,6 +15,11 @@ export default async function ReviewPage() {
         <p className="mt-1 text-sm text-muted">Check each theme the AI found against what the student actually said. Accept it, or reject it with a reason.</p>
       </div>
 
+      <p role="note" className="rounded-xl border border-accent/40 bg-accent-soft px-4 py-3 text-sm">
+        <strong>Accept or reject each theme before you upload the next session for that student.</strong> When a newer
+        session is added, any themes still waiting are accepted automatically.
+      </p>
+
       <SectionCard>
         {queue.items.length === 0 ? (
           <p className="text-sm text-muted">All caught up! Every theme has been reviewed.</p>
@@ -22,10 +27,6 @@ export default async function ReviewPage() {
           <ReviewList items={queue.items} />
         )}
       </SectionCard>
-
-      <p className="text-sm text-muted">
-        So far: {queue.accepted} accepted, {queue.rejected} rejected, {queue.pendingTotal} waiting.
-      </p>
     </div>
   );
 }

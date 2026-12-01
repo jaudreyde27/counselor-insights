@@ -153,7 +153,7 @@ const FALLBACK_BY_DOMAIN: Record<string, (label: string) => { topic: string; ope
     approach: "Teach the basics, or point to a resource, and check back next session.",
   }),
   "External Barriers": (l) => ({
-    topic: `Look at what is blocking the student around ${l.toLowerCase()}`,
+    topic: `Explore with the student what is blocking them around ${l.toLowerCase()}`,
     open: "What would make this easier for you right now?",
     approach: "Help them navigate, refer or advocate with the right office or person.",
   }),

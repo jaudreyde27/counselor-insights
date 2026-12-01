@@ -3,7 +3,7 @@ import path from "node:path";
 import type { Criteria } from "../criteria";
 import { getFlagConfig, renderFlagTypes, type FlagConfig } from "../flags";
 
-export const DEFAULT_PROMPT_VERSION = "v9";
+export const DEFAULT_PROMPT_VERSION = "v10";
 
 /** PROMPT_VERSION=v3 selects prompts/v3/. A bare number like "3" also means v3. */
 export function promptVersion(env: NodeJS.ProcessEnv = process.env): string {

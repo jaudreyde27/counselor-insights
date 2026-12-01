@@ -229,6 +229,8 @@ describe("review flow", () => {
     const before = (await as(A, (c) => getStudentView(c, A, ana)))!;
     expect(before.latest!.recommendations.length).toBeGreaterThan(0);
     expect(before.latest!.recommendations.flatMap((r) => r.based_on).every((b) => b.review_status === null)).toBe(true);
+    // the key details on the card reuse the theme summaries that were already written (no new output)
+    expect(before.latest!.recommendations.flatMap((r) => r.based_on).every((b) => b.interpretation.length > 0)).toBe(true);
 
     for (const t of before.latest!.themes) await as(A, (c) => reviewTheme(c, A, t.id, "rejected", "wrong_label"));
     const after = (await as(A, (c) => getStudentView(c, A, ana)))!;

@@ -60,7 +60,7 @@ function readStudentFields(f: FormData): { error: string } | { fields: StudentIn
   const notes = text(f, "notes");
   if (!name || name.length > 200) return { error: "Enter the student's full name." };
   if (!isSchool(school)) return { error: "Choose the student's school." };
-  if (!isDegreeType(degree)) return { error: "Choose Bachelors or Masters." };
+  if (!isDegreeType(degree)) return { error: "Choose Bachelors, Masters or Doctorate." };
   if (!program || program.length > 200) return { error: "Enter the program of study." };
   if (!country || country.length > 200) return { error: "Enter the country of origin." };
   if (notes.length > 5000) return { error: "Notes are too long." };

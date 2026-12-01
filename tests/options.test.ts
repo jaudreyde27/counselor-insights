@@ -21,11 +21,12 @@ describe("school and degree options", () => {
     }
   });
 
-  it("degree types are Bachelors and Masters", () => {
-    expect(DEGREE_TYPES.map((d) => d.label)).toEqual(["Bachelors", "Masters"]);
-    expect(isDegreeType("bachelors") && isDegreeType("masters")).toBe(true);
-    expect(isDegreeType("doctorate")).toBe(false);
+  it("degree types are Bachelors, Masters and Doctorate", () => {
+    expect(DEGREE_TYPES.map((d) => d.label)).toEqual(["Bachelors", "Masters", "Doctorate"]);
+    expect(isDegreeType("bachelors") && isDegreeType("masters") && isDegreeType("doctorate")).toBe(true);
+    expect(isDegreeType("phd")).toBe(false);
     expect(degreeLabel("masters")).toBe("Masters");
+    expect(degreeLabel("doctorate")).toBe("Doctorate");
   });
 });
 

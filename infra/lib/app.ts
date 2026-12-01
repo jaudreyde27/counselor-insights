@@ -120,7 +120,7 @@ export class App extends Construct {
         LLM_PROVIDER: "bedrock",
         BEDROCK_MODEL_ID: config.bedrockModelId,
         PROMPT_VERSION: "9",
-        LLM_TEMPERATURE: "0.1",
+        LLM_TEMPERATURE: "0",
         APP_BASE_URL: `https://${config.appHostname}`,
         APP_NAME: "International Student Counseling",
         APP_ACTIVE_UNTIL: config.activeUntil,

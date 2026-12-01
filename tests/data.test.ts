@@ -5,7 +5,7 @@ import { withCounselor } from "@/lib/db";
 import { createPastedSession, getSessionView, swapSpeakers } from "@/lib/data/sessions";
 import { createAppointment, deleteAppointment, getCalendarItems, getUpcomingAppointments } from "@/lib/data/appointments";
 import { countPendingReviews, getReviewQueue, reviewTheme } from "@/lib/data/reviews";
-import { createStudent, deleteStudent, getStudentView, listStudents } from "@/lib/data/students";
+import { createStudent, deleteStudent, getStudentView, listStudents, updateStudent } from "@/lib/data/students";
 import { MockLlmClient } from "@/lib/llm/mock";
 import { FIXTURE_NAMES, loadFixture } from "./helpers/llm";
 import { setupTestDb, type TestDb } from "./helpers/db";
@@ -91,6 +91,29 @@ describe("student list", () => {
     expect(await names("0", { school: "Stanford School of Law" })).toEqual(["Cy"]);
     expect(await names("1", { school: "Stanford School of Law" })).toEqual([]);
     expect(await names("nonsense")).toEqual([]); // unknown values match nothing rather than everything
+  });
+
+  it("edits a student's details (not the notes) for the owner only, and logs ids only", async () => {
+    const id = await as(A, (c) => createStudent(c, A, student("Ana")));
+    const edit = { full_name: "Zebediah Quillfeather", school: "Stanford School of Law", degree_type: "doctorate" as const, program_of_study: "Public Policy", country_of_origin: "Kenya" };
+    expect(await as(A, (c) => updateStudent(c, A, id, edit))).toBe(true);
+    const v = (await as(A, (c) => getStudentView(c, A, id)))!.student;
+    expect(v).toMatchObject({ full_name: "Zebediah Quillfeather", school: "Stanford School of Law", degree_type: "doctorate", program_of_study: "Public Policy", country_of_origin: "Kenya" });
+    const notes = await db.admin.query("SELECT notes FROM students WHERE id = $1", [id]);
+    expect(notes.rows[0].notes).toBe("fictional"); // untouched
+
+    expect(await as(B, (c) => updateStudent(c, B, id, { ...edit, full_name: "Hijacked" }))).toBe(false);
+    expect((await as(A, (c) => getStudentView(c, A, id)))!.student.full_name).toBe("Zebediah Quillfeather");
+
+    const { rows } = await db.admin.query("SELECT * FROM audit_events WHERE action = 'student_updated'");
+    expect(rows).toHaveLength(1);
+    expect(JSON.stringify(rows)).not.toContain("Quillfeather");
+    expect(rows[0].student_id).toBe(id);
+  });
+
+  it("refuses an edit to a degree the database does not allow", async () => {
+    const id = await as(A, (c) => createStudent(c, A, student("Ana")));
+    await expect(as(A, (c) => updateStudent(c, A, id, { full_name: "Ana", school: "Stanford School of Law", degree_type: "phd" as never, program_of_study: "x", country_of_origin: "x" }))).rejects.toThrow();
   });
 
   it("accepts a doctorate student and shows its label", async () => {

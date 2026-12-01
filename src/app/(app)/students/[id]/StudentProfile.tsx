@@ -4,7 +4,7 @@ import { AutoRefresh } from "@/components/AutoRefresh";
 import { InfoTip } from "@/components/InfoTip";
 import { ReviewChip, ThemeReview } from "@/components/ThemeReview";
 import { ConfirmButton } from "@/components/ConfirmButton";
-import { AddSessionForm } from "@/components/forms";
+import { AddSessionForm, EditStudent } from "@/components/forms";
 import { FlagBanner, FlagHistory } from "@/components/FlagBanner";
 import { RankedThemes, type RankedItem } from "@/components/RankedThemes";
 import {
@@ -100,7 +100,10 @@ export async function StudentProfile({ id, addDate }: { id: string; addDate?: st
 
       <SectionCard className="@container">
         <SmallCaps>Student profile</SmallCaps>
-        <h1 className="mt-1 text-2xl font-semibold">{student.full_name}</h1>
+        <div className="mt-1 flex flex-wrap items-center gap-2">
+          <h1 className="text-2xl font-semibold">{student.full_name}</h1>
+          <EditStudent student={student} />
+        </div>
         <dl className="mt-4 grid grid-cols-2 gap-4 text-sm @xl:grid-cols-6">
           {[
             ["School", student.school],
@@ -135,7 +138,7 @@ export async function StudentProfile({ id, addDate }: { id: string; addDate?: st
         <div className="space-y-4 self-start">
           <div>
             <h2 className="text-lg font-semibold">Surfaced themes</h2>
-            <p className="text-sm text-muted">The main sources of distress from the last two sessions.</p>
+            <p className="text-sm text-muted">Themes raised in the last two sessions. Earlier themes are under Past themes.</p>
           </div>
           {!latest ? (
             <p className="text-sm text-muted">No analysis yet. Results appear here once a session has been analyzed.</p>

@@ -11,7 +11,7 @@ import { audit } from "@/lib/data/audit";
 import { createAppointment } from "@/lib/data/appointments";
 import { acceptPendingThemes, isRejectReason, reviewTheme, type ReviewStatus } from "@/lib/data/reviews";
 import { createAudioSession, createPastedSession } from "@/lib/data/sessions";
-import { createStudent, type StudentInput } from "@/lib/data/students";
+import { createStudent, updateStudent, type StudentInput } from "@/lib/data/students";
 import type { FormState } from "@/lib/form-state";
 import { getAudioStorage } from "@/lib/storage";
 import { audioTypeFor, UPLOAD_URL_SECONDS } from "@/lib/storage/audio-types";
@@ -70,7 +70,7 @@ function readStudentFields(f: FormData): { error: string } | { fields: StudentIn
 }
 
 const keep = (f: FormData, keys: string[]) => Object.fromEntries(keys.map((k) => [k, String(f.get(k) ?? "")]));
-const FORM_KEYS = ["full_name", "school", "degree_type", "program_of_study", "country_of_origin", "notes", "session_date"];
+const FORM_KEYS = ["full_name", "school", "degree_type", "program_of_study", "country_of_origin", "session_date"];
 
 // ------------------------------------------------------------------ sign-in
 
@@ -85,6 +85,21 @@ export async function signOutAction(): Promise<void> {
 }
 
 // ------------------------------------------------------------------ students
+
+/** Saves edits to a student's details (name, school, degree, program, country). Notes are not editable here. */
+export async function updateStudentAction(formData: FormData): Promise<{ ok: true } | { ok: false; error: string }> {
+  const c = await requireCounselor();
+  const studentId = idOf(formData, "student_id");
+  if (!studentId) return { ok: false, error: "Student not found." };
+  const parsed = readStudentFields(formData);
+  if ("error" in parsed) return { ok: false, error: parsed.error };
+  const { notes: _notes, ...details } = parsed.fields;
+  void _notes;
+  const ok = await withCounselor(c.id, (client) => updateStudent(client, c.id, studentId, details));
+  if (!ok) return { ok: false, error: "Student not found." };
+  revalidatePath("/", "layout");
+  return { ok: true };
+}
 
 export async function createStudentAction(_prev: FormState, formData: FormData): Promise<FormState> {
   const c = await requireCounselor();

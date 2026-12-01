@@ -3,6 +3,7 @@ import type { PoolClient } from "pg";
 /** Fixed event names only. Student names and any other text never go in `action`. */
 export type AuditAction =
   | "student_created"
+  | "student_updated"
   | "session_created"
   | "audio_uploaded"
   | "check_status"

@@ -26,6 +26,19 @@ export async function createStudent(client: PoolClient, counselorId: string, s: 
   return rows[0].id;
 }
 
+/** The details a counselor can edit later. Notes are not part of it. Returns false if the student is not theirs. */
+export type StudentDetails = Omit<StudentInput, "notes">;
+
+export async function updateStudent(client: PoolClient, counselorId: string, studentId: string, d: StudentDetails): Promise<boolean> {
+  const res = await client.query(
+    `UPDATE students SET full_name = $2, school = $3, degree_type = $4, program_of_study = $5, country_of_origin = $6 WHERE id = $1`,
+    [studentId, d.full_name, d.school, d.degree_type, d.program_of_study, d.country_of_origin],
+  );
+  if (res.rowCount === 0) return false;
+  await audit(client, counselorId, "student_updated", { studentId });
+  return true;
+}
+
 /** Deletes a student and, by cascade, their sessions, transcripts and analyses. The audit row is kept. */
 export async function deleteStudent(client: PoolClient, counselorId: string, studentId: string): Promise<boolean> {
   const res = await client.query("DELETE FROM students WHERE id = $1", [studentId]);

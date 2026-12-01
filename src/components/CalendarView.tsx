@@ -34,7 +34,7 @@ function NewAppointmentForm({
           <Field label="Student" required>
             <select name="student_id" required defaultValue={v.student_id ?? defaultStudent ?? ""} className={inputClass}>
               <option value="" disabled>
-                Choose a student…
+                Choose a student… (new students: create their profile first)
               </option>
               {students.map((s) => (
                 <option key={s.id} value={s.id}>

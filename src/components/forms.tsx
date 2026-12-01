@@ -1,8 +1,8 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useActionState, useState, startTransition, type FormEvent } from "react";
-import { addSessionAction, createStudentAction, prepareAudioUploadAction } from "@/app/actions";
+import { useActionState, useState, useTransition, startTransition, type FormEvent } from "react";
+import { addSessionAction, createStudentAction, prepareAudioUploadAction, updateStudentAction } from "@/app/actions";
 import type { FormState } from "@/lib/form-state";
 import { audioTypeFor, extensionOf } from "@/lib/storage/audio-types";
 import { DEGREE_TYPES, SCHOOLS } from "@/lib/student-options";
@@ -265,17 +265,6 @@ export function NewStudentForm() {
                 <input name="program_of_study" required maxLength={200} defaultValue={v.program_of_study} className={inputClass} />
               </Field>
             </div>
-            <div className="@xl:col-span-3">
-              <Field label="Key notes" help="A few notes for you about the student. Never sent to the analysis.">
-                <input
-                  name="notes"
-                  maxLength={5000}
-                  defaultValue={v.notes}
-                  placeholder="e.g. wants to become an engineer after graduating"
-                  className={inputClass}
-                />
-              </Field>
-            </div>
           </div>
         </div>
 
@@ -373,6 +362,90 @@ export function AddSessionForm({ studentId, defaultDate }: { studentId: string; 
           <ErrorNote message={shownError} small />
         </div>
       )}
+    </form>
+  );
+}
+
+/**
+ * A small pen next to the student's name. Opens the details (name, school, degree, program, country) for editing in
+ * place. Key notes are not part of it.
+ */
+export function EditStudent({
+  student,
+}: {
+  student: { id: string; full_name: string; school: string; degree_type: string; program_of_study: string; country_of_origin: string };
+}) {
+  const router = useRouter();
+  const [open, setOpen] = useState(false);
+  const [pending, start] = useTransition();
+  const [error, setError] = useState("");
+
+  if (!open) {
+    return (
+      <button
+        type="button"
+        onClick={() => setOpen(true)}
+        aria-label="Edit student details"
+        title="Edit student details"
+        className="rounded-md p-1.5 text-muted hover:bg-canvas hover:text-ink"
+      >
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+          <path d="M12 20h9" />
+          <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z" />
+        </svg>
+      </button>
+    );
+  }
+
+  return (
+    <form
+      method="post"
+      onSubmit={(e) => {
+        e.preventDefault();
+        const fd = new FormData(e.currentTarget);
+        start(async () => {
+          const res = await updateStudentAction(fd);
+          if (!res.ok) return setError(res.error);
+          setError("");
+          setOpen(false);
+          router.refresh();
+        });
+      }}
+      className="@container mt-3 w-full space-y-4 rounded-lg border border-line bg-canvas p-4"
+    >
+      <input type="hidden" name="student_id" value={student.id} />
+      <div className="grid grid-cols-1 gap-4 @xl:grid-cols-3">
+        <Field label="Full name" required>
+          <input name="full_name" required maxLength={200} defaultValue={student.full_name} className={inputClass} />
+        </Field>
+        <Field label="Country of origin" required>
+          <input name="country_of_origin" required maxLength={200} defaultValue={student.country_of_origin} className={inputClass} />
+        </Field>
+        <SchoolSelect defaultValue={student.school} />
+        <Field label="Degree" required>
+          <select name="degree_type" required defaultValue={student.degree_type} className={inputClass}>
+            {DEGREE_TYPES.map((d) => (
+              <option key={d.value} value={d.value}>
+                {d.label}
+              </option>
+            ))}
+          </select>
+        </Field>
+        <div className="@xl:col-span-2">
+          <Field label="Program of study" required>
+            <input name="program_of_study" required maxLength={200} defaultValue={student.program_of_study} className={inputClass} />
+          </Field>
+        </div>
+      </div>
+      <ErrorNote message={error} />
+      <div className="flex justify-end gap-3">
+        <button type="button" disabled={pending} onClick={() => { setOpen(false); setError(""); }} className="text-sm text-muted hover:underline disabled:opacity-60">
+          Cancel
+        </button>
+        <button className={primaryButton} disabled={pending}>
+          {pending ? "Saving…" : "Save changes"}
+        </button>
+      </div>
     </form>
   );
 }

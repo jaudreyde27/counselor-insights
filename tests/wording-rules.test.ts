@@ -35,6 +35,8 @@ describe("prompt v10 asks for the new recommendation wording", () => {
     expect(p).toMatch(/NEVER be the theme's title, domain or sub-driver name/);
     expect(p).toMatch(/How have you been feeling about that\?/);
     expect(p).toMatch(/shown in quotation marks/);
+    expect(p).toMatch(/natural second person/);
+    expect(p).toMatch(/never paste a fragment of the quote or a label into a fixed pattern/);
   });
   it("keeps the approach to one short sentence shown first", () => {
     expect(p).toMatch(/ONE short sentence, no more than 25 words/);

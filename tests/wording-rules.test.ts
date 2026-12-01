@@ -24,7 +24,7 @@ describe('the "Look at" wording rule (owner, 2026-12-01)', () => {
 });
 
 describe("prompt v10 asks for the new recommendation wording", () => {
-  const p = call2SystemPrompt("v10");
+  const p = call2SystemPrompt("v11");
   it("requires the headline openings and bans Look at", () => {
     expect(p).toMatch(/begin with 'Explore', 'Explore with the student' or 'Make room to talk about'/);
     expect(p).toMatch(/Never use the words 'Look at'/);

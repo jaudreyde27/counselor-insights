@@ -7,7 +7,6 @@ import { logEvent } from "../log";
 import { noLookAt } from "../wording";
 import { call1SystemPrompt, call2SystemPrompt, oneQuotePerTheme, promptVersion } from "./prompts";
 import { getFlagConfig, type FlagConfig } from "../flags";
-import { mentionsImmigrationStatus } from "./status-guard";
 import {
   call1Schema,
   call2Schema,
@@ -149,7 +148,7 @@ export async function analyzeTranscript(input: AnalyzeInput, deps: AnalyzeDeps):
     const otherLabel = isOther ? t.other_label?.trim() || "Other" : null;
     const wording = [t.title, t.interpretation, otherLabel ?? ""].join(" ");
 
-    if ((!sub && !isOther) || check.kept.length === 0 || mentionsImmigrationStatus(wording)) {
+    if ((!sub && !isOther) || check.kept.length === 0) {
       droppedThemes++;
       continue;
     }
@@ -243,7 +242,6 @@ export async function analyzeTranscript(input: AnalyzeInput, deps: AnalyzeDeps):
     for (const r of call2.recommendations) {
       const ids = [...new Set(r.based_on_theme_ids)].filter((id) => realIds.has(id));
       const wording = [r.topic, r.open_question, r.suggested_approach].join(" ");
-      if (mentionsImmigrationStatus(wording)) { droppedRecs++; continue; }
       if (hasCrisis && r.addresses_crisis === true) {
         crisisRecs.push({ topic: r.topic, open_question: r.open_question, suggested_approach: r.suggested_approach, based_on_theme_ids: ids, addresses_crisis: true });
         continue;
@@ -273,7 +271,7 @@ export async function analyzeTranscript(input: AnalyzeInput, deps: AnalyzeDeps):
     changes =
       earlier.length === 0 // a first session has no earlier sessions to compare with
         ? []
-        : call2.changes_since_earlier_sessions.map((c) => c.trim()).filter((c) => c && !mentionsImmigrationStatus(c));
+        : call2.changes_since_earlier_sessions.map((c) => c.trim()).filter((c) => c);
   }
 
   logEvent("analysis_call2_done", { recommendations: recommendations.length, dropped_recommendations: droppedRecs });

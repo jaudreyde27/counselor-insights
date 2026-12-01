@@ -5,7 +5,7 @@ const seeded = loadCriteria();
 
 describe("criteria loader: seeded config/criteria.json", () => {
   it("has the version and the three domains from Appendix A", () => {
-    expect(seeded.version).toBe("1.5");
+    expect(seeded.version).toBe("1.6");
     expect(seeded.domains.map((d) => d.id)).toEqual([
       "emotional_burden",
       "skill_knowledge_gaps",
@@ -31,8 +31,9 @@ describe("criteria loader: seeded config/criteria.json", () => {
     }
   });
 
-  it("carries all nine classification rules, including the visa test case and the buckets rule", () => {
-    expect(seeded.classification_rules).toHaveLength(9);
+  it("carries all eight classification rules, including the visa test case and the buckets rule (the immigration-status privacy rule was removed)", () => {
+    expect(seeded.classification_rules).toHaveLength(8);
+    expect(seeded.classification_rules.join(" ")).not.toMatch(/immigration status/i);
     const buckets = seeded.classification_rules.find((r) => r.startsWith("Buckets:"));
     expect(buckets).toContain("fine for a student to have nothing in some of the three domains");
     expect(buckets).toContain("only Emotional Burden, or only External Barriers");

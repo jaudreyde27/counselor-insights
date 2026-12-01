@@ -119,7 +119,7 @@ export class App extends Construct {
         TRANSCRIPTION_MODE: "assemblyai",
         LLM_PROVIDER: "bedrock",
         BEDROCK_MODEL_ID: config.bedrockModelId,
-        PROMPT_VERSION: "10",
+        PROMPT_VERSION: "11",
         LLM_TEMPERATURE: "0",
         APP_BASE_URL: `https://${config.appHostname}`,
         APP_NAME: "International Student Counseling",

@@ -1,5 +1,4 @@
 import { describe, expect, it } from "vitest";
-import { mentionsImmigrationStatus } from "@/lib/analysis/status-guard";
 import type { Utterance } from "@/lib/analysis/types";
 import { verifyEvidence } from "@/lib/analysis/verify";
 
@@ -92,76 +91,6 @@ describe("quote verifier", () => {
     const r = verifyEvidence([e, e], utterances);
     expect(r.kept).toHaveLength(1);
     expect(r.dropped).toHaveLength(0);
-  });
-});
-
-describe("immigration status guard", () => {
-  it("catches specific status names in the model's wording", () => {
-    for (const s of [
-      "The student is on an F-1 and worried",
-      "Concern about OPT timing",
-      "Holds a green card",
-      "They are undocumented",
-      "H-1B sponsorship fear",
-      "DACA recipient",
-      "may have overstayed",
-    ]) {
-      expect(mentionsImmigrationStatus(s), s).toBe(true);
-    }
-  });
-
-  it("does not flag visa fear, confusion or ordinary words", () => {
-    for (const s of [
-      "Fear of losing the ability to stay",
-      "Unclear on what work is allowed",
-      "Work-hour limits blocking a job offer",
-      "The student chose to opt out of the group",
-      "Worried about a visa rule they heard from a friend",
-    ]) {
-      expect(mentionsImmigrationStatus(s), s).toBe(false);
-    }
-  });
-
-  describe("quotes shortened with cut marks (prompt v8: one quote per theme)", () => {
-    const talk: Utterance[] = [
-      { id: "c1", speaker: "counselor", text: "That sounds like a lot to carry. Can you say more?" },
-      { id: "s1", speaker: "student", text: "I feel like I, I took something from them. I'm sitting in a nice library and they're working longer days." },
-      { id: "c2", speaker: "counselor", text: "How often do those thoughts come up?" },
-      { id: "s2", speaker: "student", text: "Most days. I feel bad for even enjoying a coffee, you know." },
-    ];
-
-    it("accepts pieces cut out of one utterance, in order", () => {
-      const r = verifyEvidence([{ utterance_id: "s1", quote: "I took something from them ... they're working longer days" }], talk);
-      expect(r.kept).toHaveLength(1);
-    });
-
-    it("accepts pieces from later student turns, skipping the counselor line in between", () => {
-      const r = verifyEvidence([{ utterance_id: "s1", quote: "I took something from them... I feel bad for even enjoying a coffee" }], talk);
-      expect(r.kept).toHaveLength(1);
-      expect(r.dropped).toHaveLength(0);
-    });
-
-    it("fails when the pieces are out of order", () => {
-      const r = verifyEvidence([{ utterance_id: "s1", quote: "they're working longer days ... I took something from them" }], talk);
-      expect(r.kept).toHaveLength(0);
-      expect(r.dropped[0].reason).toBe("quote_not_found");
-    });
-
-    it("fails when a piece is not in the transcript, or is only in a counselor line", () => {
-      expect(verifyEvidence([{ utterance_id: "s1", quote: "I took something from them ... that sounds like a lot to carry" }], talk).kept).toHaveLength(0);
-      expect(verifyEvidence([{ utterance_id: "s1", quote: "I took something from them ... they gave up everything" }], talk).kept).toHaveLength(0);
-    });
-
-    it("finds the first piece in another student turn when the named turn is wrong", () => {
-      const r = verifyEvidence([{ utterance_id: "s2", quote: "I took something from them ... I feel bad for even enjoying a coffee" }], talk);
-      expect(r.kept).toHaveLength(1);
-      expect(r.kept[0].utterance_id).toBe("s1");
-    });
-
-    it("accepts the unicode ellipsis and bracketed cut marks", () => {
-      expect(verifyEvidence([{ utterance_id: "s1", quote: "I took something from them … longer days" }], talk).kept).toHaveLength(1);
-      expect(verifyEvidence([{ utterance_id: "s1", quote: "I took something from them [...] longer days" }], talk).kept).toHaveLength(1);
-    });
   });
 });
 

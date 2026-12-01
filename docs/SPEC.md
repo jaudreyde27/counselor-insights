@@ -35,7 +35,7 @@ A web tool for a student counselor who meets one-on-one with international stude
 - Outbound calling, scheduling, texting, CGM data.
 - HIPAA/BAA work, MFA enforcement, staging environment, canary deploys.
 - A pixel-perfect copy of the earlier tracker. The same feel and structure is enough.
-- Real students, real counselors' records or immigration status in any form.
+- Real students or real counselors' records.
 
 ---
 
@@ -189,7 +189,7 @@ The taxonomy is **a vocabulary the model may draw from, not a checklist.** Editi
 - **Ranking is by sub-driver, never by domain** (project owner, 2026-11-27; see also CLAUDE.md). Themes come back most important first, ranked by the severity of the student's own language and sentiment, then impact on daily life and share of the session. The order of the list is the only ranking and no score or severity label is shown. The domain is only a grouping: the profile shows the first three themes (a "Show N more" link for the rest), and the domain cards under them are ordered by where each card's top-ranked theme sits. The first recommendation addresses the top theme. All ranking tests (2f, 4b, 2g order) check sub-driver order.
 - Apply the classification rules in Appendix A. In particular, one statement can support themes in more than one domain (the visa test case), and Emotional Burden names only the feeling, never the cause.
 - Pay attention to what sits under what is said (for example, "work is fine" after a hard story), but state it as an interpretation, not a fact.
-- Never state or infer a student's actual immigration status in a title, interpretation or recommendation. Visa fear or visa confusion is tagged as a theme. When two quotes support a theme equally, prefer the one that does not state a status.
+- Visa fear or visa confusion is tagged as a theme. (The earlier rule never to state or infer an immigration status was removed by the project owner, 2026-12-01.)
 - Every theme must include exactly ONE evidence item (prompt v8 and later; owner decision 2026-11-27): the ID of the utterance where the quote starts and one quote, the shortest passage of the student's own words that shows the theme. Where words or lines are skipped, including between turns, the pieces are joined with "..." in the order they were said, each piece copied word for word. Earlier prompt versions allowed several evidence items per theme.
 - Do not diagnose, label, or score. Do not give a severity.
 - Separately, flag any crisis language (hopelessness, mention of self-harm) with its quote(s). This goes in its own field, not in themes.
@@ -427,7 +427,7 @@ Both records must be set to **DNS only** (grey cloud), not proxied, so certifica
 
 **Phase 0. Setup.** Repo, `README.md`, `WORK_LOG.md`, `AGENTS.md`, `CLAUDE.md`, Next.js scaffold, Docker Postgres, linting, test runner.
 
-**Phase 1. Text in, insights out.** Database and migrations with RLS. Criteria config and loader. Pasted-transcript path. Calls 1 and 2, quote verification, crisis handling. `npm run analyze`. The screens in section 7 (pasted transcripts only, no upload yet). Local dev login bypass. Fixtures: at least 3 fictional transcripts with different themes, one with crisis language, one with a theme outside the taxonomy, one with visa fear (to test tagging across domains), and one where the student states an immigration status (the status must not appear in any theme or recommendation). All tests in section 13 that don't need AWS.
+**Phase 1. Text in, insights out.** Database and migrations with RLS. Criteria config and loader. Pasted-transcript path. Calls 1 and 2, quote verification, crisis handling. `npm run analyze`. The screens in section 7 (pasted transcripts only, no upload yet). Local dev login bypass. Fixtures: at least 3 fictional transcripts with different themes, one with crisis language, one with a theme outside the taxonomy, one with visa fear (to test tagging across domains), and one where the student states an immigration status (no special handling since 2026-12-01). All tests in section 13 that don't need AWS.
 
 **Phase 2. Audio.** S3 upload with presigned URL, AssemblyAI job and webhook, speaker swap, status handling, "Check status" and "Re-run analysis".
 
@@ -540,4 +540,4 @@ Group: People & Community
 - **Employer vs. system:** an employer refusing to sponsor and a visa or work-hour rule the student understands are both Job market and work restrictions (one sub-driver).
 - **Professional vs. personal:** career contacts are Establishing professional network. Friends, family and local support are Loneliness and lack of support (Social support was merged into it).
 - **Safety flag:** crisis signals are a separate flag on any transcript, not a sub-driver.
-- **Privacy:** the tool tags visa fear as a theme and never records an actual immigration status.
+- **Visa fear:** the tool tags visa fear or visa confusion as a theme.

@@ -1,5 +1,5 @@
 {
-  "version": "1.5",
+  "version": "1.6",
   "aliases": { "help_seeking_stigma": "self_advocacy", "social_support": "loneliness", "visa_work_restrictions": "job_market_access" },
   "domains": [
     { "id": "emotional_burden", "label": "Emotional Burden", "tagline": "How it feels" },
@@ -46,7 +46,6 @@
     "Visa test case: the fear is Fear and anxiety, not understanding the rules is a Skill & Knowledge Gap (Visa and work rules), and the restrictions are Job market and work restrictions.",
     "Employer vs. system: an employer refusing to sponsor and a visa or work-hour rule the student understands are both Job market and work restrictions (one sub-driver).",
     "Professional vs. personal: career contacts are Establishing professional network. Friends, family and local support are Loneliness and lack of support.",
-    "Privacy: the tool tags visa fear as a theme and never records an actual immigration status.",
     "Tasks and plans: a task, plan or piece of logistics the student mentions without showing a difficulty, a feeling or an effect on their days (for example scheduling a meeting, picking spring classes, or checking a lease form they think is standard) is not a theme. Report a theme only when the student shows what is hard.",
     "Cause, not every consequence: when one practical cause (career search, housing, money, a visa rule, a process) is the main problem, report the cause. Do not also report each feeling or effect that follows from it (stress, worry, tiredness, self-doubt, lost sleep) unless the student gives that feeling its own turns, strong wording or effects separate from the cause."
   ]

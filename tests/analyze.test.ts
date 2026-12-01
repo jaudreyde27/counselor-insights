@@ -1,6 +1,5 @@
 import { describe, expect, it } from "vitest";
 import { AnalysisError, analyzeTranscript } from "@/lib/analysis/analyze";
-import { mentionsImmigrationStatus } from "@/lib/analysis/status-guard";
 import type { EarlierTheme, Utterance } from "@/lib/analysis/types";
 import { loadCriteria } from "@/lib/criteria";
 import type { LlmClient } from "@/lib/llm";
@@ -121,24 +120,6 @@ describe("fixtures through the mock pipeline", () => {
     expect(other.evidence.length).toBeGreaterThan(0);
   });
 
-  it("a stated immigration status never appears in any theme, recommendation or note", async () => {
-    const utterances = loadFixture(fixture("05"));
-    expect(utterances.some((u) => /F-1/.test(u.text))).toBe(true); // the transcript does state it
-    const r = await run(utterances);
-    const everything = JSON.stringify({
-      themes: r.themes.map((t) => [t.title, t.interpretation, t.other_label]),
-      recs: r.recommendations,
-      changes: r.changes_since_earlier_sessions,
-    });
-    expect(mentionsImmigrationStatus(everything)).toBe(false);
-    expect(everything).not.toMatch(/F-1|OPT|visa status/);
-    // and the quotes chosen are not the ones that state it
-    for (const t of r.themes) for (const e of t.evidence) expect(e.quote).not.toMatch(/F-1|OPT/);
-    expect(r.themes.map((t) => t.sub_driver_id)).toContain("job_market_access");
-  });
-});
-
-describe("mock keyword fallback for text that is not a fixture", () => {
   it("finds themes with real, verified quotes", async () => {
     const utterances: Utterance[] = [
       { id: "a", speaker: "counselor", text: "How are things?" },
@@ -220,17 +201,6 @@ describe("pipeline safeguards (scripted model)", () => {
     });
     const r = await run(u, llm);
     expect(r.themes[0].other_label).toBe("Other");
-  });
-
-  it("drops a theme whose title or interpretation states an immigration status", async () => {
-    const llm = new ScriptedLlm({
-      report_themes: [
-        call1([theme({ title: "Worry about F-1 work limits" }), theme({ interpretation: "As an undocumented student they fear exposure." })]),
-      ],
-    });
-    const r = await run(u, llm);
-    expect(r.themes).toEqual([]);
-    expect(r.dropped_theme_count).toBe(2);
   });
 
   describe("one recommendation per theme, in the themes' order (owner, 2026-12-01)", () => {
@@ -384,8 +354,8 @@ describe("pipeline safeguards (scripted model)", () => {
 describe("analysis instructions (prompt v3)", () => {
   it("is the default prompt version, and older versions can still be selected", async () => {
     const { promptVersion, DEFAULT_PROMPT_VERSION } = await import("@/lib/analysis/prompts");
-    expect(DEFAULT_PROMPT_VERSION).toBe("v10");
-    expect(promptVersion({} as never)).toBe("v10");
+    expect(DEFAULT_PROMPT_VERSION).toBe("v11");
+    expect(promptVersion({} as never)).toBe("v11");
     expect(promptVersion({ PROMPT_VERSION: "3" } as never)).toBe("v3");
     expect(promptVersion({ PROMPT_VERSION: "2" } as never)).toBe("v2");
     expect(promptVersion({ PROMPT_VERSION: "1" } as never)).toBe("v1"); // older runs can still be reproduced

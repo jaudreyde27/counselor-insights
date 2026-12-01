@@ -93,8 +93,8 @@ describe("analysis pipeline with the database (mock AI)", () => {
     const [run] = await q("SELECT * FROM analysis_runs WHERE id=$1", [out.runId]);
     expect(run).toMatchObject({
       model_id: "mock",
-      prompt_version: "v10",
-      criteria_version: "1.5",
+      prompt_version: "v11",
+      criteria_version: "1.6",
       status: "complete",
       dropped_quote_count: 0,
     });

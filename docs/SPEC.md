@@ -519,7 +519,7 @@ Group: Rules & Institutions
 
 Group: Career & Network
 - **Job market and work restrictions (merged with Visa and work restrictions, 2026-11-27):** few roles open to international students, employers unwilling to sponsor, or a work or visa rule the student understands that limits working, earning or traveling
-- **Professional network:** no contacts, mentors or alumni access
+- **Establishing professional network:** no contacts, mentors or alumni access
 - **Credential recognition:** home-country degrees or experience not valued
 
 Group: People & Community
@@ -533,6 +533,6 @@ Group: People & Community
 - **Emotion vs. cause:** Emotional Burden names only the feeling. The cause comes from the other two domains.
 - **Visa test case:** the fear is Fear and anxiety, not understanding the rules is a Skill & Knowledge Gap, and the restrictions are Job market and work restrictions.
 - **Employer vs. system:** an employer refusing to sponsor and a visa or work-hour rule the student understands are both Job market and work restrictions (one sub-driver).
-- **Professional vs. personal:** career contacts are Professional network. Friends, family and local support are Loneliness and lack of support (Social support was merged into it).
+- **Professional vs. personal:** career contacts are Establishing professional network. Friends, family and local support are Loneliness and lack of support (Social support was merged into it).
 - **Safety flag:** crisis signals are a separate flag on any transcript, not a sub-driver.
 - **Privacy:** the tool tags visa fear as a theme and never records an actual immigration status.

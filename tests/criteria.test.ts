@@ -5,7 +5,7 @@ const seeded = loadCriteria();
 
 describe("criteria loader: seeded config/criteria.json", () => {
   it("has the version and the three domains from Appendix A", () => {
-    expect(seeded.version).toBe("1.4");
+    expect(seeded.version).toBe("1.5");
     expect(seeded.domains.map((d) => d.id)).toEqual([
       "emotional_burden",
       "skill_knowledge_gaps",
@@ -99,5 +99,14 @@ describe("criteria loader: editing without code changes", () => {
     expect(() =>
       parseCriteria({ ...minimal, sub_drivers: [{ id: "other", domain_id: "d1", label: "x" }] }),
     ).toThrow(/reserved/);
+  });
+});
+
+describe("sub-driver label rename (owner, 2026-12-01)", () => {
+  it("shows Establishing professional network, keeps the same id, and uses the new name in the rules", () => {
+    const c = loadCriteria();
+    expect(c.subDriver("professional_network")?.label).toBe("Establishing professional network");
+    const everything = JSON.stringify(c.classification_rules) + JSON.stringify(c.sub_drivers);
+    expect(everything).not.toMatch(/Professional network[^a-z]/);
   });
 });

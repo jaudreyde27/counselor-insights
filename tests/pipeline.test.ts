@@ -94,7 +94,7 @@ describe("analysis pipeline with the database (mock AI)", () => {
     expect(run).toMatchObject({
       model_id: "mock",
       prompt_version: "v10",
-      criteria_version: "1.4",
+      criteria_version: "1.5",
       status: "complete",
       dropped_quote_count: 0,
     });

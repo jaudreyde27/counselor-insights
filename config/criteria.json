@@ -1,5 +1,5 @@
 {
-  "version": "1.4",
+  "version": "1.5",
   "aliases": { "help_seeking_stigma": "self_advocacy", "social_support": "loneliness", "visa_work_restrictions": "job_market_access" },
   "domains": [
     { "id": "emotional_burden", "label": "Emotional Burden", "tagline": "How it feels" },
@@ -31,7 +31,7 @@
     { "id": "financial_strain", "domain_id": "external_barriers", "group": "Rules & Institutions", "label": "Financial strain", "description": "Real, ongoing money pressure: tuition, living costs, repeated shortfalls. A one-time delay (a late stipend, one unexpected bill) or a passing remark such as \"I can't afford to move\" is not financial strain unless the student describes it as continuing or describes what it does to their days. It can be reported next to another barrier such as housing or family when the student describes the money pressure itself; skipping plans because of money belongs here. The student has to be suffering because they cannot afford things (skipping meals, unable to pay rent, going without). Money mentioned only as part of a delay or process (a late stipend or funding, paying from savings while waiting, chasing an office) is institutional_bureaucracy, not financial_strain, including choosing to stay in, decline an invitation or cook cheap meals alone because of money. Money the student sends to family out of duty is family_obligations, not financial_strain, unless the student also describes their own money pressure" },
 
     { "id": "job_market_access", "domain_id": "external_barriers", "group": "Career & Network", "label": "Job market and work restrictions", "description": "Few roles open to international students, employers unwilling to sponsor, or a work or visa rule the student already understands that limits working, earning or traveling (for example a work-hour cap). Not understanding what is allowed is visa_work_rules; trouble getting answers from an office is institutional_bureaucracy" },
-    { "id": "professional_network", "domain_id": "external_barriers", "group": "Career & Network", "label": "Professional network", "description": "No contacts, mentors or alumni access" },
+    { "id": "professional_network", "domain_id": "external_barriers", "group": "Career & Network", "label": "Establishing professional network", "description": "No contacts, mentors or alumni access" },
     { "id": "credential_recognition", "domain_id": "external_barriers", "group": "Career & Network", "label": "Credential recognition", "description": "Home-country degrees or experience not valued, including a slow credential review. One theme on its own" },
 
     { "id": "discrimination_exclusion", "domain_id": "external_barriers", "group": "People & Community", "label": "Discrimination and exclusion", "description": "Being left out, stereotyped or treated differently because of background, accent or identity (for example excluded from study groups)" },
@@ -45,7 +45,7 @@
     "Emotion vs. cause: Emotional Burden names only the feeling. The cause comes from the other two domains.",
     "Visa test case: the fear is Fear and anxiety, not understanding the rules is a Skill & Knowledge Gap (Visa and work rules), and the restrictions are Job market and work restrictions.",
     "Employer vs. system: an employer refusing to sponsor and a visa or work-hour rule the student understands are both Job market and work restrictions (one sub-driver).",
-    "Professional vs. personal: career contacts are Professional network. Friends, family and local support are Loneliness and lack of support.",
+    "Professional vs. personal: career contacts are Establishing professional network. Friends, family and local support are Loneliness and lack of support.",
     "Privacy: the tool tags visa fear as a theme and never records an actual immigration status.",
     "Tasks and plans: a task, plan or piece of logistics the student mentions without showing a difficulty, a feeling or an effect on their days (for example scheduling a meeting, picking spring classes, or checking a lease form they think is standard) is not a theme. Report a theme only when the student shows what is hard.",
     "Cause, not every consequence: when one practical cause (career search, housing, money, a visa rule, a process) is the main problem, report the cause. Do not also report each feeling or effect that follows from it (stress, worry, tiredness, self-doubt, lost sleep) unless the student gives that feeling its own turns, strong wording or effects separate from the cause."

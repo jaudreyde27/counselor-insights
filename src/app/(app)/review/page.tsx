@@ -12,7 +12,7 @@ export default async function ReviewPage() {
     <div className="mx-auto max-w-3xl space-y-6">
       <div>
         <h1 className="text-2xl font-semibold">Review</h1>
-        <p className="mt-1 text-sm text-muted">Check each theme the AI found against what the student actually said. Accept it, or reject it with a reason.</p>
+        <p className="mt-1 text-sm text-muted">Each item is one theme the AI found: a sub-driver tag (the grey label, such as Loneliness) with a short title, summary and quote from the session. Open a session, check the evidence, and accept the theme if it is the right one for what the student said, or reject it with a reason.</p>
       </div>
 
       <p role="note" className="rounded-xl border border-accent/40 bg-accent-soft px-4 py-3 text-sm">

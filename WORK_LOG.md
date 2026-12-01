@@ -545,3 +545,7 @@ Entry format: timestamp and time zone, author, summary, affected components, ver
 ## 2026-12-01 — Claude (with project owner) — starter must sound natural (prompt v10)
 - Added to `prompts/v10/call2_recommendations.md`: write the starter in natural second person as a warm counselor would say it, rephrase the student's words, never paste a quote fragment or label into a fixed pattern. v10 still has not run on a real analysis.
 - Owner flagged a two-word quote ("Nobody really.") in the local preview. It comes from the fake AI's keyword matching on my test upload, not from the real model. The real model's quote length is steered only by the prompt (stand-alone test, 40-word cap, bare reactions not enough); the code checks that quotes are word for word and from the student, but does not enforce a minimum length.
+
+## 2026-12-01 — Claude (with project owner) — Review list shows what is being accepted
+- Owner was unsure what the Review list asks to accept or reject (it showed only the AI's headline per theme). Each item now shows its sub-driver tag (grey chip) above the headline (`ReviewList`, `getReviewQueue` returns `sub_driver_id`/`other_label`), and the Review page intro explains it: a theme is a sub-driver tag with a short title, summary and quote; accept it if it is the right theme for what the student said. A test checks the queue carries the sub-driver.
+- Verification: typecheck, 379-test suite (378 + the added assertion is inside an existing test; count unchanged at 378), local preview. Not deployed.

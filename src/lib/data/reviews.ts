@@ -99,7 +99,7 @@ export interface ReviewQueueItem {
   studentName: string;
   pending: number;
   total: number;
-  themes: Array<{ title: string; review: ReviewStatus | null }>;
+  themes: Array<{ title: string; review: ReviewStatus | null; sub_driver_id: string; other_label: string | null }>;
 }
 
 export interface ReviewQueue {
@@ -120,14 +120,14 @@ export async function getReviewQueue(client: PoolClient): Promise<ReviewQueue> {
     accepted: number;
     rejected: number;
     total: number;
-    themes: Array<{ title: string; review: ReviewStatus | null }>;
+    themes: Array<{ title: string; review: ReviewStatus | null; sub_driver_id: string; other_label: string | null }>;
   }>(
     `SELECT s.id AS session_id, to_char(s.session_date,'YYYY-MM-DD') AS session_date, st.id AS student_id, st.full_name AS student_name,
             count(*) FILTER (WHERE t.review_status IS NULL)::int AS pending,
             count(*) FILTER (WHERE t.review_status = 'accepted')::int AS accepted,
             count(*) FILTER (WHERE t.review_status = 'rejected')::int AS rejected,
             count(*)::int AS total,
-            json_agg(json_build_object('title', t.title, 'review', t.review_status) ORDER BY t.position, t.id) AS themes
+            json_agg(json_build_object('title', t.title, 'review', t.review_status, 'sub_driver_id', t.sub_driver_id, 'other_label', t.other_label) ORDER BY t.position, t.id) AS themes
        FROM sessions s
        JOIN students st ON st.id = s.student_id
        JOIN themes t ON t.analysis_run_id = s.current_analysis_run_id

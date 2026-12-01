@@ -174,6 +174,8 @@ describe("review flow", () => {
     expect(queue.items.map((i) => i.sessionId)).toEqual([s2, s1]);
     expect(queue.pendingTotal).toBe(queue.items.reduce((n, i) => n + i.pending, 0));
     expect(queue.items.map((i) => i.studentName)).toEqual(["Ben", "Ana"]);
+    // each waiting theme says which sub-driver it was tagged with, so the list shows what is being accepted
+    expect(queue.items.flatMap((i) => i.themes).every((t) => t.sub_driver_id.length > 0 && t.title.length > 0)).toBe(true);
 
     expect(await as(B, (c) => getReviewQueue(c))).toMatchObject({ items: [], pendingTotal: 0, accepted: 0, rejected: 0 });
     expect(await as(B, (c) => countPendingReviews(c))).toBe(0);

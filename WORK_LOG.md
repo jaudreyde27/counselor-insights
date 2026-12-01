@@ -549,3 +549,7 @@ Entry format: timestamp and time zone, author, summary, affected components, ver
 ## 2026-12-01 — Claude (with project owner) — Review list shows what is being accepted
 - Owner was unsure what the Review list asks to accept or reject (it showed only the AI's headline per theme). Each item now shows its sub-driver tag (grey chip) above the headline (`ReviewList`, `getReviewQueue` returns `sub_driver_id`/`other_label`), and the Review page intro explains it: a theme is a sub-driver tag with a short title, summary and quote; accept it if it is the right theme for what the student said. A test checks the queue carries the sub-driver.
 - Verification: typecheck, 379-test suite (378 + the added assertion is inside an existing test; count unchanged at 378), local preview. Not deployed.
+
+## 2026-12-01 — Claude (with project owner) — Review list: sub-driver only (undoes the unrequested explanation)
+- Owner had only asked a question about the Review list, not for a change, and said to revert it; and that review should be on the sub-driver, not on the AI-written headline. The Review page intro is back to its original sentence, and each row of the review list now shows only the sub-driver label (no headline, no extra tag). `getReviewQueue` still returns `sub_driver_id`/`other_label` for this. Theme cards on the student page and session page are unchanged (sub-driver tag, headline, summary, quote).
+- Verification: typecheck, tests pass. Not deployed.

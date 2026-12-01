@@ -311,7 +311,7 @@ Font: system sans stack (`ui-sans-serif, system-ui, -apple-system, "Segoe UI", R
 ### 7.4 Component patterns
 
 - **Section card:** white, rounded-xl, 1px line border, 20px padding. Heading is `text-lg font-semibold`.
-- **Inner card (domain card):** rounded-lg, 1px line border, 16px padding, no fill.
+- **Inner card (theme card):** rounded-lg, 1px line border, 16px padding, no fill. One card per theme (sub-driver), in ranking order, with the domain in small capitals at the top (owner, 2026-12-01; this replaced one card per domain).
 - **Focus-area card (recommendation):** rounded-xl with an accent border at 30% opacity. A small uppercase accent label, then a semibold title, a muted context line, and sub-sections.
 - **Small-caps label:** `text-xs font-semibold uppercase tracking-wide`, muted (accent-dark when it labels the key idea of a section). Used for column headers and sub-section labels such as "Conversation starters".
 - **Highlight panel:** accent-soft fill, rounded-lg, a small accent-dark uppercase label, and a bulleted list.

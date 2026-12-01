@@ -6,7 +6,7 @@ import { ReviewChip, ThemeReview } from "@/components/ThemeReview";
 import { ConfirmButton } from "@/components/ConfirmButton";
 import { AddSessionForm, EditStudent } from "@/components/forms";
 import { FlagBanner, FlagHistory } from "@/components/FlagBanner";
-import { MAIN_VIEW_LIMIT, RankedThemes, displayOrder, type RankedItem } from "@/components/RankedThemes";
+import { MAIN_VIEW_LIMIT, RankedThemes, type RankedItem } from "@/components/RankedThemes";
 import {
   BackLink,
   Evidence,
@@ -62,7 +62,8 @@ export async function StudentProfile({ id, addDate }: { id: string; addDate?: st
   // Each theme gets a letter (A, B, C...) so a recommendation can point to the theme it is based on. Letters, not numbers:
   // the order is the only ranking and no number is shown.
   const domainKeyOf = (t: { domain_id: string }) => (criteria.domain(t.domain_id) ? t.domain_id : "other");
-  const onScreen = displayOrder(rejectedLast.map((t) => ({ id: t.id, domainKey: domainKeyOf(t), t })));
+  // One card per theme, in ranking order, so the on-screen order is the ranking.
+  const onScreen = rejectedLast.map((t) => ({ id: t.id, domainKey: domainKeyOf(t), t }));
   const letterOf = new Map(onScreen.map((x, i) => [x.id, String.fromCharCode(65 + (i % 26))]));
 
   // Recommendations follow the themes' on-screen order: one per theme, from the session the theme came from. The

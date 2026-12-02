@@ -239,8 +239,10 @@ export async function StudentProfile({ id, addDate }: { id: string; addDate?: st
         {/* ------------------------------------------------ left: surfaced themes */}
         <div className="space-y-4 self-start">
           <div>
-            <h2 className="text-lg font-semibold">Surfaced themes</h2>
-            <p className="text-sm text-muted">Themes raised in the last two sessions. Earlier themes are under Past themes.</p>
+            <h2 className="flex items-center gap-1.5 text-lg font-semibold">
+              Surfaced themes
+              <InfoTip label="About surfaced themes">Themes raised in the last two sessions. Earlier themes are under Past themes.</InfoTip>
+            </h2>
           </div>
           {view.flags.active.map((f) => (
             <article
